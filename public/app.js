@@ -1085,7 +1085,98 @@ async function toggleSkipRoute(routeName, skip) {
 //  GYM GUIDE TAB
 // ─────────────────────────────────────────────
 
-function renderGuide() {
+// What the player picked at the top of the guide. Saved on the run (run.guide), so it is remembered per run.
+let guidePicks = { mode: 'normal', starter: '', rival: '' };
+let guideOpen  = null;          // indexes of the open cards; null = not decided yet for this run
+let guideTabs  = {};            // boss index → which of its teams is showing
+let guideRunId = null;
+
+const GUIDE_MODES = [['easy', 'Easy'], ['normal', 'Normal'], ['challenge', 'Challenge']];
+
+// Older games keep one flat team per boss; newer data has several teams with conditions.
+const bossTeams = boss => boss.teams || [{ team: boss.team }];
+
+const monLevel = (mon, team) => mon.level + ((team.shift || {})[guidePicks.mode] || 0);
+
+function visibleTeams(boss) {
+  return bossTeams(boss).filter(t =>
+    (!t.modes   || t.modes.includes(guidePicks.mode)) &&
+    (!t.starter || !guidePicks.starter || t.starter === guidePicks.starter) &&
+    (!t.rival   || !guidePicks.rival   || t.rival   === guidePicks.rival));
+}
+
+function teamLabel(t) {
+  if (t.label && !t.starter) return t.label;
+  if (!t.rival) return `You chose ${t.starter}`;
+  return t.starter ? `${t.rival}, you chose ${t.starter}` : t.rival;
+}
+
+async function setGuidePick(key, value) {
+  guidePicks = { ...guidePicks, [key]: value };
+  guideTabs = {};
+  drawGuide();
+  await api.patch(`/api/runs/${currentRunId}`, { guide: guidePicks });
+}
+
+function setGuideTab(bossIndex, teamIndex) {
+  guideTabs[bossIndex] = teamIndex;
+  drawGuide();
+  document.querySelector(`#guide-boss-${bossIndex} .guide-tabs button[aria-pressed="true"]`)?.focus();
+}
+
+function toggleGuideCard(bossIndex, el) {
+  if (guideOpen) el.open ? guideOpen.add(bossIndex) : guideOpen.delete(bossIndex);
+}
+
+async function renderGuide() {
+  if (guideRunId !== currentRunId) {
+    const id  = currentRunId;
+    const run = await api.get(`/api/runs/${id}`);
+    if (id !== currentRunId) return;           // the player switched runs while we waited
+    guideRunId = id;
+    guidePicks = { mode: 'normal', starter: '', rival: '', ...(run.guide || {}) };
+    guideTabs  = {};
+    guideOpen  = null;
+    // Start with the next gym leader open
+    const next = getBosses(currentGameName()).findIndex(b => b.teams && /^Gym Leader (\d+)$/.test(b.title) && Number(b.title.split(' ')[2]) > (run.badges || 0));
+    if (next >= 0) guideOpen = new Set([next]);
+  }
+  drawGuide();
+}
+
+function guideMonRow(mon, team) {
+  const tPills = getPokemonTypes(mon.species).map(t => `<span class="type-pill" style="${typeStyle(t)}">${t}</span>`).join('');
+  const held = mon.held && mon.held !== '—' ? mon.held : '';
+  const details = [['Ability', mon.ability], ['Holding', held], ['Nature', mon.nature]].filter(d => d[1])
+    .map(([k, v]) => `<span>${k} <span class="guide-detail-val">${escapeHtml(v)}</span></span>`).join('');
+  return `
+        <div class="guide-mon-row">
+          <div class="guide-mon-sprite-wrap">
+            ${spriteImg(mon.species, 'guide-mon-sprite')}
+          </div>
+          <div class="guide-mon-info">
+            <div class="guide-mon-top">
+              <span class="guide-mon-name">${escapeHtml(mon.species)}</span>
+              <span class="guide-mon-level">Lv.${monLevel(mon, team)}</span>
+              ${tPills}
+            </div>
+            ${details ? `<div class="guide-mon-details">${details}</div>` : ''}
+            ${mon.moves ? `<div class="guide-moves">
+              ${mon.moves.map(m => `<span class="guide-move">${escapeHtml(m)}</span>`).join('')}
+            </div>` : ''}
+            ${mon.note ? `<div class="guide-mon-note">${escapeHtml(mon.note)}</div>` : ''}
+          </div>
+        </div>`;
+}
+
+function guidePicker(key, label, options) {
+  return `<label class="field"><span>${label}</span>
+      <select class="input input-sm" onchange="setGuidePick('${key}', this.value)">
+        ${options.map(([v, t]) => `<option value="${v}"${guidePicks[key] === v ? ' selected' : ''}>${t}</option>`).join('')}
+      </select></label>`;
+}
+
+function drawGuide() {
   const container = document.getElementById('tab-guide-content');
   if (!container) return;
 
@@ -1097,7 +1188,21 @@ function renderGuide() {
     return;
   }
 
-  const cards = bosses.map(boss => {
+  // Only offer the choices this game's data actually depends on
+  const every    = bosses.flatMap(bossTeams);
+  const distinct = key => [...new Set(every.map(t => t[key]).filter(Boolean))];
+  const pickers  = [
+    every.some(t => t.modes) ? guidePicker('mode', 'Difficulty', GUIDE_MODES) : '',
+    distinct('starter').length ? guidePicker('starter', 'Your starter', [['', 'Show all'], ...distinct('starter').map(s => [s, s])]) : '',
+    distinct('rival').length ? guidePicker('rival', 'You battle', [['', 'Show both'], ...distinct('rival').map(s => [s, s])]) : '',
+  ].join('');
+
+  let hidden = 0;
+  const cards = bosses.map((boss, i) => {
+    const teams = visibleTeams(boss);
+    if (!teams.length) { hidden++; return ''; }
+    const shown = Math.min(guideTabs[i] || 0, teams.length - 1);
+    const team  = teams[shown];
     const typeColor = (typeof TYPE_COLORS !== 'undefined' && TYPE_COLORS[boss.type])
       ? TYPE_COLORS[boss.type] : '#6a7090';
 
@@ -1105,61 +1210,58 @@ function renderGuide() {
       return `<span class="guide-type-pill" style="${typeStyle(r)}">${r}</span>`;
     }).join('');
 
-    const teamRows = boss.team.map(mon => {
-      const types  = (typeof getPokemonTypes !== 'undefined') ? getPokemonTypes(mon.species) : [];
-      const tPills = types.map(t =>
-        `<span class="type-pill" style="${typeStyle(t)}">${t}</span>`
-      ).join('');
+    const tabs = teams.length < 2 ? '' : `<div class="guide-tabs">${teams.map((t, n) =>
+      `<button type="button" aria-pressed="${n === shown}" onclick="setGuideTab(${i}, ${n})">${escapeHtml(teamLabel(t))}</button>`).join('')}</div>`;
 
-      return `
-        <div class="guide-mon-row">
-          <div class="guide-mon-sprite-wrap">
-            ${spriteImg(mon.species, 'guide-mon-sprite')}
-          </div>
-          <div class="guide-mon-info">
-            <div class="guide-mon-top">
-              <span class="guide-mon-name">${escapeHtml(mon.species)}</span>
-              <span class="guide-mon-level">Lv.${mon.level}</span>
-              ${tPills}
-            </div>
-            <div class="guide-mon-details">
-              <span>Ability <span class="guide-detail-val">${escapeHtml(mon.ability)}</span></span>
-              ${mon.held && mon.held !== '—' ? `<span>Holding <span class="guide-detail-val">${escapeHtml(mon.held)}</span></span>` : ''}
-            </div>
-            <div class="guide-moves">
-              ${mon.moves.map(m => `<span class="guide-move">${escapeHtml(m)}</span>`).join('')}
-            </div>
-          </div>
-        </div>`;
+    let side;
+    const teamRows = team.team.map(mon => {
+      const heading = mon.side && mon.side !== side ? `<div class="guide-side">${escapeHtml(mon.side)}</div>` : '';
+      side = mon.side;
+      return heading + guideMonRow(mon, team);
     }).join('');
+
+    const facts = [
+      team.format && team.format !== 'Single' ? `${team.format} battle` : '',
+      team.reward ? `Reward: ${team.reward}` : '',
+      ...(team.notes || []),
+    ].filter(Boolean).map(f => `<div>${escapeHtml(f)}</div>`).join('');
 
     const badgeLabel = boss.badge && boss.badge !== '—'
       ? `<span class="guide-badge-label">${escapeHtml(boss.badge)}</span>` : '';
+    const top    = Math.max(...team.team.map(m => monLevel(m, team)));
+    const isOpen = !boss.teams || (guideOpen && guideOpen.has(i));
+    const who    = team.label && team.starter === undefined && team.label.startsWith('and ') ? `${boss.name} ${team.label}` : boss.name;
 
     return `
-      <div class="guide-boss-card">
-        <div class="guide-boss-header" style="border-left-color:${typeColor}">
+      <details class="guide-boss-card" id="guide-boss-${i}"${isOpen ? ' open' : ''} ontoggle="toggleGuideCard(${i}, this)">
+        <summary class="guide-boss-header" style="border-left-color:${typeColor}">
           <div class="guide-boss-left">
-            <div class="guide-boss-name">${escapeHtml(boss.name)}</div>
-            <div class="guide-boss-meta">
-${escapeHtml(boss.title)}, ${escapeHtml(boss.location)}
-            </div>
+            <div class="guide-boss-name">${escapeHtml(who)}</div>
+            <div class="guide-boss-meta">${escapeHtml(boss.title)}, ${escapeHtml(boss.location)}${boss.optional ? ' (optional)' : ''}</div>
           </div>
           <div class="guide-boss-right">
             ${badgeLabel}
-            <div class="guide-recommend">
+            ${recPills ? `<div class="guide-recommend">
               <span class="guide-rec-label">Best types</span>
               ${recPills}
-            </div>
+            </div>` : ''}
+            <span class="guide-cap">Highest <b>Lv.${top}</b></span>
           </div>
-        </div>
+        </summary>
+        ${tabs}
+        ${facts ? `<div class="guide-facts">${facts}</div>` : ''}
         <div class="guide-team">${teamRows}</div>
-      </div>`;
+      </details>`;
   }).join('');
+
+  const hiddenNote = hidden
+    ? `<p class="guide-hidden">${hidden} more ${hidden === 1 ? 'fight' : 'fights'} on other difficulties.</p>` : '';
 
   container.innerHTML = `<div class="panel">
     <div class="panel-title">Gym and boss guide: ${escapeHtml(gameName)}</div>
+    ${pickers ? `<div class="guide-picks">${pickers}</div>` : ''}
     <div class="guide-boss-list">${cards}</div>
+    ${hiddenNote}
   </div>`;
 }
 

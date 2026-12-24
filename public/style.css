@@ -394,6 +394,22 @@ select.input { cursor: pointer; }
   background: linear-gradient(110deg, #1A3144 60%, #26455A 60%);
   border-left: var(--s3) solid var(--bar); border-bottom: var(--line) solid var(--frame);
 }
+summary.guide-boss-header { cursor: pointer; list-style: none; }
+summary.guide-boss-header::-webkit-details-marker { display: none; }
+summary.guide-boss-header:hover .guide-boss-name { color: var(--plate); }
+summary.guide-boss-header:focus-visible { outline-offset: calc(-1 * var(--s1)); }
+.guide-boss-card:not([open]) > .guide-boss-header { border-bottom: 0; }
+.guide-picks { display: flex; flex-wrap: wrap; gap: var(--s3) var(--s4); margin-bottom: var(--s6); }
+.guide-picks .input { min-width: 11rem; }
+.guide-cap b { color: #fff; }
+.guide-tabs { display: flex; flex-wrap: wrap; gap: var(--s1); padding: var(--s3) var(--s3) 0; }
+.guide-tabs button { min-height: 2.5rem; padding: 0 var(--s4); color: var(--text); background: var(--w-raise); border: var(--line) solid var(--w-line); border-radius: var(--r); }
+.guide-tabs button:hover { border-color: var(--teal); }
+.guide-tabs button[aria-pressed="true"] { font-weight: 700; color: var(--plate-ink); background: var(--plate); border-color: var(--frame); }
+.guide-facts { margin: var(--s3) var(--s3) 0; padding: var(--s2) var(--s4); background: var(--w-raise); border-left: var(--s1) solid var(--teal); }
+.guide-side { padding-top: var(--s2); font-weight: 700; color: var(--strong); }
+.guide-mon-note { margin-top: var(--s2); color: var(--gold); }
+.guide-hidden { margin: var(--s4) 0 0; color: var(--text-dim); }
 .guide-boss-name { font-size: var(--t-head); line-height: 2rem; color: #fff; }
 .guide-boss-right { display: flex; align-items: center; gap: var(--s2) var(--s6); flex-wrap: wrap; }
 .guide-badge-label { padding: 0 var(--s4); font-weight: 700; color: var(--plate-ink); background: var(--plate); clip-path: var(--slant); }
@@ -548,6 +564,7 @@ select.input { cursor: pointer; }
   .guide-mon-info { display: contents; }
   .guide-mon-top { padding-top: var(--s2); }
   .guide-moves { grid-column: 1 / -1; padding: var(--s2); }
+  .guide-mon-note { grid-column: 1 / -1; margin: 0; padding: 0 var(--s2) var(--s2); }
   .modal-body { grid-template-columns: 1fr; }
   .stats-fallen-row { flex-wrap: wrap; }
   .dex-overlay { padding: 0; }
