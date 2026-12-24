@@ -1091,9 +1091,21 @@ const POKEMON_TYPES = {
   "Pecharunt": ['Poison', 'Ghost'],
 };
 
-// Returns type array for a species, or [] if unknown
-function getPokemonTypes(species) {
-  return POKEMON_TYPES[species] || [];
+// Forms that only show up on boss teams
+Object.assign(POKEMON_TYPES, {
+  "Rotom-Heat": ["Electric","Fire"], "Rotom-Wash": ["Electric","Water"], "Rotom-Frost": ["Electric","Ice"],
+  "Rotom-Fan": ["Electric","Flying"], "Rotom-Mow": ["Electric","Grass"],
+  "Kyurem-Black": ["Dragon","Ice"], "Kyurem-White": ["Dragon","Ice"], "Darmanitan-Zen": ["Fire","Psychic"],
+  // Colress's machines in Redux (Pokéstar Studios opponents)
+  "F-00": ["Steel","Normal"], "MT": ["Steel"], "MT2": ["Steel","Electric"], "UFO": ["Flying","Electric"],
+});
+
+// Returns type array for a species, or [] if unknown.
+// Some hacks change types (typechanges.js), so the answer depends on the game being tracked.
+function getPokemonTypes(species, game) {
+  if (game === undefined) game = typeof currentGameName === 'function' ? currentGameName() : '';
+  const changes = (typeof TYPE_CHANGES !== 'undefined' && TYPE_CHANGES[game]) || {};
+  return changes[species] || POKEMON_TYPES[species] || [];
 }
 
 // Returns inline style string for a type badge

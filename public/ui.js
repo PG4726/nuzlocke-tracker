@@ -37,12 +37,19 @@ document.addEventListener('DOMContentLoaded', syncThemeSwitch);
 
 const SPRITE_BASE = 'https://play.pokemonshowdown.com/sprites/';
 const REGION_FORMS = { alolan: 'alola', galarian: 'galar', hisuian: 'hisui', paldean: 'paldea' };
+// Forms whose file name keeps its hyphen, and Colress's Pokéstar machines in Redux
+const FORM_IDS = {
+  'rotom-heat': 'rotom-heat', 'rotom-wash': 'rotom-wash', 'rotom-frost': 'rotom-frost', 'rotom-fan': 'rotom-fan', 'rotom-mow': 'rotom-mow',
+  'kyurem-black': 'kyurem-black', 'kyurem-white': 'kyurem-white', 'darmanitan-zen': 'darmanitan-zen',
+  'f-00': 'pokestarf00', 'mt': 'pokestarmt', 'mt2': 'pokestarmt2', 'ufo': 'pokestarufo',
+};
 const noGif = new Set();   // ids already known to have no GIF, so we only miss once
 
 function spriteId(species) {
   let s = String(species).toLowerCase()
     .replace(/♀/g, 'f').replace(/♂/g, 'm')
     .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  if (FORM_IDS[s]) return FORM_IDS[s];
   let form = '';
   const m = s.match(/^(alolan|galarian|hisuian|paldean)\s+/);
   if (m) { form = '-' + REGION_FORMS[m[1]]; s = s.slice(m[0].length); }
