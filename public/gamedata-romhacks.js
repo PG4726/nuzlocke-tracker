@@ -99,75 +99,8 @@ Object.assign(GAME_DATA, {
     routes: [] // Same as Storm Silver — share via reference after load
   },
 
-  // ══════════════════════════════════════════════════════════════
-  //  RENEGADE PLATINUM (Sinnoh — Platinum base)
-  //  By Drayano. Hardest of the Drayano hacks.
-  //  Every route has greatly expanded encounter tables.
-  // ══════════════════════════════════════════════════════════════
+  // Renegade Platinum lives in gamedata-renplat.js, generated from Drayano's documents.
 
-  "Renegade Platinum": {
-    badgeCount: 8,
-    routes: [
-      { name: "Route 201",         encounters: ["Starly", "Bidoof", "Shinx", "Chimchar", "Piplup", "Turtwig"] },
-      { name: "Route 202",         encounters: ["Starly", "Bidoof", "Shinx", "Kricketot"] },
-      { name: "Route 203",         encounters: ["Starly", "Bidoof", "Shinx", "Kricketot", "Abra", "Meditite"] },
-      { name: "Route 204",         encounters: ["Bidoof", "Kricketot", "Budew", "Wurmple", "Silcoon", "Cascoon", "Buneary"] },
-      { name: "Route 205",         encounters: ["Bidoof", "Buizel", "Shellos", "Pachirisu", "Wurmple", "Silcoon", "Cascoon"] },
-      { name: "Route 206",         encounters: ["Geodude", "Ponyta", "Gligar", "Kricketune", "Stunky", "Glameow"] },
-      { name: "Route 207",         encounters: ["Geodude", "Machop", "Meditite", "Ponyta"] },
-      { name: "Route 208",         encounters: ["Bidoof", "Bibarel", "Meditite", "Roselia", "Chansey"] },
-      { name: "Route 209",         encounters: ["Bibarel", "Staravia", "Mime Jr.", "Spiritomb"] },
-      { name: "Route 210",         encounters: ["Staravia", "Kricketune", "Roselia", "Bonsly", "Chansey", "Scyther"] },
-      { name: "Route 211",         encounters: ["Meditite", "Ponyta", "Clefairy", "Chingling"] },
-      { name: "Route 212",         encounters: ["Roselia", "Kricketune", "Staravia", "Croagunk", "Scyther", "Pinsir"] },
-      { name: "Route 213",         encounters: ["Shellos", "Wingull", "Gastrodon", "Tentacruel"] },
-      { name: "Route 214",         encounters: ["Kricketune", "Geodude", "Houndour", "Rhyhorn", "Gligar"] },
-      { name: "Route 215",         encounters: ["Kadabra", "Kricketune", "Houndour", "Abra", "Elekid"] },
-      { name: "Route 216",         encounters: ["Snover", "Swinub", "Meditite", "Sneasel", "Delibird"] },
-      { name: "Route 217",         encounters: ["Snover", "Swinub", "Sneasel", "Mamoswine", "Delibird"] },
-      { name: "Route 218",         encounters: ["Mr. Mime", "Floatzel", "Wingull", "Tentacruel"] },
-      { name: "Route 219",         encounters: ["Tentacool", "Wingull", "Magikarp"] },
-      { name: "Route 220",         encounters: ["Tentacool", "Wingull", "Magikarp"] },
-      { name: "Route 221",         encounters: ["Roselia", "Floatzel", "Quagsire", "Snorlax"] },
-      { name: "Route 222",         encounters: ["Electabuzz", "Luxio", "Magmar", "Wingull", "Tentacool"] },
-      { name: "Route 223",         encounters: ["Tentacruel", "Wingull", "Lumineon", "Gyarados"] },
-      { name: "Route 224",         encounters: ["Roserade", "Floatzel", "Beautifly", "Dustox", "Chansey"] },
-      { name: "Route 225",         encounters: ["Geodude", "Graveler", "Golbat", "Skuntank", "Gliscor"] },
-      { name: "Route 226",         encounters: ["Tentacruel", "Wingull", "Gyarados", "Mantyke"] },
-      { name: "Route 227",         encounters: ["Graveler", "Skarmory", "Rhydon", "Magmar", "Magcargo"] },
-      { name: "Route 228",         encounters: ["Sandshrew", "Cacnea", "Hippopotas", "Rhyhorn", "Gible"] },
-      { name: "Route 229",         encounters: ["Roserade", "Budew", "Heracross", "Butterfree", "Beedrill"] },
-      { name: "Route 230",         encounters: ["Tentacruel", "Gyarados", "Wingull", "Golduck"] },
-      { name: "Eterna Forest",     encounters: ["Buneary", "Silcoon", "Cascoon", "Gastly", "Cherubi", "Murkrow", "Misdreavus"] },
-      { name: "Mt. Coronet",       encounters: ["Geodude", "Machop", "Clefairy", "Zubat", "Golbat", "Graveler", "Medicham"] },
-      { name: "Wayward Cave",      encounters: ["Geodude", "Zubat", "Bronzor", "Gible"] },
-      { name: "Solaceon Ruins",    encounters: ["Unown"] },
-      { name: "Lake Valor",        encounters: ["Psyduck", "Golduck", "Marill", "Azumarill"] },
-      { name: "Lake Verity",       encounters: ["Psyduck", "Golduck", "Marill"] },
-      { name: "Lake Acuity",       encounters: ["Psyduck", "Golduck", "Sneasel"] },
-      { name: "Fuego Ironworks",   encounters: ["Koffing", "Magmar", "Elekid"] },
-      { name: "Iron Island",       encounters: ["Zubat", "Golbat", "Graveler", "Riolu", "Steelix"] },
-      { name: "Snowpoint Temple",  encounters: ["Golbat", "Sneasel", "Jynx", "Regice"] },
-      { name: "Victory Road",      encounters: ["Graveler", "Golbat", "Rhyhorn", "Steelix", "Medicham", "Floatzel"] },
-      { name: "Pal Park",          encounters: ["Cresselia"] },
-      // Gifts/Statics
-      { name: "Gift — Chimchar (Rowan Lab)", encounters: ["Chimchar"] },
-      { name: "Gift — Piplup (Rowan Lab)",   encounters: ["Piplup"] },
-      { name: "Gift — Turtwig (Rowan Lab)",  encounters: ["Turtwig"] },
-      { name: "Gift — Happiny (Hiker)",      encounters: ["Happiny"] },
-      { name: "Gift — Riolu (Riley)",        encounters: ["Riolu"] },
-      { name: "Gift — Porygon (Veilstone)",  encounters: ["Porygon"] },
-      { name: "Gift — Eevee (Bebe)",         encounters: ["Eevee"] },
-      { name: "Gift — Rotom (TV)",           encounters: ["Rotom"] },
-      { name: "Static — Dialga/Palkia",      encounters: ["Dialga", "Palkia"] },
-      { name: "Static — Heatran (Stark Mountain)", encounters: ["Heatran"] },
-      { name: "Static — Regigigas (Snowpoint)", encounters: ["Regigigas"] },
-      { name: "Static — Giratina (Distortion World)", encounters: ["Giratina"] },
-      { name: "Static — Cresselia (Full Moon Island)", encounters: ["Cresselia"] },
-    ]
-  },
-
-  // ══════════════════════════════════════════════════════════════
   // ═══════════════════════════════════════════════════
   //  BLAZE BLACK 2 REDUX / VOLT WHITE 2 REDUX (Unova — B2W2 base)
   //  By Drayano. Source: official Redux v1.4.1 documentation
