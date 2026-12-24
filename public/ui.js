@@ -1,0 +1,74 @@
+// ui.js: things every page shares. Load in <head>, before the page paints.
+
+// ─────────────────────────────────────────────
+//  THEME: light or dark windows, remembered per browser
+// ─────────────────────────────────────────────
+(function () {
+  let saved = null;
+  try { saved = localStorage.getItem('nz-theme'); } catch (e) { /* storage blocked: stay on light */ }
+  document.documentElement.dataset.theme = saved === 'dark' ? 'dark' : 'light';
+})();
+
+function syncThemeSwitch() {
+  const dark = document.documentElement.dataset.theme === 'dark';
+  document.querySelectorAll('.theme-switch').forEach(b => b.setAttribute('aria-checked', String(dark)));
+}
+
+function toggleTheme() {
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.dataset.theme = next;
+  try { localStorage.setItem('nz-theme', next); } catch (e) { /* fine, it just won't be remembered */ }
+  syncThemeSwitch();
+}
+
+document.addEventListener('DOMContentLoaded', syncThemeSwitch);
+
+// ─────────────────────────────────────────────
+//  SPRITES: Gen 5 art for every generation
+// ─────────────────────────────────────────────
+// Pokémon Showdown keeps two folders we want:
+//   gen5ani/<id>.gif   the animated Black/White battle sprites (Gen 1 to 5)
+//   gen5/<id>.png      still sprites; for Gen 6+ these are drawn in the B/W style
+//                      by the Smogon Sprite Project (credited in the sidebar)
+// We ask for the GIF first and fall back to the PNG.
+//
+// <id> is the name with everything except letters and digits removed, then the form:
+//   Mr. Mime → mrmime   Ho-Oh → hooh   Nidoran♀ → nidoranf   Alolan Marowak → marowak-alola
+
+const SPRITE_BASE = 'https://play.pokemonshowdown.com/sprites/';
+const REGION_FORMS = { alolan: 'alola', galarian: 'galar', hisuian: 'hisui', paldean: 'paldea' };
+const noGif = new Set();   // ids already known to have no GIF, so we only miss once
+
+function spriteId(species) {
+  let s = String(species).toLowerCase()
+    .replace(/♀/g, 'f').replace(/♂/g, 'm')
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  let form = '';
+  const m = s.match(/^(alolan|galarian|hisuian|paldean)\s+/);
+  if (m) { form = '-' + REGION_FORMS[m[1]]; s = s.slice(m[0].length); }
+  return s.replace(/[^a-z0-9]/g, '') + form;
+}
+
+function spriteImg(species, className) {
+  const id    = spriteId(species);
+  const still = noGif.has(id) || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const src   = still ? `${SPRITE_BASE}gen5/${id}.png` : `${SPRITE_BASE}gen5ani/${id}.gif`;
+  const alt   = String(species).replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+  return `<img src="${src}" alt="${alt}" class="${className}" data-id="${id}" data-step="${still ? 1 : 0}" loading="lazy" onerror="nextSprite(this)"/>`;
+}
+
+// GIF missing → Gen 5 PNG → Showdown's Pokédex art → a plain "?"
+function nextSprite(img) {
+  const { id } = img.dataset;
+  const step = Number(img.dataset.step) + 1;
+  img.dataset.step = step;
+  if (step === 1) { noGif.add(id); img.src = `${SPRITE_BASE}gen5/${id}.png`; }
+  else if (step === 2) img.src = `${SPRITE_BASE}dex/${id}.png`;
+  else {
+    const q = document.createElement('div');
+    q.className = 'sprite-unknown';
+    q.textContent = '?';
+    q.title = img.alt;
+    img.replaceWith(q);
+  }
+}

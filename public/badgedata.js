@@ -113,8 +113,8 @@ const BADGE_DATA = {
   "Volt White":         UNOVA_BADGES,
   "Pokémon Black 2":    UNOVA2_BADGES,
   "Pokémon White 2":    UNOVA2_BADGES,
-  "Blaze Black 2":      UNOVA2_BADGES,
-  "Volt White 2":       UNOVA2_BADGES,
+  "Blaze Black 2 Redux": UNOVA2_BADGES,
+  "Volt White 2 Redux":  UNOVA2_BADGES,
 };
 
 function getBadges(gameName)    { return BADGE_DATA[gameName] || null; }

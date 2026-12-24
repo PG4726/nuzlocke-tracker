@@ -1,7 +1,7 @@
 {
   "name": "nuzlocke-tracker",
   "version": "1.0.0",
-  "description": "Cyberpunk Nuzlocke Run Tracker",
+  "description": "Nuzlocke run tracker with a Gen 5 interface",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"

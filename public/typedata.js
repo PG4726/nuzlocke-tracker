@@ -3,7 +3,7 @@
 // Load BEFORE app.js in index.html
 //
 // POKEMON_TYPES: species name (title case) → [type1] or [type1, type2]
-// TYPE_COLORS: type name → background colour (cyberpunk-friendly but type-accurate)
+// TYPE_COLORS: type name → background colour
 
 const TYPE_COLORS = {
   Normal:   '#9a9a72',
@@ -15,7 +15,7 @@ const TYPE_COLORS = {
   Fighting: '#b43030',
   Poison:   '#8c3ea0',
   Ground:   '#b87840',
-  Flying:   '#7272c8',
+  Flying:   '#8484d8',
   Psychic:  '#cc3060',
   Bug:      '#8c9e20',
   Rock:     '#9e8840',
@@ -248,7 +248,7 @@ const POKEMON_TYPES = {
   "Teddiursa":    ["Normal"],
   "Ursaring":     ["Normal"],
   "Slugma":       ["Fire"],
-  "Macargo":      ["Fire","Rock"],
+  "Magcargo":     ["Fire", "Rock"],
   "Swinub":       ["Ice","Ground"],
   "Piloswine":    ["Ice","Ground"],
   "Corsola":      ["Water","Rock"],
@@ -1098,6 +1098,13 @@ function getPokemonTypes(species) {
 
 // Returns inline style string for a type badge
 function typeStyle(type) {
-  const bg = TYPE_COLORS[type] || '#555';
-  return `background:${bg};color:#fff;`;
+  const bg = TYPE_COLORS[type] || '#555555';
+  // Pick white or ink, whichever reads better on this colour
+  const [r, g, b] = [1, 3, 5].map(i => {
+    const c = parseInt(bg.slice(i, i + 2), 16) / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  const ink = (lum + 0.05) / 0.058 > 1.05 / (lum + 0.05);
+  return `background:${bg};color:${ink ? '#0B1720' : '#fff'};`;
 }

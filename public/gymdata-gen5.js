@@ -103,5 +103,114 @@ Object.assign(GYM_DATA, {
 });
 
 GYM_DATA["Pokémon White"]   = GYM_DATA["Pokémon Black"];
-GYM_DATA["Pokémon Black 2"] = GYM_DATA["Pokémon Black"];
-GYM_DATA["Pokémon White 2"] = GYM_DATA["Pokémon Black"];
+GYM_DATA["Pokémon White 2"] = GYM_DATA["Pokémon Black 2"];
+
+// B2W2 has completely different gym leaders from BW1 — do NOT alias Black
+GYM_DATA["Pokémon Black 2"] = [
+  { name:"Cheren",   title:"Gym Leader 1", badge:"Basic Badge",   location:"Aspertia City",   type:"Normal",
+    recommend:["Fighting"],
+    notes:"B2W2 exclusive: Cheren replaces Lenora. Much easier intro — only 2 Pokémon.",
+    team:[
+      {species:"Patrat",    level:11, ability:"Keen Eye",     held:"—",            moves:["Work Up","Bite","Leer","Tackle"]},
+      {species:"Lillipup",  level:13, ability:"Vital Spirit",  held:"Sitrus Berry", moves:["Work Up","Return","Bite","Leer"]},
+    ]},
+  { name:"Roxie",    title:"Gym Leader 2", badge:"Toxic Badge",   location:"Virbank City",    type:"Poison",
+    recommend:["Ground","Psychic"],
+    notes:"B2W2 exclusive: Roxie replaces Lenora/Gym 2. Whirlipede uses Struggle Bug — lowers Sp.Atk.",
+    team:[
+      {species:"Koffing",   level:16, ability:"Levitate",     held:"—",            moves:["Smog","Tackle","Poison Gas","Assurance"]},
+      {species:"Whirlipede",level:18, ability:"Poison Point", held:"Sitrus Berry", moves:["Poison Tail","Struggle Bug","Defense Curl","Rollout"]},
+    ]},
+  { name:"Burgh",    title:"Gym Leader 3", badge:"Insect Badge",  location:"Castelia City",   type:"Bug",
+    recommend:["Fire","Flying","Rock"],
+    notes:"B2W2 difference: Burgh's team is different — Swadloon + Dwebble instead of BW1's team.",
+    team:[
+      {species:"Swadloon",  level:22, ability:"Leaf Guard",   held:"—",            moves:["Razor Leaf","String Shot","Bug Bite","Protect"]},
+      {species:"Dwebble",   level:22, ability:"Shell Armor",  held:"—",            moves:["Rock Blast","Bug Bite","Smack Down","Protect"]},
+      {species:"Leavanny",  level:24, ability:"Swarm",        held:"Sitrus Berry", moves:["Razor Leaf","String Shot","Bug Bite","Slash"]},
+    ]},
+  { name:"Elesa",    title:"Gym Leader 4", badge:"Bolt Badge",    location:"Nimbasa City",    type:"Electric",
+    recommend:["Ground"],
+    notes:"B2W2 difference: Elesa drops Emolga x2 for Emolga + Flaaffy. Zebstrika same but higher level.",
+    team:[
+      {species:"Emolga",    level:28, ability:"Static",       held:"—",            moves:["Volt Switch","Quick Attack","Double Team","Pursuit"]},
+      {species:"Flaaffy",   level:28, ability:"Static",       held:"—",            moves:["Volt Switch","Charge","Thunder Wave","Cotton Spore"]},
+      {species:"Zebstrika", level:30, ability:"Lightningrod",  held:"Sitrus Berry", moves:["Volt Switch","Flame Charge","Quick Attack","Pursuit"]},
+    ]},
+  { name:"Clay",     title:"Gym Leader 5", badge:"Quake Badge",   location:"Driftveil City",  type:"Ground",
+    recommend:["Water","Grass","Ice"],
+    notes:"B2W2 difference: Clay has Krokorok + Sandslash instead of BW1's Krokorok + Palpitoad.",
+    team:[
+      {species:"Krokorok",  level:31, ability:"Intimidate",   held:"—",            moves:["Bulldoze","Crunch","Swagger","Sand Tomb"]},
+      {species:"Sandslash", level:31, ability:"Sand Veil",    held:"—",            moves:["Bulldoze","Slash","Sand Tomb","Rock Tomb"]},
+      {species:"Excadrill", level:33, ability:"Sand Rush",    held:"Sitrus Berry", moves:["Bulldoze","Rock Slide","Hone Claws","Slash"]},
+    ]},
+  { name:"Skyla",    title:"Gym Leader 6", badge:"Jet Badge",     location:"Mistralton City", type:"Flying",
+    recommend:["Electric","Ice","Rock"],
+    notes:"B2W2 difference: Skyla drops Unfezant for Swoobat. Skarmory same, Swanna same.",
+    team:[
+      {species:"Swoobat",   level:37, ability:"Unaware",      held:"—",            moves:["Heart Stamp","Air Slash","Attract","Calm Mind"]},
+      {species:"Skarmory",  level:37, ability:"Sturdy",       held:"—",            moves:["Steel Wing","Air Cutter","Spikes","Whirlwind"]},
+      {species:"Swanna",    level:39, ability:"Big Pecks",    held:"Sitrus Berry", moves:["Scald","Air Slash","Roost","Rain Dance"]},
+    ]},
+  { name:"Drayden",  title:"Gym Leader 7", badge:"Legend Badge",  location:"Opelucid City",   type:"Dragon",
+    recommend:["Ice","Dragon","Fairy"],
+    notes:"B2W2 difference: Drayden is Gym 7 (not 8). Higher levels than BW1 Drayden. Haxorus is the main threat.",
+    team:[
+      {species:"Druddigon", level:46, ability:"Rough Skin",   held:"—",            moves:["Dragon Claw","Crunch","Revenge","Sucker Punch"]},
+      {species:"Flygon",    level:46, ability:"Levitate",     held:"—",            moves:["Dragon Claw","Earthquake","U-turn","Stone Edge"]},
+      {species:"Haxorus",   level:48, ability:"Mold Breaker", held:"Sitrus Berry", moves:["Dragon Dance","Dragon Claw","Earthquake","Poison Jab"]},
+    ]},
+  { name:"Marlon",   title:"Gym Leader 8", badge:"Wave Badge",    location:"Humilau City",    type:"Water",
+    recommend:["Electric","Grass"],
+    notes:"B2W2 exclusive: Marlon replaces Brycen as Gym 8. Jellicent has Water Absorb — don't use Water moves.",
+    team:[
+      {species:"Carracosta", level:49, ability:"Solid Rock",   held:"—",            moves:["Scald","Rock Slide","Smack Down","Aqua Jet"]},
+      {species:"Wailord",    level:49, ability:"Water Veil",   held:"—",            moves:["Scald","Water Spout","Amnesia","Bounce"]},
+      {species:"Jellicent",  level:51, ability:"Water Absorb", held:"Sitrus Berry", moves:["Scald","Shadow Ball","Recover","Hex"]},
+    ]},
+  { name:"Shauntal", title:"Elite Four 1", badge:"—", location:"Pokémon League", type:"Ghost",
+    recommend:["Ghost","Dark"],
+    team:[
+      {species:"Cofagrigus", level:56, ability:"Mummy",        held:"—",            moves:["Shadow Ball","Will-O-Wisp","Toxic","Protect"]},
+      {species:"Drifblim",   level:56, ability:"Unburden",     held:"—",            moves:["Shadow Ball","Will-O-Wisp","Hex","Baton Pass"]},
+      {species:"Golurk",     level:56, ability:"No Guard",     held:"—",            moves:["Shadow Punch","Earthquake","Hammer Arm","Iron Defense"]},
+      {species:"Chandelure", level:58, ability:"Flash Fire",   held:"Sitrus Berry", moves:["Shadow Ball","Fire Blast","Energy Ball","Psychic"]},
+    ]},
+  { name:"Grimsley", title:"Elite Four 2", badge:"—", location:"Pokémon League", type:"Dark",
+    recommend:["Fighting","Bug","Fairy"],
+    team:[
+      {species:"Liepard",    level:56, ability:"Prankster",    held:"—",            moves:["Night Slash","Sucker Punch","Hone Claws","Attract"]},
+      {species:"Scrafty",    level:56, ability:"Shed Skin",    held:"—",            moves:["Hi Jump Kick","Crunch","Bulk Up","Ice Punch"]},
+      {species:"Krookodile", level:56, ability:"Intimidate",   held:"—",            moves:["Earthquake","Crunch","Dragon Tail","Stone Edge"]},
+      {species:"Bisharp",    level:58, ability:"Defiant",      held:"Sitrus Berry", moves:["Night Slash","Iron Head","Swords Dance","Sucker Punch"]},
+    ]},
+  { name:"Caitlin",  title:"Elite Four 3", badge:"—", location:"Pokémon League", type:"Psychic",
+    recommend:["Bug","Ghost","Dark"],
+    team:[
+      {species:"Musharna",   level:56, ability:"Forewarn",     held:"—",            moves:["Psychic","Calm Mind","Moonlight","Yawn"]},
+      {species:"Sigilyph",   level:56, ability:"Wonder Skin",  held:"—",            moves:["Air Slash","Psychic","Ice Beam","Shadow Ball"]},
+      {species:"Reuniclus",  level:56, ability:"Magic Guard",  held:"—",            moves:["Psychic","Shadow Ball","Focus Blast","Recover"]},
+      {species:"Gothitelle", level:58, ability:"Competitive",  held:"Sitrus Berry", moves:["Psychic","Shadow Ball","Flatter","Thunderbolt"]},
+    ]},
+  { name:"Marshal",  title:"Elite Four 4", badge:"—", location:"Pokémon League", type:"Fighting",
+    recommend:["Psychic","Flying","Fairy"],
+    team:[
+      {species:"Throh",      level:56, ability:"Guts",         held:"—",            moves:["Bulk Up","Seismic Toss","Storm Throw","Payback"]},
+      {species:"Sawk",       level:56, ability:"Sturdy",       held:"—",            moves:["Close Combat","Retaliate","Stone Edge","Earthquake"]},
+      {species:"Conkeldurr", level:56, ability:"Sheer Force",  held:"—",            moves:["Hammer Arm","Stone Edge","Bulk Up","Payback"]},
+      {species:"Mienshao",   level:58, ability:"Regenerator",  held:"Sitrus Berry", moves:["Hi Jump Kick","U-turn","Stone Edge","Bounce"]},
+    ]},
+  { name:"Iris",     title:"Champion",     badge:"—", location:"Pokémon League", type:"Dragon",
+    recommend:["Ice","Dragon","Fairy — Iris has wide coverage, prepare for each"],
+    notes:"B2W2 exclusive: Iris is Champion (not Alder). Mixed team with strong coverage on every slot.",
+    team:[
+      {species:"Hydreigon",  level:62, ability:"Levitate",     held:"—",            moves:["Dragon Rush","Dark Pulse","Fire Blast","Hyper Voice"]},
+      {species:"Druddigon",  level:60, ability:"Sheer Force",  held:"—",            moves:["Dragon Claw","Crunch","Sucker Punch","Fire Punch"]},
+      {species:"Aggron",     level:60, ability:"Rock Head",    held:"—",            moves:["Head Smash","Iron Head","Heavy Slam","Dragon Rush"]},
+      {species:"Archeops",   level:60, ability:"Defeatist",    held:"—",            moves:["Acrobatics","Rock Slide","Earthquake","Dragon Claw"]},
+      {species:"Lapras",     level:60, ability:"Shell Armor",  held:"—",            moves:["Surf","Blizzard","Thunder","Psychic"]},
+      {species:"Haxorus",    level:62, ability:"Mold Breaker", held:"Sitrus Berry", moves:["Dragon Dance","Dragon Claw","Earthquake","Poison Jab"]},
+    ]},
+];
+GYM_DATA["Pokémon White 2"] = GYM_DATA["Pokémon Black 2"];

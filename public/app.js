@@ -11,7 +11,6 @@ let dexLoaded = false;
 // ─────────────────────────────────────────────
 let calcOpen   = false;
 let calcLoaded = false;
-let calcDark   = false;
 const CALC_URL = 'https://www.kinglercalc.com/';
 
 function toggleCalc() {
@@ -34,6 +33,7 @@ function calcOpenTab() {
 }
 
 function calcIframeLoaded(iframe) {
+  if (iframe.src && iframe.src !== 'about:blank') iframe.classList.add('ready');
   if (iframe.src && iframe.src !== 'about:blank') {
     try {
       const doc = iframe.contentDocument || iframe.contentWindow?.document;
@@ -47,36 +47,13 @@ function calcIframeLoaded(iframe) {
   }
 }
 
-function toggleCalcTheme() {
-  calcDark = !calcDark;
-  const iframe = document.getElementById('calc-iframe');
-  const btn    = document.getElementById('calc-theme-btn');
-  if (calcDark) {
-    iframe.style.filter = 'invert(1) hue-rotate(155deg) saturate(1.2) brightness(0.92)';
-    btn.textContent = '◑ FILTER ON';
-    btn.classList.add('active');
-  } else {
-    iframe.style.filter = 'brightness(0.92) contrast(1.02)';
-    btn.textContent = '◑ FILTER OFF';
-    btn.classList.remove('active');
-  }
-}
 
-let dexDark = false;
-
-function toggleDexTheme() {
-  dexDark = !dexDark;
-  const iframe = document.getElementById('dex-iframe');
-  const btn    = document.getElementById('dex-theme-btn');
-  if (dexDark) {
-    iframe.style.filter = 'invert(1) hue-rotate(155deg) saturate(1.2) brightness(0.92)';
-    btn.textContent = '◑ FILTER ON';
-    btn.classList.add('active');
-  } else {
-    iframe.style.filter = 'brightness(0.92) contrast(1.02)';
-    btn.textContent = '◑ FILTER OFF';
-    btn.classList.remove('active');
-  }
+// Flips the colours of the embedded site (it can't follow our own theme)
+function toggleInvert(kind) {
+  const on = document.getElementById(`${kind}-iframe`).classList.toggle('inverted');
+  const btn = document.getElementById(`${kind}-theme-btn`);
+  btn.classList.toggle('active', on);
+  btn.setAttribute('aria-pressed', String(on));
 }
 
 let dexCurrentUrl = 'https://dex.pokemonshowdown.com/';
@@ -100,10 +77,7 @@ function toggleDex() {
 }
 
 function openDexFor(species) {
-  const slug = species.toLowerCase()
-    .replace(/[éèê]/g,'e').replace(/[àâ]/g,'a')
-    .replace(/\s+/g,'-').replace(/[^a-z0-9\-]/g,'')
-    .replace(/-+/g,'-').replace(/^-|-$/g,'');
+  const slug = spriteId(species).replace('-', '');   // Showdown's own id, e.g. farfetchdgalar
   dexCurrentUrl = `https://dex.pokemonshowdown.com/pokemon/${slug}`;
   const iframe  = document.getElementById('dex-iframe');
   if (iframe) iframe.src = dexCurrentUrl;
@@ -128,6 +102,7 @@ function dexOpenTab() {
 }
 
 function dexIframeLoaded(iframe) {
+  if (iframe.src && iframe.src !== 'about:blank') iframe.classList.add('ready');
   // If Showdown sends X-Frame-Options: DENY/SAMEORIGIN, the iframe stays blank
   // We can't read cross-origin contentDocument, so detect via a short timeout:
   // if the iframe src is not blank but appears empty after load, show the banner
@@ -158,9 +133,15 @@ function toggleSidebar() {
 
   sidebar.classList.toggle('hidden', !sidebarOpen);
   toggle.classList.toggle('collapsed', !sidebarOpen);
-  toggle.textContent = sidebarOpen ? '◀' : '▶';
+  toggle.textContent = sidebarOpen ? '◀' : window.innerWidth < 900 ? 'Runs' : '▶';
   layout.classList.toggle('sidebar-hidden', !sidebarOpen);
 }
+
+// Phones/small tablets: start with the sidebar tucked away so the run gets the full width.
+(function () {
+  const init = () => { if (window.innerWidth < 900 && sidebarOpen) toggleSidebar(); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
 
 
 // ─────────────────────────────────────────────
@@ -178,21 +159,19 @@ function updateActiveRunDisplay(run) {
   const el = document.getElementById('active-run-display');
   if (!el) return;
   if (!run) {
-    el.innerHTML = '<div class="no-active-run">SELECT OR CREATE A RUN BELOW</div>';
+    el.innerHTML = '<div class="no-active-run">No run selected yet</div>';
     return;
   }
-  const statusColor = run.status === 'won'  ? 'var(--neon-yellow)'
-                    : run.status === 'lost' ? 'var(--neon-red)'
-                    : 'var(--neon-cyan)';
+  const statusColor = run.status === 'won'  ? 'var(--gold)'
+                    : run.status === 'lost' ? 'var(--red)'
+                    : 'var(--teal)';
   const maxB = getBadgeCount(run.game);
   el.innerHTML = `
     <div class="active-run-card">
-      <div class="arc-label">NOW PLAYING</div>
+      <div class="arc-label">Now playing</div>
       <div class="arc-name">${escapeHtml(run.game)}</div>
       <div class="arc-meta" style="color:${statusColor}">
-        ${run.status.toUpperCase()} &nbsp;&middot;&nbsp;
-        <span style="color:var(--neon-yellow)">${run.badges}</span>
-        <span style="color:var(--text-dim)">/${maxB} ✦</span>
+        ${run.status.charAt(0).toUpperCase() + run.status.slice(1)}<span style="color:var(--text-dim)">, ${run.badges} of ${maxB} badges</span>
       </div>
     </div>`;
 }
@@ -219,102 +198,6 @@ function updateActiveRunDisplay(run) {
 let currentRunId = null;   // Which run is open
 let allPokemon   = [];     // All Pokémon for the current run
 let editingMonId = null;   // Which Pokémon is in the edit modal
-
-// ─────────────────────────────────────────────
-//  SPRITES — Pokémon Showdown animated GIFs
-// ─────────────────────────────────────────────
-// Showdown hosts animated Gen 5 sprites as plain GIF files.
-// URL pattern: https://play.pokemonshowdown.com/sprites/ani/{name}.gif
-// No API call needed — we just build the URL directly from the species name!
-//
-// Name formatting rules:
-//   "Nidoran-F"  → "nidoran-f"
-//   "Mr. Mime"   → "mr-mime"
-//   "Farfetch'd" → "farfetchd"
-//   "Ho-Oh"      → "ho-oh"  (real hyphens stay)
-
-function showdownName(species) {
-  return species
-    .toLowerCase()
-    .trim()
-    .replace(/♀/g, '-f')            // Nidoran♀ → nidoran-f
-    .replace(/♂/g, '-m')            // Nidoran♂ → nidoran-m
-    .replace(/['.:\u2019]/g, '')    // remove apostrophes, dots, colons
-    .replace(/\s+/g, '-')           // spaces to hyphens
-    .replace(/--+/g, '-');          // collapse any double hyphens
-}
-
-// Primary: static Gen 5 pixel PNG (Showdown gen5 folder — reliable pixel art)
-// We skip sprites/ani/ entirely — Showdown has replaced many of those with 3D HOME renders.
-function spriteUrl(species) {
-  return `https://play.pokemonshowdown.com/sprites/gen5/${showdownName(species)}.png`;
-}
-
-// Fallback: PokeAPI BW sprite — covers anything Showdown gen5 is missing
-function spriteFallbackUrl(species) {
-  return `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/versions/generation-v/black-white/${showdownName(species)}.png`;
-}
-
-// Async PokeAPI lookup — prefers pixel art, falls back through gens to front_default
-async function fetchPokeApiSprite(species) {
-  try {
-    const name = showdownName(species);
-    const res  = await fetch(`https://pokeapi.co/api/v2/pokemon/${name}`);
-    if (!res.ok) return null;
-    const data = await res.json();
-    const v = data.sprites?.versions || {};
-    // Prefer pixel art in generation order (Gen 5 BW is sharpest)
-    return v['generation-v']?.['black-white']?.front_default
-        || v['generation-vi']?.['x-y']?.front_default
-        || v['generation-vii']?.['ultra-sun-ultra-moon']?.front_default
-        || v['generation-viii']?.['icons']?.front_default
-        || data.sprites?.front_default
-        || null;
-  } catch {
-    return null;
-  }
-}
-
-// Showdown HOME 3D model — used as penultimate fallback for Gen 6+ Pokémon
-function spriteHomeUrl(species) {
-  return `https://play.pokemonshowdown.com/sprites/home/${showdownName(species)}.png`;
-}
-
-// onerror chain:
-//   1. Showdown gen5 pixel PNG  (primary — great for Gen 1-5)
-//   2. PokeAPI pixel sprite      (covers Gen 1-8 with pixel art where available)
-//   3. Showdown HOME 3D model    (covers all gens including Gen 6+)
-//   4. ? placeholder             (ultimate fallback)
-function onSpriteError(img) {
-  const fallback = img.dataset.fallback || '0';
-
-  if (fallback === '0') {
-    // Step 1 → Step 2: try PokeAPI
-    img.dataset.fallback = '1';
-    img.style.opacity = '0.3';
-    fetchPokeApiSprite(img.alt).then(url => {
-      if (url) {
-        img.src = url;
-        img.style.opacity = '1';
-      } else {
-        // Step 3: try Showdown HOME 3D model
-        img.dataset.fallback = '2';
-        img.src = spriteHomeUrl(img.alt);
-        img.style.opacity = '1';
-      }
-    });
-  } else if (fallback === '1') {
-    // PokeAPI img itself errored — try HOME
-    img.dataset.fallback = '2';
-    img.src = spriteHomeUrl(img.alt);
-  } else {
-    // All sources failed — show placeholder
-    img.parentElement.innerHTML = '<div class="sprite-unknown">?</div>';
-  }
-}
-
-
-
 
 // ─────────────────────────────────────────────
 //  ZOOM CONTROLS
@@ -420,10 +303,10 @@ function renderRepelStrats() {
         <div class="repel-game-label">${game}</div>
         <table class="repel-table">
           <thead><tr>
-            <th class="repel-th">ROUTE</th>
-            <th class="repel-th">REPEL</th>
-            <th class="repel-th">TARGET</th>
-            <th class="repel-th">TRICK</th>
+            <th class="repel-th">Route</th>
+            <th class="repel-th">Repel</th>
+            <th class="repel-th">Target</th>
+            <th class="repel-th">Trick</th>
           </tr></thead>
           <tbody>${rowsHtml}</tbody>
         </table>
@@ -436,7 +319,7 @@ function toggleRepelStrats() {
   const toggle = document.getElementById('repel-toggle-btn');
   const isOpen = body.style.display !== 'none';
   body.style.display = isOpen ? 'none' : 'block';
-  toggle.textContent = isOpen ? '▼ SHOW' : '▲ HIDE';
+  toggle.textContent = isOpen ? 'Show' : 'Hide';
   if (!isOpen) renderRepelStrats();
 }
 
@@ -578,7 +461,7 @@ function showFact(forceCat) {
   lastFactIndex = FACTS.indexOf(fact);
   const el = document.getElementById('fact-text');
   const catEl = document.getElementById('fact-cat-label');
-  if (catEl) catEl.textContent = fact.cat;
+  if (catEl) catEl.textContent = fact.cat.charAt(0) + fact.cat.slice(1).toLowerCase();
   if (el) {
     el.style.opacity = '0';
     setTimeout(() => {
@@ -640,7 +523,7 @@ async function loadRuns() {
 function renderRunList(runs) {
   const container = document.getElementById('run-list');
   if (!runs.length) {
-    container.innerHTML = '<div class="empty-state">NO RUNS FOUND.<br/>CREATE ONE ABOVE.</div>';
+    container.innerHTML = '<div class="empty-state">No runs yet.<br/>Pick a game above to start one.</div>';
     return;
   }
 
@@ -658,12 +541,12 @@ function renderRunList(runs) {
     const runCount  = gameRuns.length;
 
     const runsHtml = gameRuns.map((run, idx) => {
-      const statusColor = run.status === 'won'  ? 'var(--neon-yellow)'
-                        : run.status === 'lost' ? 'var(--neon-red)'
-                        : 'var(--neon-cyan)';
+      const statusColor = run.status === 'won'  ? 'var(--gold)'
+                        : run.status === 'lost' ? 'var(--red)'
+                        : 'var(--teal)';
       return `<div class="run-item ${run.id === currentRunId ? 'active' : ''}" data-id="${run.id}">
         <div class="run-item-name">${escapeHtml(run.game)} <span class="run-number">#${idx + 1}</span></div>
-        <div class="run-item-meta" style="color:${statusColor}">${run.status.toUpperCase()} · ${run.badges}/${getBadgeCount(run.game)} ✦</div>
+        <div class="run-item-meta" style="color:${statusColor}">${run.status.charAt(0).toUpperCase() + run.status.slice(1)}, ${run.badges} of ${getBadgeCount(run.game)} badges</div>
       </div>`;
     }).join('');
 
@@ -671,9 +554,8 @@ function renderRunList(runs) {
       <div class="run-group-header${hasActive ? ' has-active' : ''}" onclick="toggleGroup(this)">
         <span class="run-group-name">${escapeHtml(game)}</span>
         <div class="run-group-right">
-          <span class="run-group-count">${runCount} RUN${runCount !== 1 ? 'S' : ''}</span>
-          <button class="btn-delete-game" title="Delete all runs for this game"
-            onclick="event.stopPropagation(); deleteGame(${JSON.stringify(game)})">✕</button>
+          <span class="run-group-count">${runCount} run${runCount !== 1 ? 's' : ''}</span>
+          <button class="btn-delete-game" title="Delete all runs for this game" aria-label="Delete all runs for ${escapeHtml(game)}" data-game="${escapeHtml(game)}">✕</button>
         </div>
       </div>
       <div class="run-group-body${hasActive ? ' open' : ''}">${runsHtml}</div>
@@ -681,8 +563,14 @@ function renderRunList(runs) {
   }
 
   container.innerHTML = html;
+  container.querySelectorAll('.btn-delete-game').forEach(el => {
+    el.addEventListener('click', e => { e.stopPropagation(); deleteGame(el.dataset.game); });
+  });
   container.querySelectorAll('.run-item').forEach(el => {
-    el.addEventListener('click', () => selectRun(Number(el.dataset.id)));
+    el.addEventListener('click', () => {
+      if (window.innerWidth < 900 && sidebarOpen) toggleSidebar();
+      selectRun(Number(el.dataset.id));
+    });
   });
 }
 
@@ -709,16 +597,16 @@ async function selectRun(id) {
   document.getElementById('hof-section').classList.add('hidden');
 
   updateActiveRunDisplay(run);
-  document.getElementById('run-title-display').textContent    = run.game.toUpperCase();
+  document.getElementById('run-title-display').textContent    = run.game;
   document.getElementById('run-title-display').dataset.game   = run.game;
   document.getElementById('run-date-display').textContent  =
-    'STARTED ' + new Date(run.created_at).toLocaleDateString();
+    'Started ' + new Date(run.created_at).toLocaleDateString();
   document.getElementById('run-status-select').value = run.status;
   document.getElementById('notes-textarea').value    = run.notes || '';
   updateStatusBadge(run.status);
   const maxB = getBadgeCount(run.game);
   document.getElementById('badge-count').textContent = run.badges;
-  document.querySelector('.badge-label').textContent  = `/ ${maxB}`;
+  document.querySelector('.badge-label').textContent  = `of ${maxB} badges`;
   // Call after a microtask so run-detail is fully painted before pips inject
   requestAnimationFrame(() => updateBadgePips(run.badges, maxB));
 
@@ -776,7 +664,7 @@ async function updateRunStatus() {
 
 function updateStatusBadge(status) {
   const badge = document.getElementById('run-status-badge');
-  badge.textContent = status.toUpperCase();
+  badge.textContent = status.charAt(0).toUpperCase() + status.slice(1);
   badge.className   = `status-badge status-${status}`;
 }
 
@@ -788,7 +676,7 @@ function updateStatusBadge(status) {
 // Called when a run is selected.
 function populateLocationDropdown(gameName) {
   const locSel = document.getElementById('add-location');
-  locSel.innerHTML = '<option value="">— Route / Location —</option>';
+  locSel.innerHTML = '<option value="">Route or location</option>';
 
   const routes = getRoutes(gameName);
   if (routes.length) {
@@ -842,7 +730,7 @@ function updateLevelInput(gameName, routeName) {
 // Otherwise show all unique Pokémon available in the game.
 function populateSpeciesDropdown(gameName, routeName) {
   const specSel = document.getElementById('add-species');
-  specSel.innerHTML = '<option value="">— Species —</option>';
+  specSel.innerHTML = '<option value="">Species</option>';
 
   let list = [];
   if (routeName) {
@@ -871,7 +759,7 @@ async function changeBadges(delta) {
   const newCount = Math.max(0, Math.min(maxBadge, run.badges + delta));
   const updated  = await api.patch(`/api/runs/${currentRunId}`, { badges: newCount });
   document.getElementById('badge-count').textContent = updated.badges;
-  document.querySelector('.badge-label').textContent  = `/ ${maxBadge}`;
+  document.querySelector('.badge-label').textContent  = `of ${maxBadge} badges`;
   updateBadgePips(updated.badges, maxBadge);
   await loadRuns();
 }
@@ -936,7 +824,7 @@ function renderParty() {
   document.getElementById('party-list').innerHTML =
     party.length
       ? party.map(pokemonCardHTML).join('')
-      : '<div class="empty-state">PARTY EMPTY.<br/>ADD A POKÉMON ABOVE.</div>';
+      : '<div class="empty-state">Your party is empty. Add a Pokémon above.</div>';
   attachCardListeners('party-list');
 }
 
@@ -945,7 +833,7 @@ function renderBox() {
   document.getElementById('box-list').innerHTML =
     box.length
       ? box.map(pokemonCardHTML).join('')
-      : '<div class="empty-state">PC BOX IS EMPTY.</div>';
+      : '<div class="empty-state">Your PC box is empty.</div>';
   attachCardListeners('box-list');
 }
 
@@ -954,65 +842,59 @@ function renderGraveyard() {
   document.getElementById('graveyard-list').innerHTML =
     dead.length
       ? dead.map(pokemonCardHTML).join('')
-      : '<div class="empty-state">NO FALLEN SOLDIERS YET.<br/>STAY STRONG, TRAINER.</div>';
+      : '<div class="empty-state">Nobody has fallen yet. Keep it that way.</div>';
   attachCardListeners('graveyard-list');
 }
 
 function renderLog() {
   const tbody = document.getElementById('log-tbody');
   if (!allPokemon.length) {
-    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--text-dim)">NO POKÉMON CAUGHT YET.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="5" style="color:var(--text-dim)">No Pokémon caught yet.</td></tr>';
     return;
   }
 
   tbody.innerHTML = allPokemon.map(m => `
     <tr>
       <td>${escapeHtml(m.species)}</td>
-      <td>${escapeHtml(m.nickname || '—')}</td>
+      <td>${m.nickname && m.nickname !== m.species ? escapeHtml(m.nickname) : ''}</td>
       <td>${escapeHtml(m.location || '—')}</td>
       <td>Lv.${m.level}</td>
-      <td><span class="log-status ${m.status}">${m.status.toUpperCase()}</span></td>
+      <td><span class="log-status ${m.status}">${m.status.charAt(0).toUpperCase() + m.status.slice(1)}</span></td>
     </tr>
   `).join('');
 }
 
 // Build the HTML string for one Pokémon card
 function pokemonCardHTML(mon) {
-  const nickname = mon.nickname
-    ? `<div class="nickname">"${escapeHtml(mon.nickname)}"</div>`
+  // Hide the nickname line when it is just the species name repeated
+  const hasNick = mon.nickname && mon.nickname.trim().toLowerCase() !== (mon.species || '').trim().toLowerCase();
+  const nickname = hasNick
+    ? `<div class="nickname">${escapeHtml(mon.nickname)}</div>`
     : '';
   const cause = mon.cause_of_death
-    ? `<div class="cause-of-death">✝ ${escapeHtml(mon.cause_of_death)}</div>`
+    ? `<div class="cause-of-death">${escapeHtml(mon.cause_of_death)}</div>`
     : '';
 
-  // Build the sprite URL directly — no async needed!
-  // onerror fires if the GIF doesn't exist (e.g. fan-made species name)
-  const sprite = `
-    <div class="sprite-wrap">
-      <img
-        src="${spriteUrl(mon.species)}"
-        alt="${escapeHtml(mon.species)}"
-        class="sprite"
-        onerror="onSpriteError(this)"
-      />
-    </div>`;
+  const sprite = `<div class="sprite-wrap">${spriteImg(mon.species, 'sprite')}</div>`;
 
   // Type pills
   const types = (typeof getPokemonTypes !== 'undefined') ? getPokemonTypes(mon.species) : [];
   const typePills = types.map(t =>
-    `<span class="type-pill" style="${typeStyle(t)}">${t.toUpperCase()}</span>`
+    `<span class="type-pill" style="${typeStyle(t)}">${t}</span>`
   ).join('');
   const typeLine = types.length ? `<div class="type-pills">${typePills}</div>` : '';
 
   return `
     <div class="pokemon-card ${mon.status === 'dead' ? 'dead' : ''}" data-id="${mon.id}">
-      ${sprite}
-      <span class="card-level">LV.${mon.level}</span>
-      <div class="species dex-link" onclick="event.stopPropagation();openDexFor('${mon.species.replace(/'/g, String.fromCharCode(39))}');" title="Open in Pokédex">${escapeHtml(mon.species)}</div>
-      ${typeLine}
-      ${nickname}
-      <div class="card-meta">📍 ${escapeHtml(mon.location || 'Unknown')}</div>
-      ${cause}
+      <div class="card-inner">
+        ${sprite}
+        <span class="card-level">Lv.${mon.level}</span>
+        <button class="species dex-link" data-species="${escapeHtml(mon.species)}" title="Open in Pokédex">${escapeHtml(mon.species)}</button>
+        ${typeLine}
+        ${nickname}
+        <div class="card-meta">${escapeHtml(mon.location || 'Unknown')}</div>
+        ${cause}
+      </div>
     </div>
   `;
 }
@@ -1020,6 +902,10 @@ function pokemonCardHTML(mon) {
 function attachCardListeners(containerId) {
   document.getElementById(containerId).querySelectorAll('.pokemon-card').forEach(card => {
     card.addEventListener('click', () => openEditModal(Number(card.dataset.id)));
+    card.querySelector('.dex-link').addEventListener('click', e => {
+      e.stopPropagation();
+      openDexFor(e.currentTarget.dataset.species);
+    });
   });
 }
 
@@ -1041,7 +927,13 @@ function openEditModal(monId) {
   document.getElementById('edit-status').value   = mon.status;
   document.getElementById('edit-cause').value    = mon.cause_of_death || '';
 
+  syncCauseField();
   document.getElementById('edit-modal').classList.remove('hidden');
+  document.getElementById('edit-nickname').focus();
+}
+
+function syncCauseField() {
+  document.getElementById('edit-cause-field').classList.toggle('hidden', document.getElementById('edit-status').value !== 'dead');
 }
 
 function closeEditModal() {
@@ -1110,7 +1002,7 @@ async function renderRoutes() {
   const routes   = getRoutes(gameName);
 
   if (!routes.length) {
-    wrap.innerHTML = '<div class="empty-state">NO ROUTE DATA FOR THIS GAME YET.</div>';
+    wrap.innerHTML = '<div class="empty-state">No route data for this game yet.</div>';
     return;
   }
 
@@ -1140,18 +1032,18 @@ async function renderRoutes() {
 
     const levelStr = route.levels
       ? `<span class="route-levels">${escapeHtml(route.levels)}</span>`
-      : `<span style="color:var(--text-dim);font-size:0.5rem">—</span>`;
+      : `<span style="color:var(--text-dim);">—</span>`;
 
     const caughtCell = caught
       ? `<span class="route-caught-info">${escapeHtml(caught.species)}</span>
-         ${caught.nickname ? `<br/><span class="route-caught-nick">"${escapeHtml(caught.nickname)}"</span>` : ''}`
+         ${caught.nickname && caught.nickname !== caught.species ? `<br/><span class="route-caught-nick">${escapeHtml(caught.nickname)}</span>` : ''}`
       : isSkipped
-        ? `<span style="color:var(--neon-yellow);font-size:0.42rem">SKIPPED</span>`
+        ? `<span style="color:var(--gold);font-weight:700">Skipped</span>`
         : `<span style="color:var(--text-dim)">—</span>`;
 
     const skipBtn = caught ? '' : isSkipped
-      ? `<button class="btn-unskip" onclick="toggleSkipRoute('${escapeHtml(route.name).replace(/'/g,"\\'")}', false)">↩ UNDO</button>`
-      : `<button class="btn-skip"   onclick="toggleSkipRoute('${escapeHtml(route.name).replace(/'/g,"\\'")}', true)">✕ SKIP</button>`;
+      ? `<button class="btn-unskip" onclick="toggleSkipRoute('${escapeHtml(route.name).replace(/'/g,"\\'")}', false)">Undo</button>`
+      : `<button class="btn-skip"   onclick="toggleSkipRoute('${escapeHtml(route.name).replace(/'/g,"\\'")}', true)">Skip</button>`;
 
     return `
       <tr class="${rowClass}">
@@ -1167,10 +1059,10 @@ async function renderRoutes() {
     <table class="route-table">
       <thead>
         <tr>
-          <th>ROUTE</th>
-          <th>LVL</th>
-          <th>CAUGHT</th>
-          <th>ENCOUNTERS</th>
+          <th>Route</th>
+          <th>Level</th>
+          <th>Caught</th>
+          <th>Encounters</th>
           <th></th>
         </tr>
       </thead>
@@ -1201,7 +1093,7 @@ function renderGuide() {
   const bosses   = (typeof GYM_DATA !== 'undefined') ? getBosses(gameName) : [];
 
   if (!bosses.length) {
-    container.innerHTML = `<div class="panel"><div class="empty-state">NO GUIDE DATA FOR THIS GAME YET.</div></div>`;
+    container.innerHTML = `<div class="panel"><div class="empty-state">No guide data for this game yet.</div></div>`;
     return;
   }
 
@@ -1210,34 +1102,29 @@ function renderGuide() {
       ? TYPE_COLORS[boss.type] : '#6a7090';
 
     const recPills = (boss.recommend || []).map(r => {
-      const c = (typeof TYPE_COLORS !== 'undefined' && TYPE_COLORS[r]) ? TYPE_COLORS[r] : '#6a7090';
-      return `<span class="guide-type-pill" style="background:${c}22;color:${c};border:1px solid ${c}55">${r.toUpperCase()}</span>`;
+      return `<span class="guide-type-pill" style="${typeStyle(r)}">${r}</span>`;
     }).join('');
 
     const teamRows = boss.team.map(mon => {
       const types  = (typeof getPokemonTypes !== 'undefined') ? getPokemonTypes(mon.species) : [];
       const tPills = types.map(t =>
-        `<span class="type-pill" style="${typeStyle(t)}">${t.toUpperCase()}</span>`
+        `<span class="type-pill" style="${typeStyle(t)}">${t}</span>`
       ).join('');
 
       return `
         <div class="guide-mon-row">
           <div class="guide-mon-sprite-wrap">
-            <img src="${spriteUrl(mon.species)}" alt="${escapeHtml(mon.species)}"
-                 class="guide-mon-sprite" onerror="onSpriteError(this)"/>
+            ${spriteImg(mon.species, 'guide-mon-sprite')}
           </div>
           <div class="guide-mon-info">
             <div class="guide-mon-top">
               <span class="guide-mon-name">${escapeHtml(mon.species)}</span>
-              <span class="guide-mon-level">LV.${mon.level}</span>
+              <span class="guide-mon-level">Lv.${mon.level}</span>
               ${tPills}
             </div>
             <div class="guide-mon-details">
-              <span class="guide-detail-label">ABILITY</span>
-              <span class="guide-detail-val">${escapeHtml(mon.ability)}</span>
-              <span class="guide-detail-sep">·</span>
-              <span class="guide-detail-label">HELD</span>
-              <span class="guide-detail-val">${escapeHtml(mon.held)}</span>
+              <span>Ability <span class="guide-detail-val">${escapeHtml(mon.ability)}</span></span>
+              ${mon.held && mon.held !== '—' ? `<span>Holding <span class="guide-detail-val">${escapeHtml(mon.held)}</span></span>` : ''}
             </div>
             <div class="guide-moves">
               ${mon.moves.map(m => `<span class="guide-move">${escapeHtml(m)}</span>`).join('')}
@@ -1247,7 +1134,7 @@ function renderGuide() {
     }).join('');
 
     const badgeLabel = boss.badge && boss.badge !== '—'
-      ? `<span class="guide-badge-label">✦ ${escapeHtml(boss.badge)}</span>` : '';
+      ? `<span class="guide-badge-label">${escapeHtml(boss.badge)}</span>` : '';
 
     return `
       <div class="guide-boss-card">
@@ -1255,15 +1142,13 @@ function renderGuide() {
           <div class="guide-boss-left">
             <div class="guide-boss-name">${escapeHtml(boss.name)}</div>
             <div class="guide-boss-meta">
-              <span class="guide-boss-title">${escapeHtml(boss.title)}</span>
-              <span class="guide-boss-sep">·</span>
-              <span class="guide-boss-loc">📍 ${escapeHtml(boss.location)}</span>
+${escapeHtml(boss.title)}, ${escapeHtml(boss.location)}
             </div>
           </div>
           <div class="guide-boss-right">
             ${badgeLabel}
             <div class="guide-recommend">
-              <span class="guide-rec-label">USE</span>
+              <span class="guide-rec-label">Best types</span>
               ${recPills}
             </div>
           </div>
@@ -1273,7 +1158,7 @@ function renderGuide() {
   }).join('');
 
   container.innerHTML = `<div class="panel">
-    <div class="panel-title"><span class="panel-icon">◈</span> GYM & BOSS GUIDE — ${escapeHtml(gameName)}</div>
+    <div class="panel-title">Gym and boss guide: ${escapeHtml(gameName)}</div>
     <div class="guide-boss-list">${cards}</div>
   </div>`;
 }
@@ -1298,23 +1183,23 @@ function renderStats() {
     <div class="stats-summary">
       <div class="stat-box">
         <div class="stat-val">${total}</div>
-        <div class="stat-lbl">TOTAL CAUGHT</div>
+        <div class="stat-lbl">Total caught</div>
       </div>
       <div class="stat-box">
-        <div class="stat-val" style="color:var(--neon-cyan)">${alive.length}</div>
-        <div class="stat-lbl">SURVIVING</div>
+        <div class="stat-val" style="color:var(--teal)">${alive.length}</div>
+        <div class="stat-lbl">Surviving</div>
       </div>
       <div class="stat-box">
-        <div class="stat-val" style="color:var(--neon-red)">${dead.length}</div>
-        <div class="stat-lbl">FALLEN</div>
+        <div class="stat-val" style="color:var(--red)">${dead.length}</div>
+        <div class="stat-lbl">Fallen</div>
       </div>
       <div class="stat-box">
-        <div class="stat-val" style="color:${survivalRate >= 70 ? 'var(--neon-cyan)' : survivalRate >= 40 ? 'var(--neon-yellow)' : 'var(--neon-red)'}">${survivalRate}%</div>
-        <div class="stat-lbl">SURVIVAL RATE</div>
+        <div class="stat-val" style="color:${survivalRate >= 70 ? 'var(--teal)' : survivalRate >= 40 ? 'var(--gold)' : 'var(--red)'}">${survivalRate}%</div>
+        <div class="stat-lbl">Survival rate</div>
       </div>
     </div>`;
 
-  // ── Death line graph ──
+  // ── Death bars ──
   // X axis: badge counts 0..maxB  Y axis: deaths at that badge
   const deathsByBadge = Array.from({ length: maxB + 1 }, () => []);
   dead.forEach(m => {
@@ -1326,102 +1211,36 @@ function renderStats() {
 
   const counts    = deathsByBadge.map(g => g.length);
   const maxDeaths = Math.max(1, ...counts);
-  const svgW = 520, svgH = 160;
-  const padL = 32, padB = 32, padT = 16, padR = 20;
-  const chartW = svgW - padL - padR;
-  const chartH = svgH - padT - padB;
-  const points = counts.map((c, i) => {
-    const px = padL + (i / maxB) * chartW;
-    const py = padT + chartH - (c / maxDeaths) * chartH;
-    return { x: px, y: py, c, i };
-  });
-
-  // Smooth polyline path
-  const linePath = points.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
-  // Fill area under line
-  const fillPath = `${linePath} L${points[points.length-1].x.toFixed(1)},${(padT+chartH).toFixed(1)} L${padL},${(padT+chartH).toFixed(1)} Z`;
-
-  const gridLines = [0, Math.ceil(maxDeaths/2), maxDeaths].map(v => {
-    const y = padT + chartH - (v / maxDeaths) * chartH;
-    return `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${svgW-padR}" y2="${y.toFixed(1)}" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
-            <text x="${padL-4}" y="${(y+3).toFixed(1)}" text-anchor="end" fill="#6a7090" font-size="8" font-family="'Share Tech Mono',monospace">${v}</text>`;
-  }).join('');
-
-  const xLabels = points.map(p =>
-    `<text x="${p.x.toFixed(1)}" y="${(svgH-padB+14).toFixed(1)}" text-anchor="middle" fill="#6a7090" font-size="8" font-family="'Share Tech Mono',monospace">${p.i}</text>`
-  ).join('');
-
-  const dots = points.map(p => {
-    const r     = p.c > 0 ? 6 : 4;
-    const fill  = p.c > 0 ? '#ff2244' : 'rgba(255,34,68,0.15)';
-    const stroke= p.c > 0 ? '#ff2244' : 'rgba(255,34,68,0.3)';
-    const glow  = p.c > 0 ? `filter="url(#redglow)"` : '';
-    const label = p.c > 0
-      ? `<text x="${p.x.toFixed(1)}" y="${(p.y - 10).toFixed(1)}" text-anchor="middle" fill="#ff2244" font-size="10" font-family="'Share Tech Mono',monospace" font-weight="bold">${p.c}</text>`
-      : '';
-    return `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="1.5" ${glow}/>${label}`;
-  }).join('');
-
-  const timelineHtml = dead.length === 0
-    ? `<div class="stats-chart-wrap">
-        <div class="stats-chart-label">DEATHS PER BADGE</div>
-        <svg viewBox="0 0 ${svgW} ${svgH}" width="100%" preserveAspectRatio="xMinYMin meet" class="death-svg">
-          <defs>
-            <linearGradient id="fillgrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#00ffcc" stop-opacity="0.08"/>
-              <stop offset="100%" stop-color="#00ffcc" stop-opacity="0.01"/>
-            </linearGradient>
-          </defs>
-          <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT+chartH}" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
-          <line x1="${padL}" y1="${padT+chartH}" x2="${svgW-padR}" y2="${padT+chartH}" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
-          ${xLabels}
-          <text x="${padL-4}" y="${(padT+chartH+3).toFixed(1)}" text-anchor="end" fill="#6a7090" font-size="8" font-family="'Share Tech Mono',monospace">0</text>
-          ${points.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${(padT+chartH).toFixed(1)}" r="3" fill="rgba(0,255,204,0.3)"/>`).join('')}
-          <text x="${svgW/2}" y="${svgH}" text-anchor="middle" fill="#6a7090" font-size="8" font-family="'Share Tech Mono',monospace">BADGES — NO DEATHS YET ✓</text>
-        </svg>
-      </div>`
-    : `<div class="stats-chart-wrap">
-        <div class="stats-chart-label">DEATHS PER BADGE</div>
-        <svg viewBox="0 0 ${svgW} ${svgH}" width="100%" preserveAspectRatio="xMinYMin meet" class="death-svg">
-          <defs>
-            <filter id="redglow" x="-50%" y="-50%" width="200%" height="200%">
-              <feGaussianBlur stdDeviation="2.5" result="blur"/>
-              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-            </filter>
-            <linearGradient id="fillgrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#ff2244" stop-opacity="0.18"/>
-              <stop offset="100%" stop-color="#ff2244" stop-opacity="0.01"/>
-            </linearGradient>
-          </defs>
-          ${gridLines}
-          <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${padT+chartH}" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
-          <line x1="${padL}" y1="${padT+chartH}" x2="${svgW-padR}" y2="${padT+chartH}" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
-          <path d="${fillPath}" fill="url(#fillgrad)"/>
-          <path d="${linePath}" fill="none" stroke="#ff2244" stroke-width="2" stroke-linejoin="round" opacity="0.7"/>
-          ${dots}
-          ${xLabels}
-          <text x="${svgW/2}" y="${svgH}" text-anchor="middle" fill="#6a7090" font-size="8" font-family="'Share Tech Mono',monospace">BADGES AT TIME OF DEATH</text>
-        </svg>
-      </div>`;
+  const timelineHtml = dead.length === 0 ? '' : `
+    <div class="stats-chart-wrap">
+      <div class="stats-chart-label">Deaths by badge count</div>
+      <div class="death-bars">
+        ${counts.map((c, i) => `
+          <div class="death-col" title="${c} lost with ${i} badge${i === 1 ? '' : 's'}">
+            ${c ? `<div class="death-num">${c}</div><div class="death-bar" style="height:${(c / maxDeaths * 82).toFixed(1)}%"></div>` : ''}
+          </div>`).join('')}
+      </div>
+      <div class="death-axis">${counts.map((_, i) => `<span>${i}</span>`).join('')}</div>
+    </div>`;
 
   // ── Fallen roster ──
   const fallenHtml = dead.length === 0 ? '' : `
-    <div class="stats-section-title">⚔ FALLEN ROSTER</div>
+    <div class="stats-section-title">Fallen roster</div>
     <div class="stats-fallen-list">
       ${dead.map(m => `
         <div class="stats-fallen-row">
-          <img src="${spriteUrl(m.species)}" alt="${escapeHtml(m.species)}" class="stats-fallen-sprite" onerror="onSpriteError(this)"/>
+          ${spriteImg(m.species, 'stats-fallen-sprite')}
           <div class="stats-fallen-info">
             <span class="stats-fallen-name">${escapeHtml(m.nickname || m.species)}</span>
-            ${m.nickname ? `<span class="stats-fallen-species">${escapeHtml(m.species)}</span>` : ''}
+            ${m.nickname && m.nickname !== m.species ? `<span class="stats-fallen-species">${escapeHtml(m.species)}</span>` : ''}
           </div>
           <div class="stats-fallen-where">
-            ${m.cause_of_death ? `<span class="stats-fallen-cause">✝ ${escapeHtml(m.cause_of_death)}</span>` : ''}
-            <span class="stats-fallen-loc">📍 ${escapeHtml(m.location || '?')}</span>
+            ${m.cause_of_death ? `<span class="stats-fallen-cause">${escapeHtml(m.cause_of_death)}</span>` : ''}
+            <span class="stats-fallen-loc">${escapeHtml(m.location || '?')}</span>
           </div>
           <div class="stats-fallen-badge">
             ${m.badges_at_death !== undefined && m.badges_at_death !== null
-              ? `<span style="color:var(--neon-yellow)">✦${m.badges_at_death}</span>`
+              ? `<span style="color:var(--gold)">${m.badges_at_death} badges</span>`
               : ''}
           </div>
         </div>`).join('')}
@@ -1429,7 +1248,7 @@ function renderStats() {
 
   container.innerHTML = `
     <div class="panel">
-      <div class="panel-title"><span class="panel-icon">◈</span> RUN STATISTICS</div>
+      <div class="panel-title">Run statistics</div>
       ${summaryHtml}
       ${timelineHtml}
       ${fallenHtml}
@@ -1450,13 +1269,13 @@ function showHallOfFame() {
 
 async function renderHallOfFame() {
   const container = document.getElementById('hof-list');
-  container.innerHTML = '<div class="hof-empty">LOADING...</div>';
+  container.innerHTML = '<div class="hof-empty">Loading…</div>';
 
   const allRuns = await api.get('/api/runs');
   const wonRuns = allRuns.filter(r => r.status === 'won');
 
   if (!wonRuns.length) {
-    container.innerHTML = '<div class="hof-empty">NO COMPLETED RUNS YET.<br/><br/>WIN A NUZLOCKE TO ENTER THE HALL OF FAME.</div>';
+    container.innerHTML = '<div class="hof-empty">No completed runs yet. Win a Nuzlocke to enter the Hall of Fame.</div>';
     return;
   }
 
@@ -1480,35 +1299,26 @@ async function renderHallOfFame() {
     const notesSnip  = (run.notes || '').trim();
 
     const sprites = party.slice(0, 6).map(mon => `
-      <div class="hof-sprite-wrap">
-        <img
-          src="${spriteUrl(mon.species)}"
-          alt="${escapeHtml(mon.species)}"
-          title="${escapeHtml(mon.nickname || mon.species)}"
-          onerror="onSpriteError(this)"
-        />
+      <div class="hof-sprite">
+        <div class="hof-sprite-wrap">${spriteImg(mon.species, '')}</div>
         <div class="hof-sprite-name">${escapeHtml(mon.nickname || mon.species)}</div>
       </div>`).join('');
 
-    const badgePips = Array.from({ length: run.badges }, () =>
-      '<div class="hof-pip"></div>'
-    ).join('');
-    const hofBadgePipsHtml = `<span class="hof-badge-pips">${badgePips}</span>`;
 
     return `
       <div class="hof-card">
         <div class="hof-card-top">
           <div>
-            <div class="hof-game">${escapeHtml(run.game)} <span style="color:var(--text-dim)">#${runNum}</span></div>
-            <div class="hof-meta">STARTED ${date}</div>
+            <div class="hof-game">${escapeHtml(run.game)} <span class="hof-run-num">#${runNum}</span></div>
+            <div class="hof-meta">Started ${date}</div>
           </div>
-          <span class="hof-won-badge">✦ WON</span>
+          <span class="hof-won-badge">Won</span>
         </div>
-        <div class="hof-sprites">${sprites || '<span style="color:var(--text-dim);font-size:0.5rem">NO PARTY DATA</span>'}</div>
+        <div class="hof-sprites">${sprites || '<span style="color:var(--text-dim);">No party data</span>'}</div>
         <div class="hof-stats">
-          <span>BADGES <span class="hof-stat-val">${run.badges}</span> ${hofBadgePipsHtml}</span>
-          <span>DEATHS <span class="hof-stat-val" style="color:var(--neon-red)">${deathCount}</span></span>
-          <span>CAUGHT <span class="hof-stat-val">${pokemon.length}</span></span>
+          <span>Badges <span class="hof-stat-val">${run.badges}</span></span>
+          <span>Deaths <span class="hof-stat-val" style="color:var(--red)">${deathCount}</span></span>
+          <span>Caught <span class="hof-stat-val">${pokemon.length}</span></span>
         </div>
         ${notesSnip ? `<div class="hof-notes">${escapeHtml(notesSnip)}</div>` : ''}
       </div>`;
@@ -1535,6 +1345,7 @@ async function saveNotes() {
 function switchTab(tabName) {
   document.querySelectorAll('.tab').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.tab === tabName);
+    if (btn.dataset.tab === tabName) btn.scrollIntoView({ inline: 'center', block: 'nearest' });
   });
   document.querySelectorAll('.tab-content').forEach(panel => {
     panel.classList.toggle('active', panel.id === `tab-${tabName}`);
@@ -1656,18 +1467,18 @@ function renderTeamBuilder() {
   const slotsHtml = teamSlots.map((species, i) => {
     const types = species ? getPokemonTypes(species) : [];
     const typePills = types.map(t =>
-      `<span class="type-pill" style="${typeStyle(t)}">${t.toUpperCase()}</span>`
+      `<span class="type-pill" style="${typeStyle(t)}">${t}</span>`
     ).join('');
     return `
       <div class="tb-slot ${activeSlotIndex === i ? 'tb-slot-active' : ''} ${!species ? 'tb-slot-empty' : ''}"
            onclick="openBoxPicker(${i})" title="Click to change">
         <div class="tb-slot-num">${i + 1}</div>
         ${species
-          ? `<img src="${spriteUrl(species)}" alt="${escapeHtml(species)}" class="tb-sprite" onerror="onSpriteError(this)"/>
+          ? `${spriteImg(species, 'tb-sprite')}
              <div class="tb-slot-name">${escapeHtml(species)}</div>
              <div class="tb-slot-types">${typePills}</div>
-             <button class="tb-clear" onclick="event.stopPropagation();clearSlot(${i})" title="Remove">✕</button>`
-          : `<div class="tb-slot-plus">+</div><div class="tb-slot-hint">PICK</div>`
+             <button class="tb-clear" onclick="event.stopPropagation();clearSlot(${i})" aria-label="Remove">✕</button>`
+          : `<div class="tb-slot-hint">Pick</div>`
         }
       </div>`;
   }).join('');
@@ -1675,40 +1486,35 @@ function renderTeamBuilder() {
   // ── Defensive weaknesses summary ──
   const defRows = ALL_TYPES.map(t => {
     const avg = defense[t] ?? 1;
-    const c = avg === 0   ? 'var(--neon-cyan)'
-            : avg < 0.5   ? '#00e5ff'
-            : avg < 1     ? '#4a7090'
-            : avg === 1   ? 'var(--text-dim)'
-            : avg < 2     ? 'var(--neon-yellow)'
-            : 'var(--neon-red)';
-    const label = avg === 0 ? 'IMM' : avg < 1 ? `×${avg}` : avg === 1 ? '—' : `×${avg}`;
+    const c = avg < 1 ? 'tb-safe' : avg === 1 ? 'tb-even' : avg < 2 ? 'tb-weak' : 'tb-bad';
+    const label = avg === 0 ? '×0' : avg < 1 ? `×${avg}` : avg === 1 ? '×1' : `×${avg}`;
     return `<div class="tb-def-row">
-      <span class="tb-def-type" style="background:${TYPE_COLORS[t]}22;color:${TYPE_COLORS[t]};border:1px solid ${TYPE_COLORS[t]}44">${t.toUpperCase()}</span>
-      <span class="tb-def-val" style="color:${c}">${label}</span>
+      <span class="tb-def-type" style="${typeStyle(t)}">${t}</span>
+      <span class="tb-def-val ${c}">${label}</span>
     </div>`;
   }).join('');
 
-  // ── Offensive gaps ──
+  // ── Types you cannot hit hard ──
   const gapPills = uncovered.length === 0
-    ? `<span style="color:var(--neon-cyan);font-size:0.75rem">FULL COVERAGE ✓</span>`
+    ? `<span>Your team hits every type for super effective damage.</span>`
     : uncovered.map(t =>
-        `<span class="tb-gap-pill" style="background:${TYPE_COLORS[t]}22;color:${TYPE_COLORS[t]};border:1px solid ${TYPE_COLORS[t]}44">${t.toUpperCase()}</span>`
+        `<span class="tb-gap-pill" style="${typeStyle(t)}">${t}</span>`
       ).join('');
 
   container.innerHTML = `
     <div class="panel">
-      <div class="panel-title"><span class="panel-icon">◈</span> TEAM BUILDER</div>
+      <div class="panel-title">Team builder</div>
       <div class="tb-slots">${slotsHtml}</div>
-      <div class="tb-analysis">
+      ${!teamSlots.some(Boolean) ? '<div class="empty-state">Pick at least one Pokémon to see what your team can and cannot handle.</div>' : `<div class="tb-analysis">
         <div class="tb-section">
-          <div class="tb-section-title">⚔ OFFENSIVE GAPS</div>
+          <div class="tb-section-title">Types you cannot hit hard</div>
           <div class="tb-gaps">${gapPills}</div>
         </div>
         <div class="tb-section">
-          <div class="tb-section-title">🛡 AVG DEFENSIVE EXPOSURE</div>
+          <div class="tb-section-title">Average damage taken, by attacking type</div>
           <div class="tb-def-grid">${defRows}</div>
         </div>
-      </div>
+      </div>`}
     </div>`;
 }
 
@@ -1726,18 +1532,18 @@ function openBoxPicker(slotIndex) {
   const list    = document.getElementById('box-picker-list');
 
   list.innerHTML = allAvailable.length === 0
-    ? '<div style="color:var(--text-dim);font-size:0.75rem;padding:1rem">NO POKÉMON AVAILABLE</div>'
+    ? '<div class="empty-state" style="padding:1rem">Nobody to pick yet. Add a Pokémon to your party or box first.</div>'
     : allAvailable.map(mon => {
         const types = getPokemonTypes(mon.species);
         const pills = types.map(t =>
-          `<span class="type-pill" style="${typeStyle(t)}">${t.toUpperCase()}</span>`
+          `<span class="type-pill" style="${typeStyle(t)}">${t}</span>`
         ).join('');
         return `
           <div class="bp-mon-row" onclick="assignSlot(${slotIndex},'${escapeHtml(mon.species).replace(/'/g,"\\'")}')">
-            <img src="${spriteUrl(mon.species)}" alt="" class="bp-sprite" onerror="onSpriteError(this)"/>
+            ${spriteImg(mon.species, 'bp-sprite')}
             <div class="bp-mon-info">
               <div class="bp-mon-name">${escapeHtml(mon.nickname || mon.species)}</div>
-              <div class="bp-mon-sub">${mon.nickname ? escapeHtml(mon.species) + ' · ' : ''}LV.${mon.level} · ${mon.status.toUpperCase()}</div>
+              <div class="bp-mon-sub">${mon.nickname && mon.nickname !== mon.species ? escapeHtml(mon.species) + ', ' : ''}Lv.${mon.level}, ${mon.status.charAt(0).toUpperCase() + mon.status.slice(1)}</div>
               <div class="bp-mon-types">${pills}</div>
             </div>
           </div>`;
@@ -1833,6 +1639,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
 
   // Edit Modal
+  document.getElementById('edit-status').addEventListener('change', syncCauseField);
   document.getElementById('edit-save-btn').addEventListener('click', saveEdit);
   document.getElementById('edit-delete-btn').addEventListener('click', deleteMonFromModal);
   document.getElementById('edit-cancel-btn').addEventListener('click', closeEditModal);
@@ -1852,6 +1659,15 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   document.getElementById('calc-overlay')?.addEventListener('click', e => {
     if (e.target === e.currentTarget) toggleCalc();
+  });
+
+  // Escape closes whichever window is on top
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (editingMonId) closeEditModal();
+    else if (!document.getElementById('box-picker-overlay').classList.contains('hidden')) closeBoxPicker();
+    else if (dexOpen) toggleDex();
+    else if (calcOpen) toggleCalc();
   });
 
   loadRuns();
