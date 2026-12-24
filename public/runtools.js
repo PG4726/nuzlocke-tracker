@@ -14,9 +14,9 @@ async function patchRun(fields) {
 }
 
 async function setRule(key, value) {
-  await patchRun({ rules: { ...runRules(), [key]: value } });
-  refreshRunTools();
-  renderRoutes();
+  // Redraw even when the save failed, so the control shows what is really set
+  try { await patchRun({ rules: { ...runRules(), [key]: value } }); }
+  finally { document.getElementById('dupes-rule').checked = runRules().dupes; refreshRunTools(); renderRoutes(); }
 }
 
 // Everything on the page that depends on the party, the badges or the rules
@@ -233,7 +233,7 @@ async function exportRun() {
 
 async function backUpAll() {
   const runs = await api.get('/api/runs');
-  if (!runs.length) { alert('There are no runs to back up yet.'); return; }
+  if (!runs.length) { ask({ title: 'Nothing to back up', text: 'You have no runs yet.' }); return; }
   saveFile(`nuzlocke-backup-${today()}.json`, await packRuns(runs));
 }
 
@@ -244,18 +244,20 @@ async function importFile(input) {
   let data;
   try { data = JSON.parse(await file.text()); } catch (e) { data = null; }
   if (!data || data.app !== 'nuzlocke-tracker' || !Array.isArray(data.runs) || !data.runs.length) {
-    alert('That is not a file exported from this tracker.');
+    ask({ title: 'That file did not work', text: 'It was not exported from this tracker. Pick a .json file made with "Export run" or "Back up all".' });
     return;
   }
   const here  = await api.get('/api/runs');
   const twice = data.runs.filter(r => here.some(h => h.game === r.game && h.created_at === r.created_at)).length;
   const mons  = data.runs.reduce((n, r) => n + (Array.isArray(r.pokemon) ? r.pokemon.length : 0), 0);
   const count = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
-  if (!confirm(`Add ${count(data.runs.length, 'run')} with ${mons} Pokémon? Nothing you have now is changed.` +
-    (twice ? `\n\n${count(twice, 'run')} already here will be added as a second copy.` : ''))) return;
-  const res = await fetch('/api/import', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ runs: data.runs }) });
-  if (!res.ok) { alert(`Import failed: ${(await res.json().catch(() => ({}))).error || res.status}`); return; }
-  const added = await res.json();
+  if (!await ask({
+    title: `Add ${count(data.runs.length, 'run')}?`,
+    text:  `${mons} Pokémon come with ${data.runs.length === 1 ? 'it' : 'them'}. Nothing you have now is changed.` +
+      (twice ? ` You already have ${twice === data.runs.length && twice === 1 ? 'this run, so it becomes' : `${twice} of these, so ${twice === 1 ? 'it becomes' : 'they become'}`} a second copy.` : ''),
+    yes: 'Add', no: 'Cancel',
+  })) return;
+  const added = await api.post('/api/import', { runs: data.runs });
   await loadRuns();
   await selectRun(added[0].id);
 }

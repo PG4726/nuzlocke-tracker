@@ -53,6 +53,7 @@
   --edge:  0 0.25rem 0 var(--frame);
   --slant: polygon(0.5rem 0, 100% 0, calc(100% - 0.5rem) 100%, 0 100%);
   --side:  20rem;
+  --go:    cubic-bezier(0.32, 0.72, 0, 1);   /* arriving and leaving */
   --head:  4rem;
   color-scheme: dark;
 }
@@ -143,7 +144,7 @@ b, strong { font-weight: 700; }
   width: var(--side); height: calc(100vh - var(--head)); height: calc(100dvh - var(--head)); padding: var(--s4);
   display: flex; flex-direction: column; overflow: hidden auto;
   background: #0A141C; border-right: var(--s1) solid var(--steel);
-  transition: transform 0.2s ease-out;
+  transition: transform 0.25s var(--go);
 }
 .sidebar.hidden { display: flex !important; transform: translateX(calc(-1 * var(--side))); visibility: hidden; }
 .sidebar .panel-title { display: none; }
@@ -151,7 +152,7 @@ b, strong { font-weight: 700; }
   position: fixed; top: 50%; left: var(--side); z-index: 51; transform: translateY(-50%);
   width: 1.5rem; height: 4rem; font-size: var(--t-small); line-height: 1; color: #fff;
   background: var(--steel); border: 0; border-radius: 0 var(--r) var(--r) 0;
-  transition: left 0.2s ease-out;
+  transition: left 0.25s var(--go);
 }
 #sidebar-toggle:hover { background: var(--bar); }
 #sidebar-toggle.collapsed { left: 0; }
@@ -188,7 +189,7 @@ b, strong { font-weight: 700; }
 .run-item-name { font-weight: 700; color: #fff; line-height: 1.75rem; }
 .run-item-meta { font-size: var(--t-small); line-height: 1.5rem; }
 .run-number { font-weight: 400; color: var(--text-dim); }
-.credits { margin-top: var(--s3); font-size: 1rem; line-height: 1.25rem; color: #7E98A8; }
+.credits { margin-top: var(--s3); font-size: var(--t-small); line-height: 1.5rem; color: #7E98A8; }
 .credits a { color: inherit; }
 
 /* ───────── Controls ───────── */
@@ -220,15 +221,31 @@ select.input { cursor: pointer; }
 .btn-primary:active { transform: translateY(0.125rem); box-shadow: 0 0.125rem 0 var(--frame); }
 .btn-danger { color: var(--red); border-color: transparent; }
 .btn-danger:hover { color: #fff; background: var(--danger); border-color: var(--danger); }
-.btn-hof { width: 100%; margin-top: var(--s4); }
+.btn-hof { width: 100%; flex: none; margin-top: var(--s4); }
 .btn-skip, .btn-unskip { height: 2rem; padding: 0 var(--s3); font-weight: 400; }
 
-.empty-state { padding: var(--s2) 0; color: var(--text-dim); }
+.empty-state { grid-column: 1 / -1; padding: var(--s2) 0; color: var(--text-dim); }
+.empty-state .btn, .hof-empty .btn { margin-top: var(--s4); }
+.empty-state p, .hof-empty p { max-width: 36rem; }
+
+/* Something did not save or load. Sits above dialogs, because that is where most saving happens. */
+#fail-bar { position: fixed; top: var(--head); left: 0; right: 0; z-index: 1100; padding: var(--s3) var(--s6); color: #fff; background: #7A211B; border-bottom: var(--line) solid var(--frame); }
+.field-error { margin-bottom: var(--s4); padding: var(--s2) var(--s4); color: var(--strong); background: color-mix(in srgb, var(--red) 16%, transparent); border-left: var(--s1) solid var(--red); }
+.input[aria-invalid] { border-color: var(--red); }
+.btn:disabled { opacity: 0.6; cursor: default; }
+.notes-state { margin-left: var(--s4); color: var(--text-dim); }
 
 /* ───────── Home ───────── */
 .home-screen { display: flex; flex-direction: column; gap: var(--s6); max-width: 60rem; }
 .home-hero h2 { font-size: var(--t-title); line-height: 3rem; color: #fff; }
 .home-hero p { margin-top: var(--s2); max-width: 36rem; }
+.home-hero > .btn { margin-top: var(--s4); }
+.home-team { display: grid; grid-template-columns: repeat(6, 8rem); gap: var(--s2); margin-top: var(--s4); }
+.home-mon, .win-mon { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.home-mon span, .win-mon span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* The same platform the party cards stand on */
+.home-sprite, .win-sprite { width: 100%; height: 8rem; object-fit: none; object-position: center 70%; image-rendering: pixelated; background: radial-gradient(ellipse 48% 12% at 50% 80%, var(--steel-2) 98%, transparent) no-repeat; }
+.home-actions { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s4); }
 .fact-card, .repel-strats-card { overflow: hidden; }
 .fact-label, .repel-strats-title { color: #fff; }
 .fact-cat-label { color: #fff; }
@@ -274,7 +291,7 @@ select.input { cursor: pointer; }
 
 /* ───────── Run header and badges ───────── */
 .run-header { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s4); flex-wrap: wrap; margin-bottom: var(--s6); }
-.run-title { font-size: 4rem; line-height: 4rem; color: #fff; }
+.run-title { font-size: var(--t-title); line-height: 3rem; color: #fff; }
 .run-meta { display: flex; align-items: center; gap: var(--s3); margin-top: var(--s2); }
 .status-badge { padding: 0 var(--s4); font-weight: 700; color: #06222A; clip-path: var(--slant); }
 .status-active { background: #4FD8E8; } .status-won { background: var(--plate); } .status-lost { background: #FF8479; }
@@ -369,8 +386,8 @@ select.input { cursor: pointer; }
 .pokemon-card.dead .card-level { color: #fff; background: var(--danger); }
 /* The copy that stays behind for a moment when a card leaves its list (watchCardLeave in app.js) */
 .pokemon-card.leaving { position: absolute; z-index: 1; pointer-events: none; transform-origin: top; }
-.leaving.deleted { background: color-mix(in srgb, var(--danger) 22%, var(--w-raise)); animation: fold 0.2s 0.15s ease-in forwards; }
-.leaving.fell { animation: fold 0.25s 0.45s ease-in forwards; }
+.leaving.deleted { background: color-mix(in srgb, var(--danger) 22%, var(--w-raise)); animation: fold 0.2s 0.15s var(--go) forwards; }
+.leaving.fell { animation: fold 0.25s 0.45s var(--go) forwards; }
 .leaving.fell .sprite { animation: faint 0.35s ease-out forwards; }
 .leaving.fell .card-level { color: #fff; background: var(--danger); }
 @keyframes fold { to { transform: scaleY(0); } }
@@ -402,10 +419,10 @@ select.input { cursor: pointer; }
 .stats-chart-label, .stats-section-title, .tb-section-title { margin-bottom: var(--s2); font-weight: 700; color: var(--strong); }
 .death-bars { display: flex; align-items: flex-end; gap: var(--s1); height: 12rem; border-bottom: var(--line) solid var(--w-dim); }
 .death-col { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; }
-.death-num { font-weight: 700; color: var(--red); line-height: 1.75rem; }
+.death-num { text-align: center; font-weight: 700; color: var(--red); line-height: 1.75rem; }
 .death-bar { background: var(--red); }
 .death-axis { display: flex; gap: var(--s1); color: var(--text-dim); }
-.death-axis span { flex: 1; min-width: 0; }
+.death-axis span { flex: 1; min-width: 0; text-align: center; }
 .stats-fallen-row { display: flex; align-items: center; gap: var(--s4); padding: var(--s2) 0; border-top: 1px solid var(--w-line); }
 .stats-fallen-sprite { width: 4rem; height: 4rem; flex: none; object-fit: contain; filter: grayscale(1); }
 .stats-fallen-info { flex: 1; min-width: 0; }
@@ -417,7 +434,7 @@ select.input { cursor: pointer; }
 
 /* ───────── Hall of fame ───────── */
 .hof-header, .hof-page-header { display: flex; align-items: flex-end; gap: var(--s4); flex-wrap: wrap; margin-bottom: var(--s6); }
-.hof-title, .hof-page-title { font-size: 4rem; line-height: 4rem; color: #fff; }
+.hof-title, .hof-page-title { font-size: var(--t-title); line-height: 3rem; color: #fff; }
 .hof-sub, .hof-page-sub { flex: 1; min-width: 12rem; padding-bottom: var(--s1); }
 .hof-page { max-width: 80rem; margin: 0 auto; padding: var(--s8) var(--s6); }
 .hof-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(30rem, 100%), 1fr)); gap: var(--s6); }
@@ -461,7 +478,7 @@ summary.guide-boss-header:focus-visible { outline-offset: calc(-1 * var(--s1)); 
 .guide-facts { margin: var(--s3) var(--s3) 0; padding: var(--s2) var(--s4); background: var(--w-raise); border-left: var(--s1) solid var(--teal); }
 .guide-side { padding-top: var(--s2); font-weight: 700; color: var(--strong); }
 .guide-mon-note { margin-top: var(--s2); color: var(--gold); }
-.guide-boss-card.beaten .guide-boss-name { color: var(--text-dim); text-decoration: line-through; }
+.guide-boss-card.beaten .guide-boss-name { color: #9DB6C6; text-decoration: line-through; }
 .guide-foot { padding: 0 var(--s3) var(--s3); }
 .match { margin: var(--s3) var(--s3) 0; padding: var(--s3) var(--s4); background: var(--w-raise); border: var(--line) solid var(--w-line); border-radius: var(--r); }
 .match h4 { margin-bottom: var(--s2); font-weight: 700; color: var(--strong); }
@@ -519,8 +536,17 @@ summary.guide-boss-header:focus-visible { outline-offset: calc(-1 * var(--s1)); 
 .modal-body { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3) var(--s4); padding: var(--s6); }
 .modal-body .wide { grid-column: 1 / -1; }
 .modal-body .input { width: 100%; }
-.modal-actions { display: flex; align-items: center; gap: var(--s2); padding: 0 var(--s6) var(--s6); }
+.modal-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); padding: 0 var(--s6) var(--s6); }
 .modal-actions .btn-danger { margin-left: auto; }
+.ask-body { padding: var(--s6); }
+#ask-modal { z-index: 1010; }
+#ask-modal .btn-danger { order: 1; }
+
+/* Winning a run: the team walks on, one after another, once */
+.win-stage { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s2); margin: calc(-1 * var(--s6)) calc(-1 * var(--s6)) var(--s6); padding: var(--s2) var(--s6) var(--s4); color: var(--strong); background: var(--w-sky); border-bottom: var(--line) solid var(--frame); }
+.win-sprite { background-image: radial-gradient(ellipse 48% 12% at 50% 80%, var(--w-ground) 98%, transparent); }
+.win-mon { animation: walk-on 0.45s calc(0.15s + var(--i) * 0.12s) var(--go) backwards; }
+@keyframes walk-on { from { opacity: 0; transform: translateX(-3rem); } }
 .bp-modal { width: min(34rem, 100%); max-height: 80vh; max-height: 80dvh; display: flex; flex-direction: column; overflow: hidden; }
 .bp-close, .dex-close-btn { width: 2rem; height: 2rem; flex: none; font-size: var(--t-head); line-height: 1; color: #fff; background: none; border: 0; }
 .bp-close:hover, .dex-close-btn:hover { background: var(--frame); }
@@ -596,7 +622,8 @@ summary.guide-boss-header:focus-visible { outline-offset: calc(-1 * var(--s1)); 
 @media (pointer: coarse) {
   .bp-close, .dex-close-btn, .tb-clear, .btn-delete-game, .enc-remove { min-width: 2.75rem; min-height: 2.75rem; }
   .btn-delete-game { opacity: 1; }
-  .btn-skip, .btn-unskip, .fact-filter-btn, .dex-btn, .guide-tabs button { min-height: 2.75rem; }
+  .btn-skip, .btn-unskip, .fact-filter-btn, .dex-btn, .guide-tabs button, .dex-link, .runs-drawer-toggle, .theme-switch, .zoom-btn, #zoom-reset-btn, #sidebar-toggle.collapsed { min-height: 2.75rem; }
+  .theme-switch span { line-height: 2.25rem; } .zoom-btn { min-width: 2.75rem; }
 }
 
 /* ───────── Scrollbars ───────── */
@@ -630,11 +657,12 @@ summary.guide-boss-header:focus-visible { outline-offset: calc(-1 * var(--s1)); 
   .header-right { gap: var(--s1); }
   .dex-btn { padding: 0 var(--s3); }
   .theme-switch { margin-left: 0; } .theme-switch span { padding: 0 var(--s2); }
-  .run-title, .hof-title, .hof-page-title { font-size: 3rem; line-height: 3rem; }
   .panel { padding: 0 var(--s4) var(--s4); }
   .panel-title { margin: 0 calc(-1 * var(--s4)) var(--s4); padding-left: var(--s4); padding-right: 4rem; }
   .pokemon-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); }
   .add-pokemon-form { grid-template-columns: 1fr 1fr; }
+  #add-location, #add-species { grid-column: 1 / -1; }
+  .home-team { grid-template-columns: repeat(3, 1fr); }
   .tab { padding: 0 var(--s5); }
   .guide-team { padding: var(--s2); }
   .guide-mon-row { display: grid; grid-template-columns: 6rem minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 0 var(--s3); }

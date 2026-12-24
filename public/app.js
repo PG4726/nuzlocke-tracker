@@ -478,27 +478,7 @@ function showFact(forceCat) {
 // These are small helper functions so we don't repeat ourselves.
 // Instead of writing fetch(...) everywhere, we call api.get(), api.post(), etc.
 
-const api = {
-  get: (url) =>
-    fetch(url).then(r => r.json()),
-
-  post: (url, body) =>
-    fetch(url, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body)
-    }).then(r => r.json()),
-
-  patch: (url, body) =>
-    fetch(url, {
-      method: 'PATCH',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body)
-    }).then(r => r.json()),
-
-  delete: (url) =>
-    fetch(url, { method: 'DELETE' }).then(r => r.json()),
-};
+// `api` lives in feedback.js, which also shows the bar when a request fails.
 
 
 // ─────────────────────────────────────────────
@@ -523,7 +503,7 @@ async function loadRuns() {
 function renderRunList(runs) {
   const container = document.getElementById('run-list');
   if (!runs.length) {
-    container.innerHTML = '<div class="empty-state">No runs yet.<br/>Pick a game above to start one.</div>';
+    container.innerHTML = '<div class="empty-state">No runs yet. Pick a game above to start one.</div>';
     return;
   }
 
@@ -544,14 +524,14 @@ function renderRunList(runs) {
       const statusColor = run.status === 'won'  ? 'var(--gold)'
                         : run.status === 'lost' ? 'var(--red)'
                         : 'var(--teal)';
-      return `<div class="run-item ${run.id === currentRunId ? 'active' : ''}" data-id="${run.id}">
+      return `<div class="run-item ${run.id === currentRunId ? 'active' : ''}" role="button" tabindex="0" data-id="${run.id}">
         <div class="run-item-name">${escapeHtml(run.game)} <span class="run-number">#${idx + 1}</span></div>
         <div class="run-item-meta" style="color:${statusColor}">${run.status.charAt(0).toUpperCase() + run.status.slice(1)}, ${run.badges} of ${getBadgeCount(run.game)} badges</div>
       </div>`;
     }).join('');
 
     html += `<div class="run-group">
-      <div class="run-group-header${hasActive ? ' has-active' : ''}" onclick="toggleGroup(this)">
+      <div class="run-group-header${hasActive ? ' has-active' : ''}" role="button" tabindex="0" aria-expanded="${hasActive}" onclick="toggleGroup(this)">
         <span class="run-group-name">${escapeHtml(game)}</span>
         <div class="run-group-right">
           <span class="run-group-count">${runCount} run${runCount !== 1 ? 's' : ''}</span>
@@ -575,23 +555,29 @@ function renderRunList(runs) {
 }
 
 function toggleGroup(header) {
-  header.nextElementSibling.classList.toggle('open');
+  header.setAttribute('aria-expanded', header.nextElementSibling.classList.toggle('open'));
 }
 
 async function createRun() {
   const input = document.getElementById('new-run-input');
   const game  = input.value;
-  if (!game) return;
-  await api.post('/api/runs', { game });
+  if (!game) { input.focus(); input.showPicker?.(); return; }
+  const run = await api.post('/api/runs', { game });
   input.value = '';
-  await loadRuns();
+  if (window.innerWidth < 900 && sidebarOpen) toggleSidebar();
+  switchTab('party');
+  await selectRun(run.id);
 }
 
 async function selectRun(id) {
+  await saveNotesIfChanged();          // never drop what was typed in the run being left
+  const ticket = selectRun.last = {};  // if another run is picked while this one loads, that one wins
+  const [run, mons] = await Promise.all([api.get(`/api/runs/${id}`), api.get(`/api/runs/${id}/pokemon`)]);
+  if (ticket !== selectRun.last) return;
   currentRunId = id;
-  const run   = await api.get(`/api/runs/${id}`);
-  allPokemon  = await api.get(`/api/runs/${id}/pokemon`);
-  currentRun  = run;
+  currentRun   = run;
+  allPokemon   = mons;
+  try { localStorage.setItem('nz-last-run', id); } catch (e) { /* the home screen just won't offer it */ }
 
   document.getElementById('no-run-msg').classList.add('hidden');
   document.getElementById('run-detail').classList.remove('hidden');
@@ -601,9 +587,10 @@ async function selectRun(id) {
   document.getElementById('run-title-display').textContent    = run.game;
   document.getElementById('run-title-display').dataset.game   = run.game;
   document.getElementById('run-date-display').textContent  =
-    'Started ' + new Date(run.created_at).toLocaleDateString();
+    'Started ' + niceDate(run.created_at);
   document.getElementById('run-status-select').value = run.status;
   document.getElementById('notes-textarea').value    = run.notes || '';
+  markNotes();
   updateStatusBadge(run.status);
   const maxB = getBadgeCount(run.game);
   document.getElementById('badge-count').textContent = run.badges;
@@ -629,14 +616,14 @@ async function selectRun(id) {
 
 async function deleteRun() {
   if (!currentRunId) return;
-  if (!confirm('Delete this run? This cannot be undone.')) return;
+  const n = allPokemon.length;
+  if (!await ask({
+    title: `Delete ${currentRun.game}?`,
+    text:  `${n ? `This run, its notes and its ${n} Pokémon go for good. Export it first if you might want it back.` : 'Nothing has been caught in it yet.'}`,
+    yes: 'Delete run', no: 'Keep it', danger: true,
+  })) return;
   await api.delete(`/api/runs/${currentRunId}`);
-  currentRunId = null;
-  allPokemon   = [];
-  updateActiveRunDisplay(null);
-  document.getElementById('run-detail').classList.add('hidden');
-  document.getElementById('no-run-msg').classList.remove('hidden');
-  await loadRuns();
+  await goHome();
 }
 
 async function deleteGame(gameName) {
@@ -644,25 +631,79 @@ async function deleteGame(gameName) {
   const runs = await api.get('/api/runs');
   const gameRuns = runs.filter(r => r.game === gameName);
   if (!gameRuns.length) return;
-  if (!confirm(`Delete ALL ${gameRuns.length} run(s) for "${gameName}"? This cannot be undone.`)) return;
+  const many = gameRuns.length > 1;
+  if (!await ask({
+    title: many ? `Delete all ${gameRuns.length} ${gameName} runs?` : `Delete your ${gameName} run?`,
+    text:  `${many ? 'They go' : 'It goes'} for good, with every Pokémon and note inside. Use "Back up all" first if you might want ${many ? 'them' : 'it'} back.`,
+    yes: many ? 'Delete all' : 'Delete run', no: many ? 'Keep them' : 'Keep it', danger: true,
+  })) return;
   for (const run of gameRuns) {
     await api.delete(`/api/runs/${run.id}`);
   }
-  if (gameRuns.some(r => r.id === currentRunId)) {
-    currentRunId = null;
-    allPokemon   = [];
-    document.getElementById('run-detail').classList.add('hidden');
-    document.getElementById('no-run-msg').classList.remove('hidden');
-  }
+  if (gameRuns.some(r => r.id === currentRunId)) await goHome();
+  else { await loadRuns(); if (!currentRunId) showLastRun(); }
+}
+
+// Back to the home screen, with no run open
+async function goHome() {
+  currentRunId = currentRun = null;
+  allPokemon   = [];
+  updateActiveRunDisplay(null);
+  document.getElementById('run-detail').classList.add('hidden');
+  document.getElementById('hof-section').classList.add('hidden');
+  document.getElementById('no-run-msg').classList.remove('hidden');
   await loadRuns();
+  await showLastRun();
+}
+
+// The home screen leads with the run you had open last, or the newest one still going
+async function showLastRun() {
+  const runs = await api.get('/api/runs');
+  let last;
+  try { last = Number(localStorage.getItem('nz-last-run')); } catch (e) { /* storage blocked */ }
+  const run = runs.find(r => r.id === last)
+    || [...runs].sort((a, b) => (a.status !== 'active') - (b.status !== 'active') || new Date(b.created_at) - new Date(a.created_at))[0];
+  const hero = document.getElementById('home-hero');
+  if (!run) {
+    hero.innerHTML = `<h2>Start your first run</h2>
+      <p>Pick the game you are playing. The tracker brings its routes, encounters and bosses.</p>
+      <button class="btn btn-primary" onclick="startNewRun()">Choose a game</button>`;
+    return;
+  }
+  const mons  = await api.get(`/api/runs/${run.id}/pokemon`);
+  const team  = mons.filter(m => m.status === 'party').slice(0, 6);
+  const count = mons.filter(m => m.status === 'dead').length;
+  hero.innerHTML = `<h2>${escapeHtml(run.game)}</h2>
+    <p>${run.badges} of ${getBadgeCount(run.game)} badges, ${mons.length} caught, ${count} fallen</p>
+    ${team.length ? `<div class="home-team">${team.map(m => `<div class="home-mon">${spriteImg(m.species, 'home-sprite')}<span>${escapeHtml(m.nickname || m.species)}</span></div>`).join('')}</div>` : ''}
+    <div class="home-actions">
+      <button class="btn btn-primary" onclick="selectRun(${run.id})">${run.status === 'active' ? 'Continue' : 'Open'} this run</button>
+      <button class="btn" onclick="startNewRun()">Start a new run</button>
+    </div>`;
+}
+
+function startNewRun() {
+  if (!sidebarOpen) toggleSidebar();
+  if (!document.getElementById('runs-drawer').classList.contains('open')) toggleRunsDrawer();
+  document.getElementById('new-run-input').focus();
+}
+
+// From an empty party, box or log straight to the form that fills it
+function startAdding(status = 'party') {
+  switchTab('party');
+  document.getElementById('add-status').value = status;
+  document.getElementById('add-location').focus();
 }
 
 async function updateRunStatus() {
-  const status = document.getElementById('run-status-select').value;
-  await patchRun({ status });
+  const select = document.getElementById('run-status-select');
+  const status = select.value, was = currentRun.status;
+  try { await patchRun({ status }); }
+  catch (e) { select.value = was; throw e; }   // show what is really saved
   updateStatusBadge(status);
   refreshRunTools();
   await loadRuns();
+  if (status === 'won' && was !== 'won') await celebrateWin(currentRun, allPokemon);
 }
 
 function updateStatusBadge(status) {
@@ -813,11 +854,13 @@ function currentGameName() {
 async function addPokemon() {
   const species  = document.getElementById('add-species').value.trim();
   const nickname = document.getElementById('add-nickname').value.trim();
-  const level    = Number(document.getElementById('add-level').value) || 1;
+  const levelEl  = document.getElementById('add-level');
+  const level    = Number(levelEl.value);
   const location = document.getElementById('add-location').value.trim();
   const status   = document.getElementById('add-status').value;
 
-  if (!species) { alert('Please select a species!'); return; }
+  if (!species) { fieldError(document.getElementById('add-species'), 'Pick a species first.'); return; }
+  if (!(level >= 1 && level <= 100)) { fieldError(levelEl, `Give ${species} a level from 1 to 100. The level cap needs it.`); return; }
 
   const newMon = await api.post(`/api/runs/${currentRunId}/pokemon`, {
     species, nickname, level, location, status
@@ -851,7 +894,7 @@ function renderParty() {
   document.getElementById('party-list').innerHTML =
     party.length
       ? party.map(pokemonCardHTML).join('')
-      : '<div class="empty-state">Your party is empty. Add a Pokémon above.</div>';
+      : `<div class="empty-state"><p>Nobody in your party yet. Fill in the row above and your first catch shows up here.</p></div>`;
   attachCardListeners('party-list');
 }
 
@@ -860,7 +903,7 @@ function renderBox() {
   document.getElementById('box-list').innerHTML =
     box.length
       ? box.map(pokemonCardHTML).join('')
-      : '<div class="empty-state">Your PC box is empty.</div>';
+      : `<div class="empty-state"><p>Your PC box is empty. Pokémon you are not using wait here.</p><button class="btn" onclick="startAdding('box')">Add one to the box</button></div>`;
   attachCardListeners('box-list');
 }
 
@@ -876,7 +919,7 @@ function renderGraveyard() {
 function renderLog() {
   const tbody = document.getElementById('log-tbody');
   if (!allPokemon.length) {
-    tbody.innerHTML = '<tr><td colspan="5" style="color:var(--text-dim)">No Pokémon caught yet.</td></tr>';
+    tbody.innerHTML = `<tr><td colspan="5"><div class="empty-state"><p>Nothing caught yet. Every encounter you add is listed here.</p><button class="btn" onclick="startAdding()">Add a Pokémon</button></div></td></tr>`;
     return;
   }
 
@@ -954,7 +997,7 @@ function pokemonCardHTML(mon) {
   const typeLine = types.length ? `<div class="type-pills">${typePills}</div>` : '';
 
   return `
-    <div class="pokemon-card ${mon.status === 'dead' ? 'dead' : ''}" data-id="${mon.id}">
+    <div class="pokemon-card ${mon.status === 'dead' ? 'dead' : ''}" data-id="${mon.id}" tabindex="0" role="group" aria-label="${escapeHtml(mon.nickname || mon.species)}, level ${mon.level}. Press Enter to edit">
       <div class="card-inner">
         ${sprite}
         <span class="card-level${cap ? ' over' : ''}">Lv.${mon.level}</span>
@@ -972,6 +1015,7 @@ function pokemonCardHTML(mon) {
 function attachCardListeners(containerId) {
   document.getElementById(containerId).querySelectorAll('.pokemon-card').forEach(card => {
     card.addEventListener('click', () => openEditModal(Number(card.dataset.id)));
+    card.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target === card) { e.preventDefault(); card.click(); } });
     card.querySelector('.dex-link').addEventListener('click', e => {
       e.stopPropagation();
       openDexFor(e.currentTarget.dataset.species);
@@ -996,31 +1040,31 @@ function openEditModal(monId) {
   document.getElementById('edit-location').value = mon.location || '';
   document.getElementById('edit-status').value   = mon.status;
   document.getElementById('edit-cause').value    = mon.cause_of_death || '';
+  document.getElementById('edit-death-badges').value = mon.status === 'dead' ? mon.badges_at_death ?? '' : currentRun.badges || 0;
 
   syncCauseField();
+  holdPage(true);
   document.getElementById('edit-modal').classList.remove('hidden');
   document.getElementById('edit-nickname').focus();
 }
 
 function syncCauseField() {
-  document.getElementById('edit-cause-field').classList.toggle('hidden', document.getElementById('edit-status').value !== 'dead');
+  const alive = document.getElementById('edit-status').value !== 'dead';
+  ['edit-cause-field', 'edit-death-badges-field'].forEach(id => document.getElementById(id).classList.toggle('hidden', alive));
 }
 
 function closeEditModal() {
   editingMonId = null;
   document.getElementById('edit-modal').classList.add('hidden');
+  holdPage(false);
 }
 
 async function saveEdit() {
   if (!editingMonId) return;
 
   const newStatus = document.getElementById('edit-status').value;
-  // Capture badge count at time of death
-  let badgesAtDeath = undefined;
-  if (newStatus === 'dead') {
-    const currentRun = await api.get(`/api/runs/${currentRunId}`);
-    badgesAtDeath = currentRun.badges;
-  }
+  // How many badges you had when it died. Starts at today's count, and later edits leave it alone.
+  const deathBadges = document.getElementById('edit-death-badges').value;
 
   const updated = await api.patch(`/api/pokemon/${editingMonId}`, {
     species:         document.getElementById('edit-species').value.trim(),
@@ -1029,7 +1073,7 @@ async function saveEdit() {
     location:        document.getElementById('edit-location').value.trim(),
     status:          newStatus,
     cause_of_death:  document.getElementById('edit-cause').value.trim(),
-    ...(badgesAtDeath !== undefined && { badges_at_death: badgesAtDeath }),
+    ...(newStatus === 'dead' && deathBadges !== '' && { badges_at_death: Math.min(getBadgeCount(currentGameName()), Math.max(0, Number(deathBadges) || 0)) }),
   });
 
   // Replace the old entry in our local array
@@ -1052,11 +1096,18 @@ async function saveEdit() {
   checkDupe();
   drawGuide();
   playLeave();
+  // The cards were redrawn, so give the keyboard its place back
+  document.querySelector(`.tab-content.active .pokemon-card[data-id="${updated.id}"]`)?.focus({ preventScroll: true });
 }
 
 async function deleteMonFromModal() {
   if (!editingMonId) return;
-  if (!confirm('Remove this Pokémon from the run?')) return;
+  const mon  = allPokemon.find(m => m.id === editingMonId);
+  if (!await ask({
+    title: `Remove ${mon.nickname || mon.species}?`,
+    text:  'This is for mistakes. If it died, set "Where it is now" to Dead instead, so it stays in your graveyard.',
+    yes: 'Remove', no: 'Keep it', danger: true,
+  })) return;
 
   await api.delete(`/api/pokemon/${editingMonId}`);
   allPokemon = allPokemon.filter(m => m.id !== editingMonId);
@@ -1377,6 +1428,12 @@ function renderStats() {
   const total   = allPokemon.length;
   const maxB    = getBadgeCount(currentGameName());
 
+  if (!total) {
+    container.innerHTML = `<div class="panel"><div class="panel-title">Run statistics</div>
+      <div class="empty-state"><p>Survival rate, deaths and your fallen roster show up here after your first catch.</p><button class="btn" onclick="startAdding()">Add a Pokémon</button></div></div>`;
+    return;
+  }
+
   // ── Summary bar ──
   const survivalRate = total > 0 ? Math.round((alive.length / total) * 100) : 0;
   const summaryHtml = `
@@ -1456,12 +1513,15 @@ function renderStats() {
 }
 
 
-function showHallOfFame() {
+async function showHallOfFame() {
+  await saveNotesIfChanged();
+  if (window.innerWidth < 900 && sidebarOpen) toggleSidebar();
   // Hide run detail + home screen, show HOF
   document.getElementById('no-run-msg').classList.add('hidden');
   document.getElementById('run-detail').classList.add('hidden');
   document.getElementById('hof-section').classList.remove('hidden');
-  currentRunId = null;
+  currentRunId = currentRun = null;
+  updateActiveRunDisplay(null);
   // Deselect any active run in sidebar
   document.querySelectorAll('.run-item').forEach(el => el.classList.remove('active'));
   renderHallOfFame();
@@ -1469,13 +1529,12 @@ function showHallOfFame() {
 
 async function renderHallOfFame() {
   const container = document.getElementById('hof-list');
-  container.innerHTML = '<div class="hof-empty">Loading…</div>';
 
   const allRuns = await api.get('/api/runs');
   const wonRuns = allRuns.filter(r => r.status === 'won');
 
   if (!wonRuns.length) {
-    container.innerHTML = '<div class="hof-empty">No completed runs yet. Win a Nuzlocke to enter the Hall of Fame.</div>';
+    container.innerHTML = `<div class="hof-empty"><p>Nobody here yet. Set a run to Won and its team is remembered here.</p><button class="btn" onclick="goHome()">Back to your runs</button></div>`;
     return;
   }
 
@@ -1495,7 +1554,7 @@ async function renderHallOfFame() {
     const runNum     = gameCount[run.game];
     const party      = pokemon.filter(m => m.status === 'party' || m.status === 'box');
     const deathCount = pokemon.filter(m => m.status === 'dead').length;
-    const date       = new Date(run.created_at).toLocaleDateString();
+    const date       = niceDate(run.created_at);
     const notesSnip  = (run.notes || '').trim();
 
     const sprites = party.slice(0, 6).map(mon => `
@@ -1528,9 +1587,20 @@ async function renderHallOfFame() {
 
 
 
+const notesChanged = () => !!currentRun && document.getElementById('notes-textarea').value !== (currentRun.notes || '');
+
+function markNotes() {
+  document.getElementById('notes-state').textContent = notesChanged() ? 'Not saved yet' : '';
+}
+
+async function saveNotesIfChanged() {
+  if (notesChanged()) await patchRun({ notes: document.getElementById('notes-textarea').value });
+}
+
 async function saveNotes() {
   const notes = document.getElementById('notes-textarea').value;
-  await api.patch(`/api/runs/${currentRunId}`, { notes });
+  await patchRun({ notes });
+  markNotes();
 
   // The button itself says it worked, then goes back to being a button
   const btn = document.getElementById('save-notes-btn');
@@ -1754,7 +1824,7 @@ function openBoxPicker(slotIndex) {
           `<span class="type-pill" style="${typeStyle(t)}">${t}</span>`
         ).join('');
         return `
-          <div class="bp-mon-row" onclick="assignSlot(${slotIndex},'${escapeHtml(mon.species).replace(/'/g,"\\'")}')">
+          <div class="bp-mon-row" role="button" tabindex="0" onclick="assignSlot(${slotIndex},'${escapeHtml(mon.species).replace(/'/g,"\\'")}')">
             ${spriteImg(mon.species, 'bp-sprite')}
             <div class="bp-mon-info">
               <div class="bp-mon-name">${escapeHtml(mon.nickname || mon.species)}</div>
@@ -1807,7 +1877,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('hof-btn').addEventListener('click', showHallOfFame);
 
   // Runs
-  document.getElementById('create-run-btn').addEventListener('click', createRun);
+  document.getElementById('create-run-btn').addEventListener('click', whileBusy(createRun));
   document.getElementById('delete-run-btn').addEventListener('click', deleteRun);
   document.getElementById('run-status-select').addEventListener('change', updateRunStatus);
 
@@ -1844,10 +1914,12 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
 
   // Add Pokémon
-  document.getElementById('add-pokemon-btn').addEventListener('click', addPokemon);
+  document.getElementById('add-pokemon-btn').addEventListener('click', whileBusy(addPokemon));
 
   // Notes
   document.getElementById('save-notes-btn').addEventListener('click', saveNotes);
+  document.getElementById('notes-textarea').addEventListener('input', markNotes);
+  window.addEventListener('beforeunload', e => { if (notesChanged()) e.preventDefault(); });
 
   // Tabs
   document.querySelectorAll('.tab').forEach(btn => {
@@ -1865,7 +1937,10 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // Edit Modal
   document.getElementById('edit-status').addEventListener('change', syncCauseField);
-  document.getElementById('edit-save-btn').addEventListener('click', saveEdit);
+  document.getElementById('edit-save-btn').addEventListener('click', whileBusy(saveEdit));
+  document.querySelector('#edit-modal .modal-body').addEventListener('keydown', e => {
+    if (e.key === 'Enter' && e.target.tagName === 'INPUT') document.getElementById('edit-save-btn').click();
+  });
   document.getElementById('edit-delete-btn').addEventListener('click', deleteMonFromModal);
   document.getElementById('edit-cancel-btn').addEventListener('click', closeEditModal);
   document.getElementById('edit-modal').addEventListener('click', e => {
@@ -1886,6 +1961,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (e.target === e.currentTarget) toggleCalc();
   });
 
+  // Rows that act as buttons answer Enter and Space like buttons
+  document.addEventListener('keydown', e => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role="button"]')) { e.preventDefault(); e.target.click(); }
+  });
+
   // Escape closes whichever window is on top
   document.addEventListener('keydown', e => {
     if (e.key !== 'Escape') return;
@@ -1896,4 +1976,5 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
 
   loadRuns();
+  showLastRun();
 });

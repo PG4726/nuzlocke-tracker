@@ -25,6 +25,9 @@
     </div>
   </header>
 
+  <!-- Says when something did not save or load (feedback.js) -->
+  <div id="fail-bar" class="hidden" role="alert"></div>
+
   <!-- ── MAIN LAYOUT ── -->
   <main class="layout">
 
@@ -55,7 +58,6 @@
           </div>
           <!-- Run list renders here -->
           <div id="run-list" class="run-list">
-            <div class="empty-state">No runs yet. Pick a game above to start one.</div>
           </div>
         </div>
 
@@ -82,10 +84,7 @@
       <!-- Shown when no run is selected -->
       <div class="no-run-selected" id="no-run-msg">
         <div class="home-screen">
-          <div class="home-hero">
-            <h2>Pick a run to continue.</h2>
-            <p>Choose one from the list on the left, or start a new one with the game you are playing.</p>
-          </div>
+          <div class="home-hero" id="home-hero"></div>
           <div class="fact-card" id="fact-card">
             <div class="fact-card-header">
               <span class="fact-label">Did you know?</span>
@@ -204,6 +203,7 @@
               </select>
               <button class="btn btn-primary" id="add-pokemon-btn">Add</button>
             </div>
+            <div id="add-error" class="field-error hidden" role="alert"></div>
             <div id="dupe-alert" class="dupe-alert hidden" role="status"></div>
             <div id="party-list" class="pokemon-grid"></div>
           </div>
@@ -284,6 +284,7 @@
               placeholder="Strategy, deaths, close calls"
             ></textarea>
             <button class="btn btn-primary btn-confirm" id="save-notes-btn"><span class="say-do">Save notes</span><span class="say-done" aria-hidden="true"><svg viewBox="0 0 16 12" width="20" height="15"><path d="M1 6l4.5 4.5L15 1" pathLength="1"/></svg>Saved</span></button>
+            <span id="notes-state" class="notes-state"></span>
             <span id="notes-saved-msg" class="sr-only" role="status"></span>
           </div>
         </div>
@@ -319,6 +320,7 @@
           <option value="dead">Dead</option>
         </select></label>
         <label class="field wide" id="edit-cause-field"><span>Cause of death</span><input class="input" id="edit-cause" /></label>
+        <label class="field wide" id="edit-death-badges-field"><span>Badges you had when it died</span><input class="input" id="edit-death-badges" type="number" min="0" max="18" /></label>
       </div>
       <div class="modal-actions">
         <button class="btn btn-primary" id="edit-save-btn">Save</button>
@@ -327,6 +329,9 @@
       </div>
     </div>
   </div>
+
+  <!-- ── QUESTIONS AND THE WIN SCREEN (feedback.js) ── -->
+  <div class="modal-overlay hidden" id="ask-modal"></div>
 
   <script src="gamedata.js"></script>
   <script src="badgedata.js"></script>
@@ -357,6 +362,7 @@
   <script src="typedata.js"></script>
   <script src="typechanges.js"></script>
   <script src="dexdata.js"></script>
+  <script src="feedback.js"></script>
   <script src="runtools.js"></script>
   <script src="app.js"></script>
 

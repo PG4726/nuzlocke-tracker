@@ -37,7 +37,7 @@
       try {
         const won = (await fetch('/api/runs').then(r => r.json())).filter(r => r.status === 'won');
         if (!won.length) {
-          list.innerHTML = '<p class="hof-empty">No completed runs yet. Win a Nuzlocke to enter the Hall of Fame.</p>';
+          list.innerHTML = '<div class="hof-empty"><p>Nobody here yet. Set a run to Won and its team is remembered here.</p><a class="btn" href="/">Back to your runs</a></div>';
           return;
         }
         const teams = await Promise.all(won.map(run => fetch(`/api/runs/${run.id}/pokemon`).then(r => r.json())));
@@ -57,7 +57,7 @@
               <div class="hof-card-top">
                 <div>
                   <div class="hof-game">${escapeHtml(run.game)} <span class="hof-run-num">#${num}</span></div>
-                  <div class="hof-meta">Started ${new Date(run.created_at).toLocaleDateString()}</div>
+                  <div class="hof-meta">Started ${new Date(run.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</div>
                 </div>
                 <span class="hof-won-badge">Won</span>
               </div>
@@ -72,7 +72,7 @@
         }).join('');
       } catch (err) {
         console.error(err);
-        list.innerHTML = '<p class="hof-empty">Your runs did not load. Check that the server is running, then refresh.</p>';
+        list.innerHTML = '<p class="hof-empty">Your runs did not load. Start the server with "node server.js", then refresh.</p>';
       }
     }
     loadHallOfFame();
