@@ -14,11 +14,34 @@ function syncThemeSwitch() {
   document.querySelectorAll('.theme-switch').forEach(b => b.setAttribute('aria-checked', String(dark)));
 }
 
-function toggleTheme() {
+const lessMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function flipTheme() {
   const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
   document.documentElement.dataset.theme = next;
   try { localStorage.setItem('nz-theme', next); } catch (e) { /* fine, it just won't be remembered */ }
   syncThemeSwitch();
+}
+
+// The new theme opens out of the switch as a slanted plate, the shape the rest of the page uses.
+// Browsers without view transitions, and people who asked for less motion, get the plain switch.
+function toggleTheme() {
+  if (!document.startViewTransition || lessMotion()) { flipTheme(); return; }
+  const btn = [...document.querySelectorAll('.theme-switch')].find(b => b.offsetParent) || document.body;
+  const box = btn.getBoundingClientRect();
+  const x = box.left + box.width / 2, y = box.top + box.height / 2;
+  const plate = (w, h) => {
+    const lean = h * 0.53;   // same angle as the diagonal behind the page
+    return `polygon(${x - w + lean}px ${y - h}px, ${x + w + lean}px ${y - h}px, ${x + w - lean}px ${y + h}px, ${x - w - lean}px ${y + h}px)`;
+  };
+  const h = Math.max(y, innerHeight - y);
+  const w = Math.max(x, innerWidth - x) + h * 0.53;
+  document.startViewTransition(flipTheme).ready.then(() => {
+    document.documentElement.animate(
+      { clipPath: [plate(0, 0), plate(w, h)] },
+      { duration: 450, easing: 'cubic-bezier(0.3, 0, 0.2, 1)', pseudoElement: '::view-transition-new(root)' }
+    );
+  }).catch(() => { /* a second press cut this one short: the theme still changed */ });
 }
 
 document.addEventListener('DOMContentLoaded', syncThemeSwitch);

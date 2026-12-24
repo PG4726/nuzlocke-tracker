@@ -758,18 +758,30 @@ async function changeBadges(delta) {
   const maxBadge = getBadgeCount(currentGameName());
   const newCount = Math.max(0, Math.min(maxBadge, run.badges + delta));
   const updated  = await api.patch(`/api/runs/${currentRunId}`, { badges: newCount });
-  document.getElementById('badge-count').textContent = updated.badges;
+  rollNumber(document.getElementById('badge-count'), run.badges, updated.badges);
   document.querySelector('.badge-label').textContent  = `of ${maxBadge} badges`;
-  updateBadgePips(updated.badges, maxBadge);
+  updateBadgePips(updated.badges, maxBadge, updated.badges > run.badges);
   await loadRuns();
 }
 
-function updateBadgePips(count, maxBadges) {
+// Each digit that changed rolls into place. Up when the number grows, down when it drops.
+function rollNumber(el, from, to) {
+  el.textContent = to;
+  if (from === to || lessMotion()) return;
+  const now = String(to), was = String(from).padStart(now.length, ' ').slice(-now.length);
+  el.innerHTML = [...now].map((d, i) => d === was[i] ? d
+    : `<span class="roll ${to > from ? '' : 'roll-down'}"><span class="roll-was" aria-hidden="true">${was[i]}</span><span class="roll-now">${d}</span></span>`
+  ).join('');
+  clearTimeout(rollNumber.timer);
+  rollNumber.timer = setTimeout(() => { el.textContent = to; }, 350);
+}
+
+function updateBadgePips(count, maxBadges, justEarned) {
   const total = maxBadges || getBadgeCount(currentGameName()) || 8;
   const pips  = document.getElementById('badge-pips');
   if (!pips) return;
   pips.innerHTML = Array.from({ length: total }, (_, i) =>
-    `<div class="badge-pip ${i < count ? 'earned' : ''}"></div>`
+    `<div class="badge-pip ${i < count ? 'earned' : ''} ${justEarned && i === count - 1 ? 'just-earned' : ''}"></div>`
   ).join('');
 }
 
@@ -862,6 +874,47 @@ function renderLog() {
       <td><span class="log-status ${m.status}">${m.status.charAt(0).toUpperCase() + m.status.slice(1)}</span></td>
     </tr>
   `).join('');
+}
+
+// ─────────────────────────────────────────────
+//  LEAVING A LIST
+// ─────────────────────────────────────────────
+// Call before re-rendering. It remembers where the cards are, and returns a function to call
+// after the re-render that plays the change:
+//   'fell'    the card drains to grey, folds away, and the others close the gap
+//   'deleted' the same fold, tinted red
+//   'moved'   party ⇄ box happens all the time, so the others just close the gap
+// The list itself is already up to date by then, so nothing waits for the animation.
+function watchCardLeave(monId, how) {
+  const card = [...document.querySelectorAll(`.pokemon-card[data-id="${monId}"]`)].find(c => c.offsetParent);
+  if (!card || lessMotion()) return () => {};
+  const grid   = card.parentElement;
+  const spots  = new Map([...grid.children].map(c => [c.dataset.id, { x: c.offsetLeft, y: c.offsetTop }]));
+  const height = grid.offsetHeight;
+  const box    = { left: card.offsetLeft, top: card.offsetTop, width: card.offsetWidth, height: card.offsetHeight };
+
+  return () => {
+    const fold = how === 'moved' ? 0 : how === 'fell' ? 700 : 350;
+    if (fold) {
+      const ghost = card.cloneNode(true);
+      ghost.removeAttribute('data-id');
+      ghost.setAttribute('aria-hidden', 'true');
+      ghost.inert = true;
+      ghost.classList.add('leaving', how);
+      for (const k in box) ghost.style[k] = box[k] + 'px';
+      grid.append(ghost);
+      setTimeout(() => ghost.remove(), fold);
+    }
+    const wait = Math.max(0, fold - 100);
+    const glide = { duration: 250, delay: wait, easing: 'cubic-bezier(0.2, 0, 0, 1)', fill: 'backwards' };
+    grid.querySelectorAll('.pokemon-card[data-id]').forEach(c => {
+      const was = spots.get(c.dataset.id);
+      const dx = was ? was.x - c.offsetLeft : 0, dy = was ? was.y - c.offsetTop : 0;
+      if (dx || dy) c.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: 'none' }], glide);
+    });
+    const newHeight = grid.offsetHeight;
+    if (newHeight < height) grid.animate([{ minHeight: height + 'px' }, { minHeight: newHeight + 'px' }], glide);
+  };
 }
 
 // Build the HTML string for one Pokémon card
@@ -964,8 +1017,10 @@ async function saveEdit() {
 
   // Replace the old entry in our local array
   const idx = allPokemon.findIndex(m => m.id === editingMonId);
+  const before = idx !== -1 ? allPokemon[idx].status : newStatus;
   if (idx !== -1) allPokemon[idx] = updated;
 
+  const playLeave = before === newStatus ? () => {} : watchCardLeave(updated.id, newStatus === 'dead' ? 'fell' : 'moved');
   closeEditModal();
   initTeamBuilderFromParty();
   renderTeamBuilder();
@@ -975,6 +1030,7 @@ async function saveEdit() {
   renderLog();
   renderRoutes();
   renderStats();
+  playLeave();
 }
 
 async function deleteMonFromModal() {
@@ -984,6 +1040,7 @@ async function deleteMonFromModal() {
   await api.delete(`/api/pokemon/${editingMonId}`);
   allPokemon = allPokemon.filter(m => m.id !== editingMonId);
 
+  const playLeave = watchCardLeave(editingMonId, 'deleted');
   closeEditModal();
   initTeamBuilderFromParty();
   renderTeamBuilder();
@@ -993,6 +1050,7 @@ async function deleteMonFromModal() {
   renderLog();
   renderRoutes();
   renderStats();
+  playLeave();
 }
 // ─────────────────────────────────────────────
 
@@ -1434,9 +1492,13 @@ async function saveNotes() {
   const notes = document.getElementById('notes-textarea').value;
   await api.patch(`/api/runs/${currentRunId}`, { notes });
 
+  // The button itself says it worked, then goes back to being a button
+  const btn = document.getElementById('save-notes-btn');
   const msg = document.getElementById('notes-saved-msg');
-  msg.classList.remove('hidden');
-  setTimeout(() => msg.classList.add('hidden'), 2000);
+  btn.classList.add('done');
+  msg.textContent = 'Notes saved';
+  clearTimeout(saveNotes.timer);
+  saveNotes.timer = setTimeout(() => { btn.classList.remove('done'); msg.textContent = ''; }, 2000);
 }
 
 
@@ -1739,6 +1801,15 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.querySelectorAll('.tab').forEach(btn => {
     btn.addEventListener('click', () => switchTab(btn.dataset.tab));
   });
+
+  // Fade the tab strip on whichever side still has tabs to scroll to
+  const strip = document.querySelector('.tab-nav');
+  const markStrip = () => {
+    strip.classList.toggle('more-left',  strip.scrollLeft > 4);
+    strip.classList.toggle('more-right', strip.scrollLeft + strip.clientWidth < strip.scrollWidth - 4);
+  };
+  strip.addEventListener('scroll', markStrip, { passive: true });
+  new ResizeObserver(markStrip).observe(strip);
 
   // Edit Modal
   document.getElementById('edit-status').addEventListener('change', syncCauseField);

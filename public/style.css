@@ -77,12 +77,14 @@
   color-scheme: light;
 }
 :root[data-theme="dark"] :is(.panel, .modal, .bp-modal, .repel-strats-card, .fact-card, .hof-card, .dex-panel, .menu-window) { color-scheme: dark; }
+/* Shadows barely show on dark, so what floats above the page is one step lighter instead. */
+:root[data-theme="dark"] :is(.modal, .bp-modal) { --w-bg: #20394B; --w-raise: #2B4A5F; --w-line: #4A6E85; --w-dim: #B4CAD7; --w-rim: #3D6078; }
 
 /* ───────── Base ───────── */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { overflow-x: clip; }
 body {
-  min-height: 100vh; overflow-x: clip;
+  min-height: 100vh; min-height: 100dvh; overflow-x: clip;
   font: 400 var(--t-body)/2rem var(--font);
   color: var(--text);
   background: var(--night) linear-gradient(118deg, var(--night) 58%, var(--night-2) 58%) fixed;
@@ -121,7 +123,7 @@ b, strong { font-weight: 700; }
 :root[data-theme="dark"] .theme-switch span:last-child { color: #fff; background: #0B1720; }
 
 /* ───────── Layout ───────── */
-.layout { max-width: 104rem; margin: 0 auto; padding: var(--s6) var(--s8) var(--s12) calc(var(--side) + var(--s12)); min-height: calc(100vh - var(--head)); }
+.layout { max-width: 104rem; margin: 0 auto; padding: var(--s6) var(--s8) var(--s12) calc(var(--side) + var(--s12)); min-height: calc(100vh - var(--head)); min-height: calc(100dvh - var(--head)); }
 .layout.sidebar-hidden { padding-left: var(--s12); }
 
 /* ───────── Windows ───────── */
@@ -138,7 +140,7 @@ b, strong { font-weight: 700; }
 /* ───────── Sidebar ───────── */
 .sidebar {
   position: fixed; top: var(--head); left: 0; z-index: 50;
-  width: var(--side); height: calc(100vh - var(--head)); padding: var(--s4);
+  width: var(--side); height: calc(100vh - var(--head)); height: calc(100dvh - var(--head)); padding: var(--s4);
   display: flex; flex-direction: column; overflow: hidden auto;
   background: #0A141C; border-right: var(--s1) solid var(--steel);
   transition: transform 0.2s ease-out;
@@ -286,11 +288,26 @@ select.input { cursor: pointer; }
 .badge-pips { flex: 1; display: flex; gap: var(--s1); min-width: 14rem; max-width: 40rem; }
 .badge-pip { flex: 1; height: 1.5rem; background: var(--w-sink); clip-path: var(--slant); }
 .badge-pip.earned { background: var(--plate); }
+/* A new badge fills its plate from the left, once */
+.badge-pip.just-earned { background: var(--w-sink); }
+.badge-pip.just-earned::before { content: ''; display: block; height: 100%; background: var(--plate); animation: fill-plate 0.45s 0.1s cubic-bezier(0.2, 0, 0, 1) backwards; }
+@keyframes fill-plate { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+.roll { position: relative; display: inline-block; overflow: clip; }
+.roll > span { display: block; animation: 0.3s cubic-bezier(0.2, 0, 0, 1) both; }
+.roll-was { position: absolute; inset: 0; animation-name: roll-out !important; }
+.roll-now { animation-name: roll-in !important; }
+.roll-down { --from: -1; }
+@keyframes roll-out { to { transform: translateY(calc(-100% * var(--from, 1))); } }
+@keyframes roll-in { from { transform: translateY(calc(100% * var(--from, 1))); } }
 
 /* ───────── Tabs: the page strip from the Gen 5 summary screen ───────── */
 .run-body { display: flex; flex-direction: column; }
 .tab-nav { display: flex; gap: var(--s1); overflow-x: auto; margin-bottom: var(--s4); scrollbar-width: none; }
 .tab-nav::-webkit-scrollbar { display: none; }
+/* Fades into the scene on the side that still has tabs to scroll to */
+.tab-nav.more-right { mask-image: linear-gradient(90deg, #000 calc(100% - 4rem), #0000); }
+.tab-nav.more-left  { mask-image: linear-gradient(90deg, #0000, #000 4rem); }
+.tab-nav.more-left.more-right { mask-image: linear-gradient(90deg, #0000, #000 4rem calc(100% - 4rem), #0000); }
 .tab { flex: none; height: 3rem; padding: 0 var(--s6); font-weight: 700; color: #fff; background: var(--steel); border: 0; clip-path: var(--slant); }
 .tab:hover { background: var(--steel-2); }
 .tab.active { color: var(--plate-ink); background: var(--plate); }
@@ -313,7 +330,7 @@ select.input { cursor: pointer; }
 .sprite-unknown { display: flex; align-items: center; justify-content: center; width: 4rem; height: 4rem; font-weight: 700; font-size: var(--t-head); color: var(--w-dim); }
 
 /* ───────── Pokémon cards ───────── */
-.pokemon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: var(--s3); }
+.pokemon-grid { position: relative; display: grid; align-content: start; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: var(--s3); }
 .pokemon-grid > .empty-state { grid-column: 1 / -1; }
 .pokemon-card { position: relative; cursor: pointer; background: var(--w-raise); border: var(--line) solid var(--frame); border-radius: var(--r); box-shadow: var(--edge); overflow: hidden; }
 .pokemon-card:hover, .pokemon-card:focus-visible { border-color: var(--teal); }
@@ -331,13 +348,29 @@ select.input { cursor: pointer; }
 .pokemon-card.dead .sprite-wrap { background: var(--w-sink); }
 .pokemon-card.dead .sprite { filter: grayscale(1); opacity: 0.6; }
 .pokemon-card.dead .card-level { color: #fff; background: var(--danger); }
+/* The copy that stays behind for a moment when a card leaves its list (watchCardLeave in app.js) */
+.pokemon-card.leaving { position: absolute; z-index: 1; pointer-events: none; transform-origin: top; }
+.leaving.deleted { background: color-mix(in srgb, var(--danger) 22%, var(--w-raise)); animation: fold 0.2s 0.15s ease-in forwards; }
+.leaving.fell { animation: fold 0.25s 0.45s ease-in forwards; }
+.leaving.fell .sprite { animation: faint 0.35s ease-out forwards; }
+.leaving.fell .card-level { color: #fff; background: var(--danger); }
+@keyframes fold { to { transform: scaleY(0); } }
+@keyframes faint { to { filter: grayscale(1); opacity: 0.6; transform: translateY(0.75rem); } }
 
 .type-pills { display: flex; gap: var(--s1); flex-wrap: wrap; }
 .type-pill, .guide-type-pill, .tb-gap-pill, .tb-def-type { padding: 0 var(--s2); font-size: var(--t-small); font-weight: 700; line-height: 1.5rem; white-space: nowrap; border-radius: var(--line); }
 
 /* ───────── Notes, graveyard ───────── */
 .notes-area { height: auto; min-height: 20rem; padding: var(--s3); margin-bottom: var(--s4); resize: vertical; line-height: 2rem; }
-.save-confirm { display: inline-block; margin-left: var(--s4); font-weight: 700; color: var(--green); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* A button that turns into its own confirmation */
+.btn-confirm { display: inline-grid; }
+.btn-confirm > span { grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); transition: opacity 0.2s, filter 0.2s, transform 0.2s; }
+.btn-confirm .say-done, .btn-confirm.done .say-do { opacity: 0; filter: blur(3px); transform: scale(0.9); }
+.btn-confirm.done .say-done { opacity: 1; filter: none; transform: none; }
+.btn-confirm path { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.btn-confirm.done path { stroke-dashoffset: 0; transition: stroke-dashoffset 0.3s 0.1s ease-out; }
+.btn-confirm.done { background: #1E7332; }
 .graveyard-panel .panel-title { background: #7A211B; }
 .graveyard-panel .panel-title::after { background: #D9CFCB; }
 
@@ -457,7 +490,7 @@ summary.guide-boss-header:focus-visible { outline-offset: calc(-1 * var(--s1)); 
 .modal-body .input { width: 100%; }
 .modal-actions { display: flex; align-items: center; gap: var(--s2); padding: 0 var(--s6) var(--s6); }
 .modal-actions .btn-danger { margin-left: auto; }
-.bp-modal { width: min(34rem, 100%); max-height: 80vh; display: flex; flex-direction: column; overflow: hidden; }
+.bp-modal { width: min(34rem, 100%); max-height: 80vh; max-height: 80dvh; display: flex; flex-direction: column; overflow: hidden; }
 .bp-close, .dex-close-btn { width: 2rem; height: 2rem; flex: none; font-size: var(--t-head); line-height: 1; color: #fff; background: none; border: 0; }
 .bp-close:hover, .dex-close-btn:hover { background: var(--frame); }
 .bp-list { overflow-y: auto; }
@@ -495,7 +528,7 @@ summary.guide-boss-header:focus-visible { outline-offset: calc(-1 * var(--s1)); 
 .zoom-btn:hover, #zoom-reset-btn:hover { background: var(--steel-2); }
 
 /* ───────── Admin ───────── */
-.admin-gate { min-height: calc(100vh - var(--head)); display: grid; align-items: center; max-width: 80rem; margin: 0 auto; padding: var(--s8) var(--s6); }
+.admin-gate { min-height: calc(100vh - var(--head)); min-height: calc(100dvh - var(--head)); display: grid; align-items: center; max-width: 80rem; margin: 0 auto; padding: var(--s8) var(--s6); }
 .admin-gate form { width: min(28rem, 100%); display: grid; gap: var(--s4); }
 .admin-gate h2, .admin-page h2.admin-h { font-size: var(--t-title); line-height: 3rem; font-weight: 700; color: #fff; }
 .admin-gate .input { color: #fff; background: var(--steel); border-color: var(--steel-line); }
@@ -524,6 +557,16 @@ summary.guide-boss-header:focus-visible { outline-offset: calc(-1 * var(--s1)); 
 .danger-row { display: flex; align-items: center; justify-content: space-between; gap: var(--s4); flex-wrap: wrap; }
 #toast { position: fixed; left: 50%; bottom: var(--s6); z-index: 1100; transform: translateX(-50%); display: none; padding: var(--s3) var(--s6); color: #fff; background: var(--bar); border: var(--line) solid var(--frame); border-radius: var(--r); }
 #toast.error { background: var(--danger); }
+
+/* ───────── Theme wipe: the new page opens over the old one (toggleTheme in ui.js) ───────── */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+
+/* ───────── Fingers: 44px targets, and nothing that only shows on hover ───────── */
+@media (pointer: coarse) {
+  .bp-close, .dex-close-btn, .tb-clear, .btn-delete-game, .enc-remove { min-width: 2.75rem; min-height: 2.75rem; }
+  .btn-delete-game { opacity: 1; }
+  .btn-skip, .btn-unskip, .fact-filter-btn, .dex-btn, .guide-tabs button { min-height: 2.75rem; }
+}
 
 /* ───────── Scrollbars ───────── */
 * { scrollbar-color: var(--steel-line) transparent; }
@@ -569,4 +612,4 @@ summary.guide-boss-header:focus-visible { outline-offset: calc(-1 * var(--s1)); 
   .stats-fallen-row { flex-wrap: wrap; }
   .dex-overlay { padding: 0; }
 }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
