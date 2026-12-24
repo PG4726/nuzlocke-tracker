@@ -474,7 +474,7 @@ Object.assign(GYM_DATA, {
       {"species": "Empoleon", "level": 59},
     ]},
   ]},
-  { "name": "Cyrus", "title": "Team Galactic boss", "location": "Distortion World", "type": "Mixed", "teams": [
+  { "name": "Cyrus", "title": "Team Galactic boss", "location": "Distortion World", "type": "Mixed", "nocap": true, "teams": [
     { "notes": ["Palkia and Dialga have 0 IVs in this fight."], "team": [
       {"species": "Palkia", "level": 70, "ability": "Pressure", "moves": ["Hydro Pump", "Spacial Rend", "Earth Power", "Aura Sphere"]},
       {"species": "Dialga", "level": 70, "ability": "Pressure", "moves": ["Flash Cannon", "Roar of Time", "Earth Power", "Aura Sphere"]},

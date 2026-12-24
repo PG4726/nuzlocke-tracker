@@ -545,7 +545,7 @@ Object.assign(GYM_DATA, {
       {"species": "Basculin", "level": 65, "ability": "Adaptability", "held": "Water Gem", "moves": ["Wave Crash", "Aqua Jet", "Psychic Fangs", "Head Smash"]},
     ]},
   ]},
-  { "name": "Black Kyurem", "title": "Team Plasma", "location": "Giant Chasm, Back Caverns", "type": "Dragon", "teams": [
+  { "name": "Black Kyurem", "title": "Team Plasma", "location": "Giant Chasm, Back Caverns", "type": "Dragon", "nocap": true, "teams": [
     { "modes": ["easy", "normal", "challenge"], "format": "Single", "shift": {"easy": -4, "challenge": 4}, "notes": ["Unconfirmed: this fight is not in the game file I checked against."], "team": [
       {"species": "Kyurem-Black", "level": 70, "ability": "Teravolt", "held": "Power Herb", "moves": ["Freeze Shock", "Dragon Dance", "Fusion Bolt", "Icicle Crash"]},
     ]},
@@ -732,4 +732,4 @@ Object.assign(GYM_DATA, {
 
 // Same bosses in both versions, except which Kyurem you face.
 GYM_DATA["Volt White 2 Redux"] = GYM_DATA["Blaze Black 2 Redux"].map(b => b.name === "Black Kyurem"
-  ? {"name": "White Kyurem", "title": "Team Plasma", "location": "Giant Chasm, Back Caverns", "type": "Dragon", "teams": [{"modes": ["easy", "normal", "challenge"], "format": "Single", "shift": {"easy": -4, "challenge": 4}, "notes": ["Unconfirmed: this fight is not in the game file I checked against."], "team": [{"species": "Kyurem-White", "level": 70, "ability": "Teravolt", "held": "Power Herb", "moves": ["Esper Wing", "Fusion Flare", "Ice Beam", "Ice Burn"]}]}]} : b);
+  ? {"name": "White Kyurem", "title": "Team Plasma", "location": "Giant Chasm, Back Caverns", "type": "Dragon", "nocap": true, "teams": [{"modes": ["easy", "normal", "challenge"], "format": "Single", "shift": {"easy": -4, "challenge": 4}, "notes": ["Unconfirmed: this fight is not in the game file I checked against."], "team": [{"species": "Kyurem-White", "level": 70, "ability": "Teravolt", "held": "Power Herb", "moves": ["Esper Wing", "Fusion Flare", "Ice Beam", "Ice Burn"]}]}]} : b);

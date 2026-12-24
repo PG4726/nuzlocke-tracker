@@ -161,7 +161,7 @@ def redux():
         reward = re.search(r'\{(.+?)\}', h)
         for t in teams: t['reward'] = reward[1] if reward else None
         opp = dict(name=key[1], title=key[2], badge=key[4], location=place(b), type=key[3],
-                   optional=not b['mandatory'] and key[0] not in ('Victini Guardian',), teams=teams, _l=b['line'])
+                   optional=not b['mandatory'] and key[0] not in ('Victini Guardian',), nocap='Kyurem' in key[0], teams=teams, _l=b['line'])
         if key[0] == 'Shadow Triad': opp['title'] = 'Team Plasma, ' + ('first battle' if 'First' in h else fmt.lower() + ' battle')
         if key[0] in ('Victini Guardian',): opp['optional'] = True
         last = out[-1] if out else None
@@ -250,7 +250,9 @@ def renplat():
         if same and same['name'] == name and same['_a'] == r['area'] and not (len(ms) == 6 and same['_n'] == 2):
             same['teams'].append(t)
         else:
+            # A pair of Lv.70 legendaries in the middle of the story should not set a level cap
             out.append(dict(name=name, title=title, badge=badge, location=loc, type=typ, _a=r['area'], _n=len(ms),
+                            nocap=ms[0]['species'] == 'Palkia' and len(ms) == 2,
                             optional=kind in ('Castle Valet', 'Arcade Star', 'Gentleman') or person in ('Steven', 'Cheryl', 'Mira', 'Riley', 'Marley', 'Buck'),
                             postgame=r['area'] in POST or person == 'Steven', teams=[t]))
     for b in out:

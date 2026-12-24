@@ -79,6 +79,42 @@ function deleteRun(id) {
   return db.runs.length < before;
 }
 
+// Adds runs from an exported file. The file may have been edited by hand, so only known
+// fields are kept and each is forced into its proper shape.
+const text   = (v, max = 200) => (typeof v === 'string' ? v.slice(0, max) : '');
+const number = (v, lo, hi)    => Math.min(hi, Math.max(lo, Math.round(Number(v)) || lo));
+const oneOf  = (v, list)      => (list.includes(v) ? v : list[0]);
+const date   = v              => (isNaN(Date.parse(v)) ? now() : new Date(v).toISOString());
+
+function importRuns(runs) {
+  const db    = read();
+  const added = runs.map(r => {
+    const run = {
+      id: nextId(db.runs), game: text(r.game).trim(),
+      status: oneOf(r.status, ['active', 'won', 'lost']), badges: number(r.badges, 0, 18),
+      notes: text(r.notes, 100000), created_at: date(r.created_at),
+    };
+    if (Array.isArray(r.skipped_routes)) run.skipped_routes = r.skipped_routes.map(x => text(x)).filter(Boolean);
+    if (typeof r.beaten === 'string') run.beaten = text(r.beaten, 400);
+    if (r.guide) run.guide = { mode: oneOf(r.guide.mode, ['normal', 'easy', 'challenge']), starter: text(r.guide.starter), rival: text(r.guide.rival) };
+    if (r.rules) run.rules = { cap: oneOf(r.rules.cap, ['gym', 'fight', 'off']), dupes: r.rules.dupes !== false };
+    db.runs.push(run);
+
+    (Array.isArray(r.pokemon) ? r.pokemon : []).filter(p => p && text(p.species)).forEach(p => {
+      const mon = {
+        id: nextId(db.pokemon), run_id: run.id,
+        species: text(p.species), nickname: text(p.nickname), level: number(p.level, 1, 100), location: text(p.location),
+        status: oneOf(p.status, ['party', 'box', 'dead']), cause_of_death: text(p.cause_of_death, 1000), caught_at: date(p.caught_at),
+      };
+      if (p.badges_at_death !== undefined) mon.badges_at_death = number(p.badges_at_death, 0, 18);
+      db.pokemon.push(mon);
+    });
+    return run;
+  });
+  write(db);
+  return added;
+}
+
 // ─────────────────────────────────────────────
 //  POKEMON
 // ─────────────────────────────────────────────
@@ -118,6 +154,6 @@ function deletePokemon(id) {
 }
 
 module.exports = {
-  getAllRuns, getRunById, createRun, updateRun, deleteRun,
+  getAllRuns, getRunById, createRun, updateRun, deleteRun, importRuns,
   getPokemonByRun, createPokemon, updatePokemon, deletePokemon,
 };

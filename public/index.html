@@ -62,6 +62,11 @@
         <!-- Hall of Fame link -->
         <button class="btn btn-hof" id="hof-btn">Hall of fame</button>
         <div class="sidebar-foot">
+          <div class="backup-row">
+            <button class="btn" onclick="backUpAll()">Back up all</button>
+            <button class="btn" onclick="document.getElementById('import-file').click()">Import</button>
+            <input type="file" id="import-file" accept=".json,application/json" class="hidden" onchange="importFile(this)" aria-label="Import a run file"/>
+          </div>
           <div id="zoom-controls">
             <span>Text size</span>
             <button class="zoom-btn" id="zoom-out-btn" aria-label="Smaller">−</button>
@@ -140,6 +145,7 @@
               <option value="won">Won</option>
               <option value="lost">Lost</option>
             </select>
+            <button class="btn" onclick="exportRun()">Export run</button>
             <button class="btn btn-danger" id="delete-run-btn">Delete run</button>
           </div>
         </div>
@@ -158,6 +164,7 @@
             </div>
             <div class="badge-pips" id="badge-pips"></div>
           </div>
+          <div class="cap-row" id="cap-row"></div>
         </div>
 
         <!-- ── RUN BODY: vertical nav + content ── -->
@@ -197,6 +204,7 @@
               </select>
               <button class="btn btn-primary" id="add-pokemon-btn">Add</button>
             </div>
+            <div id="dupe-alert" class="dupe-alert hidden" role="status"></div>
             <div id="party-list" class="pokemon-grid"></div>
           </div>
 
@@ -260,6 +268,7 @@
               <span class="rl rl-caught">Caught</span>
               <span class="rl rl-skipped">Skipped</span>
               <span class="rl rl-open">Open</span>
+              <label class="rule-check"><input type="checkbox" id="dupes-rule" checked onchange="setRule('dupes', this.checked)"/> Dupes clause: strike out lines you already have</label>
             </div>
             <div id="route-table-wrap"></div>
           </div>
@@ -347,6 +356,8 @@
   <script src="gamedata-renplat.js"></script>
   <script src="typedata.js"></script>
   <script src="typechanges.js"></script>
+  <script src="dexdata.js"></script>
+  <script src="runtools.js"></script>
   <script src="app.js"></script>
 
 

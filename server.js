@@ -7,6 +7,7 @@ const db      = require('./db');
 const app  = express();
 const PORT = 3000;
 
+app.use('/api/import', express.json({ limit: '10mb' }));   // a full backup can be large
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
@@ -121,6 +122,14 @@ app.delete('/api/runs/:id', (req, res) => {
   const ok = db.deleteRun(Number(req.params.id));
   if (!ok) return res.status(404).json({ error: 'Run not found' });
   res.json({ success: true });
+});
+
+// POST /api/import: add runs from an exported file. Always adds, never overwrites.
+app.post('/api/import', (req, res) => {
+  const runs = req.body && req.body.runs;
+  const ok = Array.isArray(runs) && runs.length && runs.every(r => r && typeof r.game === 'string' && r.game.trim());
+  if (!ok) return res.status(400).json({ error: 'No runs found in that file' });
+  res.status(201).json(db.importRuns(runs));
 });
 
 // ─────────────────────────────────────────────

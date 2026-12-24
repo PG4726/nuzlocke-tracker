@@ -267,6 +267,10 @@ select.input { cursor: pointer; }
 .route-encounters { min-width: 20rem; max-width: 40rem; }
 .enc-highlight { font-weight: 700; color: var(--plate-ink); background: var(--plate); padding: 0 var(--s1); }
 .route-level-cell { white-space: nowrap; }
+.enc-dupe { color: var(--text-dim); }
+.routes-legend { flex-wrap: wrap; }
+.rule-check { display: inline-flex; align-items: center; gap: var(--s2); margin-left: auto; min-height: 2.75rem; cursor: pointer; }
+.rule-check input { width: 1.25rem; height: 1.25rem; accent-color: var(--bar); }
 
 /* ───────── Run header and badges ───────── */
 .run-header { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s4); flex-wrap: wrap; margin-bottom: var(--s6); }
@@ -288,6 +292,18 @@ select.input { cursor: pointer; }
 .badge-pips { flex: 1; display: flex; gap: var(--s1); min-width: 14rem; max-width: 40rem; }
 .badge-pip { flex: 1; height: 1.5rem; background: var(--w-sink); clip-path: var(--slant); }
 .badge-pip.earned { background: var(--plate); }
+/* The level cap sits under the badges, because badges decide it */
+.cap-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s6); }
+.cap-row:not(:empty) { margin-top: var(--s4); padding-top: var(--s4); border-top: var(--line) solid var(--w-line); }
+.cap-text { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s3); }
+.cap-label, .cap-where { color: var(--text-dim); }
+.cap-level { padding: 0 var(--s4); color: var(--plate-ink); background: var(--plate); clip-path: var(--slant); font-size: var(--t-head); line-height: 2.5rem; }
+.cap-who { min-height: 2.75rem; padding: 0; font-weight: 700; color: var(--strong); background: none; border: 0; text-decoration: underline; text-decoration-color: var(--teal); text-underline-offset: 0.25rem; }
+.cap-who:hover { color: var(--teal); }
+.cap-rule { display: flex; align-items: center; gap: var(--s3); color: var(--text-dim); }
+.cap-over { flex-basis: 100%; padding: var(--s2) var(--s4); color: var(--strong); background: color-mix(in srgb, var(--red) 16%, transparent); border-left: var(--s1) solid var(--red); }
+.cap-over b { color: var(--red); }
+
 /* A new badge fills its plate from the left, once */
 .badge-pip.just-earned { background: var(--w-sink); }
 .badge-pip.just-earned::before { content: ''; display: block; height: 100%; background: var(--plate); animation: fill-plate 0.45s 0.1s cubic-bezier(0.2, 0, 0, 1) backwards; }
@@ -343,6 +359,9 @@ select.input { cursor: pointer; }
 .species.dex-link { display: block; text-align: left; background: none; border: 0; }
 .species.dex-link:hover { color: var(--teal); }
 .nickname { color: var(--text); }
+.card-level.over { color: #fff; background: var(--danger); }
+.card-over { font-weight: 700; color: var(--red); }
+.dupe-alert { margin-bottom: var(--s4); padding: var(--s2) var(--s4); color: var(--strong); background: var(--w-skipped); border-left: var(--s1) solid var(--plate); }
 .card-meta { font-size: var(--t-small); line-height: 1.5rem; margin-top: var(--s1); color: var(--text-dim); }
 .cause-of-death { font-size: var(--t-small); line-height: 1.5rem; color: var(--red); }
 .pokemon-card.dead .sprite-wrap { background: var(--w-sink); }
@@ -442,6 +461,18 @@ summary.guide-boss-header:focus-visible { outline-offset: calc(-1 * var(--s1)); 
 .guide-facts { margin: var(--s3) var(--s3) 0; padding: var(--s2) var(--s4); background: var(--w-raise); border-left: var(--s1) solid var(--teal); }
 .guide-side { padding-top: var(--s2); font-weight: 700; color: var(--strong); }
 .guide-mon-note { margin-top: var(--s2); color: var(--gold); }
+.guide-boss-card.beaten .guide-boss-name { color: var(--text-dim); text-decoration: line-through; }
+.guide-foot { padding: 0 var(--s3) var(--s3); }
+.match { margin: var(--s3) var(--s3) 0; padding: var(--s3) var(--s4); background: var(--w-raise); border: var(--line) solid var(--w-line); border-radius: var(--r); }
+.match h4 { margin-bottom: var(--s2); font-weight: 700; color: var(--strong); }
+.match-row { display: grid; grid-template-columns: 3rem 12rem 1fr 1fr; align-items: center; gap: var(--s1) var(--s4); padding: var(--s2) 0; border-top: 1px solid var(--w-line); }
+.match-sprite, .match-row .sprite-unknown { width: 3rem; height: 3rem; object-fit: contain; }
+.match-good span, .match-bad span { display: block; font-size: var(--t-small); line-height: 1.5rem; }
+.match-good span { color: var(--green); }
+.match-bad span, .match-bad b { color: var(--red); }
+.match p { padding-top: var(--s2); font-size: var(--t-small); line-height: 1.5rem; color: var(--text-dim); border-top: 1px solid var(--w-line); }
+.backup-row { display: flex; gap: var(--s2); margin-bottom: var(--s4); }
+.backup-row .btn { flex: 1; padding: 0 var(--s2); color: #fff; border-color: var(--steel-line); }
 .guide-hidden { margin: var(--s4) 0 0; color: var(--text-dim); }
 .guide-boss-name { font-size: var(--t-head); line-height: 2rem; color: #fff; }
 .guide-boss-right { display: flex; align-items: center; gap: var(--s2) var(--s6); flex-wrap: wrap; }
@@ -587,6 +618,10 @@ summary.guide-boss-header:focus-visible { outline-offset: calc(-1 * var(--s1)); 
   .admin-layout { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
+  .match-row { grid-template-columns: 3rem 1fr; align-items: start; }
+  .match-name { align-self: center; }
+  .match-good, .match-bad { grid-column: 1 / -1; }
+  .rule-check { margin-left: 0; }
   :root { --t-title: 2.5rem; }
   .header-inner { padding: 0 var(--s3); gap: var(--s2); }
   .logo-text { display: none; }

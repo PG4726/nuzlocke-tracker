@@ -591,6 +591,7 @@ async function selectRun(id) {
   currentRunId = id;
   const run   = await api.get(`/api/runs/${id}`);
   allPokemon  = await api.get(`/api/runs/${id}/pokemon`);
+  currentRun  = run;
 
   document.getElementById('no-run-msg').classList.add('hidden');
   document.getElementById('run-detail').classList.remove('hidden');
@@ -621,7 +622,8 @@ async function selectRun(id) {
   renderLog();
   renderRoutes();
   renderStats();
-  renderGuide();
+  await renderGuide();       // sets the difficulty and starter, which the cap depends on
+  refreshRunTools();
   await loadRuns();
 }
 
@@ -657,8 +659,9 @@ async function deleteGame(gameName) {
 
 async function updateRunStatus() {
   const status = document.getElementById('run-status-select').value;
-  await api.patch(`/api/runs/${currentRunId}`, { status });
+  await patchRun({ status });
   updateStatusBadge(status);
+  refreshRunTools();
   await loadRuns();
 }
 
@@ -746,6 +749,8 @@ function populateSpeciesDropdown(gameName, routeName) {
     opt.value = opt.textContent = name;
     specSel.appendChild(opt);
   });
+  markDupeOptions();
+  checkDupe();
 }
 
 
@@ -754,14 +759,23 @@ function populateSpeciesDropdown(gameName, routeName) {
 // ─────────────────────────────────────────────
 
 async function changeBadges(delta) {
-  const run      = await api.get(`/api/runs/${currentRunId}`);
-  const maxBadge = getBadgeCount(currentGameName());
-  const newCount = Math.max(0, Math.min(maxBadge, run.badges + delta));
-  const updated  = await api.patch(`/api/runs/${currentRunId}`, { badges: newCount });
-  rollNumber(document.getElementById('badge-count'), run.badges, updated.badges);
-  document.querySelector('.badge-label').textContent  = `of ${maxBadge} badges`;
-  updateBadgePips(updated.badges, maxBadge, updated.badges > run.badges);
+  const was      = currentRun.badges || 0;
+  const newCount = Math.max(0, Math.min(getBadgeCount(currentGameName()), was + delta));
+  // Taking a badge back also takes back any "beaten" mark at or after that leader
+  const bosses   = getBosses(currentGameName());
+  const leader   = bosses.findIndex(b => gymNo(b) === newCount + 1);
+  const undo     = delta < 0 && leader >= 0 && beatenIndex(bosses) >= leader;
+  const updated  = await patchRun({ badges: newCount, ...(undo && { beaten: '' }) });
+  showBadges(was, updated.badges);
+  refreshRunTools();
   await loadRuns();
+}
+
+function showBadges(from, to) {
+  const maxBadge = getBadgeCount(currentGameName());
+  rollNumber(document.getElementById('badge-count'), from, to);
+  document.querySelector('.badge-label').textContent  = `of ${maxBadge} badges`;
+  updateBadgePips(to, maxBadge, to > from);
 }
 
 // Each digit that changed rolls into place. Up when the number grows, down when it drops.
@@ -828,6 +842,7 @@ async function addPokemon() {
   // Re-autofill nickname with current species so next add is still pre-filled
   const currentSpecies = document.getElementById('add-species').value;
   nicknameEl.value = currentSpecies || '';
+  refreshRunTools();
 }
 
 // Filter allPokemon by status and render cards
@@ -919,6 +934,7 @@ function watchCardLeave(monId, how) {
 
 // Build the HTML string for one Pokémon card
 function pokemonCardHTML(mon) {
+  const cap = overCap(mon);
   // Hide the nickname line when it is just the species name repeated
   const hasNick = mon.nickname && mon.nickname.trim().toLowerCase() !== (mon.species || '').trim().toLowerCase();
   const nickname = hasNick
@@ -941,9 +957,10 @@ function pokemonCardHTML(mon) {
     <div class="pokemon-card ${mon.status === 'dead' ? 'dead' : ''}" data-id="${mon.id}">
       <div class="card-inner">
         ${sprite}
-        <span class="card-level">Lv.${mon.level}</span>
+        <span class="card-level${cap ? ' over' : ''}">Lv.${mon.level}</span>
         <button class="species dex-link" data-species="${escapeHtml(mon.species)}" title="Open in Pokédex">${escapeHtml(mon.species)}</button>
         ${typeLine}
+        ${cap ? `<div class="card-over">Over the Lv.${cap.level} cap</div>` : ''}
         ${nickname}
         <div class="card-meta">${escapeHtml(mon.location || 'Unknown')}</div>
         ${cause}
@@ -1030,6 +1047,10 @@ async function saveEdit() {
   renderLog();
   renderRoutes();
   renderStats();
+  renderCap();
+  markDupeOptions();
+  checkDupe();
+  drawGuide();
   playLeave();
 }
 
@@ -1050,6 +1071,10 @@ async function deleteMonFromModal() {
   renderLog();
   renderRoutes();
   renderStats();
+  renderCap();
+  markDupeOptions();
+  checkDupe();
+  drawGuide();
   playLeave();
 }
 // ─────────────────────────────────────────────
@@ -1085,7 +1110,9 @@ async function renderRoutes() {
     const encList = route.encounters.map(e =>
       caught && e === caught.species
         ? `<span class="enc-highlight">${escapeHtml(e)}</span>`
-        : escapeHtml(e)
+        : !caught && !isSkipped && dupeOf(e)
+          ? `<s class="enc-dupe">${escapeHtml(e)}</s>`
+          : escapeHtml(e)
     ).join(', ');
 
     const levelStr = route.levels
@@ -1113,6 +1140,7 @@ async function renderRoutes() {
       </tr>`;
   }).join('');
 
+  document.getElementById('dupes-rule').checked = runRules().dupes;
   wrap.innerHTML = `
     <table class="route-table">
       <thead>
@@ -1132,7 +1160,7 @@ async function toggleSkipRoute(routeName, skip) {
   const run      = await api.get(`/api/runs/${currentRunId}`);
   const skipped  = new Set(run.skipped_routes || []);
   skip ? skipped.add(routeName) : skipped.delete(routeName);
-  await api.patch(`/api/runs/${currentRunId}`, { skipped_routes: [...skipped] });
+  await patchRun({ skipped_routes: [...skipped] });
   renderRoutes();
 }
 
@@ -1173,7 +1201,8 @@ async function setGuidePick(key, value) {
   guidePicks = { ...guidePicks, [key]: value };
   guideTabs = {};
   drawGuide();
-  await api.patch(`/api/runs/${currentRunId}`, { guide: guidePicks });
+  await patchRun({ guide: guidePicks });
+  refreshRunTools();
 }
 
 function setGuideTab(bossIndex, teamIndex) {
@@ -1184,6 +1213,14 @@ function setGuideTab(bossIndex, teamIndex) {
 
 function toggleGuideCard(bossIndex, el) {
   if (guideOpen) el.open ? guideOpen.add(bossIndex) : guideOpen.delete(bossIndex);
+  // The party comparison is only worked out for cards that are open
+  const slot = el.querySelector('.guide-match');
+  if (el.open && slot && !slot.innerHTML) slot.innerHTML = matchupHTML(shownTeam(getBosses(currentGameName())[bossIndex], bossIndex));
+}
+
+function shownTeam(boss, i) {
+  const teams = visibleTeams(boss);
+  return teams[Math.min(guideTabs[i] || 0, teams.length - 1)];
 }
 
 async function renderGuide() {
@@ -1195,9 +1232,9 @@ async function renderGuide() {
     guidePicks = { mode: 'normal', starter: '', rival: '', ...(run.guide || {}) };
     guideTabs  = {};
     guideOpen  = null;
-    // Start with the next gym leader open
-    const next = getBosses(currentGameName()).findIndex(b => b.teams && /^Gym Leader (\d+)$/.test(b.title) && Number(b.title.split(' ')[2]) > (run.badges || 0));
-    if (next >= 0) guideOpen = new Set([next]);
+    // Start with the fight that sets the cap open
+    const next = nextCap();
+    guideOpen = new Set(next ? [next.index] : []);
   }
   drawGuide();
 }
@@ -1255,12 +1292,13 @@ function drawGuide() {
     distinct('rival').length ? guidePicker('rival', 'You battle', [['', 'Show both'], ...distinct('rival').map(s => [s, s])]) : '',
   ].join('');
 
+  const done = progressIndex(bosses);
   let hidden = 0;
   const cards = bosses.map((boss, i) => {
     const teams = visibleTeams(boss);
     if (!teams.length) { hidden++; return ''; }
-    const shown = Math.min(guideTabs[i] || 0, teams.length - 1);
-    const team  = teams[shown];
+    const team  = shownTeam(boss, i);
+    const shown = teams.indexOf(team);
     const typeColor = (typeof TYPE_COLORS !== 'undefined' && TYPE_COLORS[boss.type])
       ? TYPE_COLORS[boss.type] : '#6a7090';
 
@@ -1287,11 +1325,11 @@ function drawGuide() {
     const badgeLabel = boss.badge && boss.badge !== '—'
       ? `<span class="guide-badge-label">${escapeHtml(boss.badge)}</span>` : '';
     const top    = Math.max(...team.team.map(m => monLevel(m, team)));
-    const isOpen = !boss.teams || (guideOpen && guideOpen.has(i));
+    const isOpen = guideOpen && guideOpen.has(i);
     const who    = team.label && team.starter === undefined && team.label.startsWith('and ') ? `${boss.name} ${team.label}` : boss.name;
 
     return `
-      <details class="guide-boss-card" id="guide-boss-${i}"${isOpen ? ' open' : ''} ontoggle="toggleGuideCard(${i}, this)">
+      <details class="guide-boss-card${i <= done ? ' beaten' : ''}" id="guide-boss-${i}"${isOpen ? ' open' : ''} ontoggle="toggleGuideCard(${i}, this)">
         <summary class="guide-boss-header" style="border-left-color:${typeColor}">
           <div class="guide-boss-left">
             <div class="guide-boss-name">${escapeHtml(who)}</div>
@@ -1303,12 +1341,14 @@ function drawGuide() {
               <span class="guide-rec-label">Best types</span>
               ${recPills}
             </div>` : ''}
-            <span class="guide-cap">Highest <b>Lv.${top}</b></span>
+            <span class="guide-cap">${i <= done ? 'Beaten, highest' : 'Highest'} <b>Lv.${top}</b></span>
           </div>
         </summary>
         ${tabs}
         ${facts ? `<div class="guide-facts">${facts}</div>` : ''}
+        <div class="guide-match">${isOpen ? matchupHTML(team) : ''}</div>
         <div class="guide-team">${teamRows}</div>
+        <div class="guide-foot"><button class="btn" onclick="setProgress(${i <= done ? i - 1 : i})">${i <= done ? 'Not beaten yet' : 'Mark as beaten'}</button></div>
       </details>`;
   }).join('');
 
@@ -1561,16 +1601,27 @@ const TYPE_CHART = {
   Ground:   { Grass:0.5, Bug:0.5, Flying:0, Electric:2, Fire:2, Poison:2, Rock:2, Steel:2 },
   Flying:   { Electric:0.5, Rock:0.5, Steel:0.5, Grass:2, Fighting:2, Bug:2 },
   Psychic:  { Psychic:0.5, Steel:0.5, Dark:0, Fighting:2, Poison:2 },
-  Bug:      { Fire:0.5, Fighting:0.5, Flying:0.5, Ghost:0.5, Steel:0.5, Fairy:0.5, Grass:2, Psychic:2, Dark:2 },
-  Rock:     { Fighting:0.5, Ground:0.5, Steel:0.5, Normal:2, Fire:2, Ice:2, Flying:2, Bug:2 },
+  Bug:      { Fire:0.5, Fighting:0.5, Poison:0.5, Flying:0.5, Ghost:0.5, Steel:0.5, Fairy:0.5, Grass:2, Psychic:2, Dark:2 },
+  Rock:     { Fighting:0.5, Ground:0.5, Steel:0.5, Fire:2, Ice:2, Flying:2, Bug:2 },
   Ghost:    { Normal:0, Dark:0.5, Ghost:2, Psychic:2 },
   Dragon:   { Steel:0.5, Dragon:2, Fairy:0 },
   Dark:     { Fighting:0.5, Dark:0.5, Fairy:0.5, Ghost:2, Psychic:2 },
-  Steel:    { Fire:0.5, Water:0.5, Electric:0.5, Steel:0.5, Normal:2, Ice:2, Rock:2, Fairy:2 },
+  Steel:    { Fire:0.5, Water:0.5, Electric:0.5, Steel:0.5, Ice:2, Rock:2, Fairy:2 },
   Fairy:    { Fire:0.5, Poison:0.5, Steel:0.5, Fighting:2, Dragon:2, Dark:2 },
 };
 
 const ALL_TYPES = Object.keys(TYPE_CHART);
+
+// Older games judged a few matchups differently. Redux uses the current chart (Drayano's notes say so).
+const chartWith  = changes => Object.fromEntries(Object.entries(TYPE_CHART).map(([t, row]) => [t, { ...row, ...changes[t] }]));
+const CHART_GEN1 = chartWith({ Bug: { Poison: 2 }, Poison: { Bug: 2 }, Ghost: { Psychic: 0 }, Ice: { Fire: 1 } });
+const CHART_GEN2 = chartWith({ Ghost: { Steel: 0.5 }, Dark: { Steel: 0.5 } });
+const GEN1_GAMES = /^Pokémon (Red|Blue|Yellow)$/;
+const GEN2_TO_5  = /^(Pokémon (Gold|Silver|Crystal|Ruby|Sapphire|Emerald|FireRed|LeafGreen|Diamond|Pearl|Platinum|HeartGold|SoulSilver|Black|White|Black 2|White 2)|Blaze Black|Volt White)$/;
+
+function typeChart(game = currentGameName()) {
+  return GEN1_GAMES.test(game) ? CHART_GEN1 : GEN2_TO_5.test(game) ? CHART_GEN2 : TYPE_CHART;
+}
 
 // teamSlots[0..5] = species string or null
 let teamSlots = [null,null,null,null,null,null];
@@ -1592,7 +1643,7 @@ function calcTeamDefense(slots) {
       const types = getPokemonTypes(species);
       let mult = 1;
       types.forEach(defType => {
-        const row = TYPE_CHART[atkType] || {};
+        const row = typeChart()[atkType] || {};
         if (row[defType] !== undefined) mult *= row[defType];
       });
       totalMult += mult;
@@ -1610,7 +1661,7 @@ function calcTeamOffense(slots) {
   filled.forEach(species => {
     const types = getPokemonTypes(species);
     types.forEach(atkType => {
-      const row = TYPE_CHART[atkType] || {};
+      const row = typeChart()[atkType] || {};
       Object.entries(row).forEach(([defType, mult]) => {
         if (mult === 2) covered.add(defType);
       });
@@ -1778,6 +1829,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
 
   // Species dropdown → autofill nickname with species name
+  document.getElementById('add-species').addEventListener('change', checkDupe);
   document.getElementById('add-species').addEventListener('change', () => {
     const nicknameEl = document.getElementById('add-nickname');
     const species    = document.getElementById('add-species').value;
