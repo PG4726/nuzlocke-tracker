@@ -321,9 +321,10 @@ select.input { cursor: pointer; }
 .cap-over { flex-basis: 100%; padding: var(--s2) var(--s4); color: var(--strong); background: color-mix(in srgb, var(--red) 16%, transparent); border-left: var(--s1) solid var(--red); }
 .cap-over b { color: var(--red); }
 
-/* A new badge fills its plate from the left, once */
+/* A new badge fills its plate from the left, once. Taking one away plays the same thing backwards */
 .badge-pip.just-earned { background: var(--w-sink); }
-.badge-pip.just-earned::before { content: ''; display: block; height: 100%; background: var(--plate); animation: fill-plate 0.45s 0.1s cubic-bezier(0.2, 0, 0, 1) backwards; }
+.badge-pip:is(.just-earned, .just-lost)::before { content: ''; display: block; height: 100%; background: var(--plate); animation: fill-plate 0.45s 0.1s cubic-bezier(0.2, 0, 0, 1) backwards; }
+.badge-pip.just-lost::before { animation-direction: reverse; animation-fill-mode: both; animation-timing-function: cubic-bezier(1, 0, 0.8, 1); }
 @keyframes fill-plate { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
 .roll { position: relative; display: inline-block; overflow: clip; }
 .roll > span { display: block; animation: 0.3s cubic-bezier(0.2, 0, 0, 1) both; }

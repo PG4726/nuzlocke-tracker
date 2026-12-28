@@ -133,6 +133,10 @@ const GATE = {
   fresh: { title: 'Choose a new password', text: 'You will use it the next time you sign in.', go: 'Save password', pass: 'new-password' },
 };
 
+// The Google button shows by itself once Google is switched on in Supabase (Authentication, Sign In / Providers)
+const googleReady = cloud ? fetch(`${CLOUD.url}/auth/v1/settings`, { headers: { apikey: CLOUD.key } })
+  .then(r => r.json()).then(s => !!(s.external && s.external.google)).catch(() => false) : Promise.resolve(false);
+
 function showGate(mode, message = '', good = false, email = '') {
   const g = GATE[mode];
   let gate = document.getElementById('gate');
@@ -147,6 +151,7 @@ function showGate(mode, message = '', good = false, email = '') {
     ${g.pass ? `<label class="field"><span>Password${mode === 'in' ? '' : ' (8 characters or more)'}</span><input class="input" type="password" name="password" autocomplete="${g.pass}" required /></label>` : ''}
     <p class="gate-msg${good ? ' good' : ''}" role="alert"></p>
     <button class="btn btn-primary">${g.go}</button>
+    ${mode === 'in' || mode === 'up' ? '<button type="button" class="btn hidden" id="google">Continue with Google</button>' : ''}
     ${mode === 'fresh' ? '' : `<div class="gate-links">
       <button type="button" class="link-btn" data-to="${mode === 'in' ? 'up' : 'in'}">${mode === 'in' ? 'Create an account' : 'I already have an account'}</button>
       ${mode === 'in' ? '<button type="button" class="link-btn" data-to="reset">Forgot password</button>' : ''}</div>`}
@@ -154,6 +159,14 @@ function showGate(mode, message = '', good = false, email = '') {
   const form = gate.querySelector('form'), box = gate.querySelector('.gate-msg');
   box.textContent = message;
   if (form.email) form.email.value = email;
+  const google = gate.querySelector('#google');
+  if (google) {
+    googleReady.then(on => { google.classList.toggle('hidden', !on); });
+    google.onclick = async () => {
+      const { error } = await cloud.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: `${location.origin}/`, queryParams: { prompt: 'select_account' } } });
+      if (error) { box.className = 'gate-msg'; box.textContent = gateError(error); }
+    };
+  }
   gate.querySelectorAll('[data-to]').forEach(b => { b.onclick = () => showGate(b.dataset.to, '', false, form.email.value); });
   form.onsubmit = async e => {
     e.preventDefault();

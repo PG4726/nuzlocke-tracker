@@ -9,7 +9,7 @@ const runRules = () => ({ ...DEFAULT_RULES, ...((currentRun && currentRun.rules)
 async function patchRun(fields) {
   const id = currentRunId;
   const updated = await api.patch(`/api/runs/${id}`, fields);
-  if (id === currentRunId) currentRun = updated;
+  if (id === currentRunId) { currentRun = updated; updateActiveRunDisplay(updated); }
   return updated;
 }
 
@@ -155,7 +155,7 @@ function markDupeOptions() {
 
 const MOVE_TYPE = {};
 Object.entries(typeof MOVES_BY_TYPE !== 'undefined' ? MOVES_BY_TYPE : {}).forEach(([t, list]) => list.forEach(m => { MOVE_TYPE[m] = t; }));
-const moveType = move => MOVE_TYPE[move] && (((typeof MOVE_TYPE_CHANGES !== 'undefined' && MOVE_TYPE_CHANGES[currentGameName()]) || {})[move] || MOVE_TYPE[move]);
+const moveType = move => MOVE_TYPE[move] && (((typeof MOVE_TYPE_CHANGES !== 'undefined' && MOVE_TYPE_CHANGES[currentGameName()]) || {})[move] || (GEN_MOVE_TYPES[typeGen(currentGameName())] || {})[move] || MOVE_TYPE[move]);
 
 const TAKES_NOTHING = {
   'Levitate': 'Ground', 'Water Absorb': 'Water', 'Dry Skin': 'Water', 'Storm Drain': 'Water', 'Volt Absorb': 'Electric',

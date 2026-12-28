@@ -202,7 +202,7 @@ GYM_DATA["Pokémon Black 2"] = [
       {species:"Mienshao",   level:58, ability:"Regenerator",  held:"Sitrus Berry", moves:["Hi Jump Kick","U-turn","Stone Edge","Bounce"]},
     ]},
   { name:"Iris",     title:"Champion",     badge:"—", location:"Pokémon League", type:"Dragon",
-    recommend:["Ice","Dragon","Fairy — Iris has wide coverage, prepare for each"],
+    recommend:["Ice","Dragon","Fairy"],
     notes:"B2W2 exclusive: Iris is Champion (not Alder). Mixed team with strong coverage on every slot.",
     team:[
       {species:"Hydreigon",  level:62, ability:"Levitate",     held:"—",            moves:["Dragon Rush","Dark Pulse","Fire Blast","Hyper Voice"]},

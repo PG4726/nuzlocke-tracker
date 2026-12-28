@@ -1093,6 +1093,7 @@ const POKEMON_TYPES = {
 
 // Forms that only show up on boss teams
 Object.assign(POKEMON_TYPES, {
+  "Deoxys-Attack": ["Psychic"],
   "Rotom-Heat": ["Electric","Fire"], "Rotom-Wash": ["Electric","Water"], "Rotom-Frost": ["Electric","Ice"],
   "Rotom-Fan": ["Electric","Flying"], "Rotom-Mow": ["Electric","Grass"],
   "Kyurem-Black": ["Dragon","Ice"], "Kyurem-White": ["Dragon","Ice"], "Darmanitan-Zen": ["Fire","Psychic"],
@@ -1100,12 +1101,31 @@ Object.assign(POKEMON_TYPES, {
   "F-00": ["Steel","Normal"], "MT": ["Steel"], "MT2": ["Steel","Electric"], "UFO": ["Flying","Electric"],
 });
 
+// Which generation's types a game uses. Hacks go by the types they really have, not the game they are built on:
+// Renegade Platinum and Redux add Fairy, so they count as current. So does Radical Red.
+const TYPE_GENS = [
+  [1, /^Pokémon (Red|Blue|Yellow)$/],
+  [2, /^Pokémon (Gold|Silver|Crystal)$/],
+  [3, /^(Pokémon (Ruby|Sapphire|Emerald|FireRed|LeafGreen)|Emerald Kaizo)$/],
+  [4, /^(Pokémon (Diamond|Pearl|Platinum|HeartGold|SoulSilver)|Storm Silver|Sacred Gold)$/],
+  [5, /^(Pokémon (Black|White)( 2)?|Blaze Black|Volt White)$/],
+  [6, /^Pokémon (X|Y|Omega Ruby|Alpha Sapphire)$/],
+  [7, /^Pokémon (Ultra )?(Sun|Moon)$/],
+  [8, /^Pokémon (Sword|Shield)$/],
+];
+const typeGen = game => (TYPE_GENS.find(([, games]) => games.test(game)) || [9])[0];
+
+// The types that exist in a game: Dark and Steel came in generation 2, Fairy in generation 6
+const typesIn = game => Object.keys(TYPE_CHART).filter(t =>
+  !(t === 'Fairy' && typeGen(game) < 6) && !((t === 'Dark' || t === 'Steel') && typeGen(game) < 2));
+
 // Returns type array for a species, or [] if unknown.
 // Some hacks change types (typechanges.js), so the answer depends on the game being tracked.
 function getPokemonTypes(species, game) {
   if (game === undefined) game = typeof currentGameName === 'function' ? currentGameName() : '';
   const changes = (typeof TYPE_CHANGES !== 'undefined' && TYPE_CHANGES[game]) || {};
-  return changes[species] || POKEMON_TYPES[species] || [];
+  const then = (typeof GEN_TYPES !== 'undefined' && GEN_TYPES[typeGen(game)]) || {};
+  return changes[species] || then[species] || POKEMON_TYPES[species] || [];
 }
 
 // Returns inline style string for a type badge

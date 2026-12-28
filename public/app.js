@@ -432,7 +432,7 @@ const FACTS = [
   { cat:"TECH",      text:"In Blaze Black / Volt White, Thundurus (BB) and Tornadus (VW) don't roam — they wait stationary in shaking grass on Route 10. Use a Max Repel with a lv.37 lead to force the encounter. This is unique among all roaming legends." },
   { cat:"TECH",      text:"BB/VW gives you every starter from Gen 1–4 in the wild by Gym 3. Dreamyard has Jirachi at 1% in shaking grass. Lostlorn Forest has both Mew AND Celebi in doubles grass. Route 3 has starter Pokémon as normal encounters — you are spoilt for choice early." },
   { cat:"NUZLOCKE",  text:"In Blaze Black / Volt White, Burgh's gym is a Double Battle with 6 Pokémon. Leavanny uses Swords Dance — if it moves first it can two-shot most of your team. Lead with Fire moves and prioritise it immediately." },
-  { cat:"NUZLOCKE",  text:"Drayden in BB/VW is a Rotation Battle with 6 Dragon types including Charizard and Salamence. Both have Fire coverage that walls Ice users. Bring a Fairy or Dragon move user AND a backup Ice Beam attacker." },
+  { cat:"NUZLOCKE",  text:"Drayden in BB/VW is a Rotation Battle with 6 Dragon types including Charizard and Salamence. Both have Fire coverage that walls Ice users. Bring a Dragon move user AND a backup Ice Beam attacker." },
   { cat:"NUZLOCKE",  text:"The E4 in BB/VW Round 1 are all Double Battles. Bring Pokémon that can handle doubles pressure — spread moves like Earthquake hit your own partner. Fainting a partner in doubles counts as a death in Nuzlocke." },
   { cat:"ITEMS",     text:"In BB/VW, Gliscor on Skyla's team holds a Toxic Orb for Poison Heal. Electric and Ice moves still KO it, but don't try to stall it out — it heals more than it takes each turn from status." },
   { cat:"SPEED",     text:"In BB/VW, Clay's Excadrill has Sand Rush but there's no permanent sandstorm. If Clay uses a sandstorm move mid-fight, Excadrill's Speed doubles — be ready to revenge kill with priority." },
@@ -816,7 +816,7 @@ function showBadges(from, to) {
   const maxBadge = getBadgeCount(currentGameName());
   rollNumber(document.getElementById('badge-count'), from, to);
   document.querySelector('.badge-label').textContent  = `of ${maxBadge} badges`;
-  updateBadgePips(to, maxBadge, to > from);
+  updateBadgePips(to, maxBadge, from);
 }
 
 // Each digit that changed rolls into place. Up when the number grows, down when it drops.
@@ -831,12 +831,13 @@ function rollNumber(el, from, to) {
   rollNumber.timer = setTimeout(() => { el.textContent = to; }, 350);
 }
 
-function updateBadgePips(count, maxBadges, justEarned) {
+// "from" is the count before a change: plates won since then fill up, plates lost since then empty again
+function updateBadgePips(count, maxBadges, from = count) {
   const total = maxBadges || getBadgeCount(currentGameName()) || 8;
   const pips  = document.getElementById('badge-pips');
   if (!pips) return;
   pips.innerHTML = Array.from({ length: total }, (_, i) =>
-    `<div class="badge-pip ${i < count ? 'earned' : ''} ${justEarned && i === count - 1 ? 'just-earned' : ''}"></div>`
+    `<div class="badge-pip ${i < count ? 'earned' : ''} ${i >= from && i < count ? 'just-earned' : i >= count && i < from ? 'just-lost' : ''}"></div>`
   ).join('');
 }
 
@@ -1353,7 +1354,8 @@ function drawGuide() {
     const typeColor = (typeof TYPE_COLORS !== 'undefined' && TYPE_COLORS[boss.type])
       ? TYPE_COLORS[boss.type] : '#6a7090';
 
-    const recPills = (boss.recommend || []).map(r => {
+    const recPills = (boss.recommend || [])
+      .filter(r => typesIn(gameName).includes(r) && (typeChart(gameName)[r] || {})[boss.type] !== 0).map(r => {
       return `<span class="guide-type-pill" style="${typeStyle(r)}">${r}</span>`;
     }).join('');
 
@@ -1680,17 +1682,14 @@ const TYPE_CHART = {
   Fairy:    { Fire:0.5, Poison:0.5, Steel:0.5, Fighting:2, Dragon:2, Dark:2 },
 };
 
-const ALL_TYPES = Object.keys(TYPE_CHART);
-
 // Older games judged a few matchups differently. Redux uses the current chart (Drayano's notes say so).
 const chartWith  = changes => Object.fromEntries(Object.entries(TYPE_CHART).map(([t, row]) => [t, { ...row, ...changes[t] }]));
 const CHART_GEN1 = chartWith({ Bug: { Poison: 2 }, Poison: { Bug: 2 }, Ghost: { Psychic: 0 }, Ice: { Fire: 1 } });
 const CHART_GEN2 = chartWith({ Ghost: { Steel: 0.5 }, Dark: { Steel: 0.5 } });
-const GEN1_GAMES = /^Pokémon (Red|Blue|Yellow)$/;
-const GEN2_TO_5  = /^(Pokémon (Gold|Silver|Crystal|Ruby|Sapphire|Emerald|FireRed|LeafGreen|Diamond|Pearl|Platinum|HeartGold|SoulSilver|Black|White|Black 2|White 2)|Blaze Black|Volt White)$/;
 
 function typeChart(game = currentGameName()) {
-  return GEN1_GAMES.test(game) ? CHART_GEN1 : GEN2_TO_5.test(game) ? CHART_GEN2 : TYPE_CHART;
+  const gen = typeGen(game);
+  return gen === 1 ? CHART_GEN1 : gen < 6 ? CHART_GEN2 : TYPE_CHART;
 }
 
 // teamSlots[0..5] = species string or null
@@ -1707,7 +1706,7 @@ function calcTeamDefense(slots) {
   const filled = slots.filter(Boolean);
   if (!filled.length) return {};
   const result = {};
-  ALL_TYPES.forEach(atkType => {
+  typesIn(currentGameName()).forEach(atkType => {
     let totalMult = 0;
     filled.forEach(species => {
       const types = getPokemonTypes(species);
@@ -1737,7 +1736,7 @@ function calcTeamOffense(slots) {
       });
     });
   });
-  const uncovered = ALL_TYPES.filter(t => !covered.has(t));
+  const uncovered = typesIn(currentGameName()).filter(t => !covered.has(t));
   return { covered: [...covered], uncovered };
 }
 
@@ -1769,7 +1768,7 @@ function renderTeamBuilder() {
   }).join('');
 
   // ── Defensive weaknesses summary ──
-  const defRows = ALL_TYPES.map(t => {
+  const defRows = typesIn(currentGameName()).map(t => {
     const avg = defense[t] ?? 1;
     const c = avg < 1 ? 'tb-safe' : avg === 1 ? 'tb-even' : avg < 2 ? 'tb-weak' : 'tb-bad';
     const label = avg === 0 ? '×0' : avg < 1 ? `×${avg}` : avg === 1 ? '×1' : `×${avg}`;

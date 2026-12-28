@@ -17,3 +17,11 @@ Then, with A and B as their `data/documentation` folders:
 (`backups/bb2redux1-4.js` and `backups/rp.js` in github.com/hzla/Dynamic-Calc-decomps).
 It reads them as JSON and never runs them. It writes `game-differences.json`, which becomes the
 "Game file has ..." notes in the guide.
+
+## Emerald Kaizo
+
+`ek_build.py` writes `public/gymdata-ek.js` and `public/gamedata-ek.js`. Its header says where the three source files come from.
+`ek_verify.js` reads the same files again in a different way and compares them with the site. Then run `node tools/dex/build.js`.
+
+    python3 tools/bosses/ek_build.py mastersheet.txt encounters.txt ek2.js
+    node tools/bosses/ek_verify.js mastersheet.txt encounters.txt ek2.js

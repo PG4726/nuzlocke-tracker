@@ -103,6 +103,7 @@ const BADGE_DATA = {
   "Pokémon Ruby":       HOENN_BADGES,
   "Pokémon Sapphire":   HOENN_BADGES,
   "Pokémon Emerald":    HOENN_BADGES,
+  "Emerald Kaizo":      HOENN_BADGES,
   "Pokémon Diamond":    SINNOH_BADGES,
   "Pokémon Pearl":      SINNOH_BADGES,
   "Pokémon Platinum":   SINNOH_BADGES,
