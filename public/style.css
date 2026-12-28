@@ -590,6 +590,17 @@ summary.guide-boss-header:focus-visible { outline-offset: calc(-1 * var(--s1)); 
 .admin-gate h2, .admin-page h2.admin-h { font-size: var(--t-title); line-height: 3rem; font-weight: 700; color: #fff; }
 .admin-gate .input { color: #fff; background: var(--steel); border-color: var(--steel-line); }
 .admin-gate .btn { justify-self: start; }
+/* Signing in (cloud.js). The page underneath has nothing to show yet. */
+.gate { position: fixed; inset: var(--head) 0 0; z-index: 50; overflow: auto; background: var(--night); }
+body.gated .layout, body.gated .admin-page, body.gated .hof-page { visibility: hidden; }
+.gate p { color: var(--text-dim); }
+.gate .field span { color: #fff; }
+.gate-msg:empty { display: none; }
+.gate-msg { padding: var(--s2) var(--s4); color: #fff !important; background: var(--steel); border-left: var(--s1) solid var(--red); }
+.gate-msg.good { border-color: var(--teal); }
+.account-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); margin-top: var(--s8); color: var(--text-dim); overflow-wrap: anywhere; }
+.gate-links { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s6); }
+.link-btn { min-height: 2.75rem; padding: 0; color: #fff; background: none; border: 0; text-decoration: underline; text-underline-offset: 0.25rem; }
 .form-error { color: #FF8479; }
 .admin-page { max-width: 96rem; margin: 0 auto; padding: var(--s8) var(--s6); }
 .admin-layout { display: grid; grid-template-columns: 24rem minmax(0, 1fr); gap: var(--s6); align-items: start; margin-top: var(--s6); }

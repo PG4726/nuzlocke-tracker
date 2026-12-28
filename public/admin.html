@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Admin</title>
+  <title>Your games</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230D1A24%27/%3E%3Cpath d=%27M19 3 8 18h7l-2 11 11-15h-7z%27 fill=%27%23F4B63A%27/%3E%3C/svg%3E">
   <script src="ui.js"></script>
   <link rel="stylesheet" href="style.css" />
@@ -19,17 +19,7 @@
     </div>
   </header>
 
-  <main class="admin-gate" id="password-screen">
-    <form id="pw-form">
-      <h2>Admin</h2>
-      <p>Add your own games and routes to the tracker.</p>
-      <label class="field"><span>Password</span><input type="password" id="pw-input" class="input" autocomplete="off" maxlength="32" autofocus /></label>
-      <p id="pw-error" class="form-error hidden" role="alert">That password is wrong. Try again.</p>
-      <button class="btn btn-primary">Sign in</button>
-    </form>
-  </main>
-
-  <main class="admin-page hidden" id="admin-app">
+  <main class="admin-page" id="admin-app">
     <h2 class="admin-h">Custom games</h2>
     <div class="admin-layout">
       <aside>
@@ -75,39 +65,27 @@
 
   <div id="toast" role="status"></div>
 
+<script src="config.js"></script>
+<script src="vendor/supabase-2.121.0.js"></script>
+<script src="shape.js"></script>
+<script src="cloud.js"></script>
 <script>
-// ─────────────────────────────────────────────
-//  CONFIG — change this to update the password
-// ─────────────────────────────────────────────
-const ADMIN_PASSWORD = 'NUZLOCKE';
-
-// ─────────────────────────────────────────────
-//  PASSWORD SCREEN
-// ─────────────────────────────────────────────
 let selectedGame = null;
 const openRoutes = new Set();   // routes left open, so an edit doesn't fold them shut
-
-function checkPassword(e) {
-  e.preventDefault();
-  const input = document.getElementById('pw-input');
-  const ok = input.value.toUpperCase().trim() === ADMIN_PASSWORD;
-  document.getElementById('pw-error').classList.toggle('hidden', ok);
-  if (!ok) { input.value = ''; input.focus(); return; }
-  document.getElementById('password-screen').classList.add('hidden');
-  document.getElementById('admin-app').classList.remove('hidden');
-  loadCustomGames();
-}
-
-document.getElementById('pw-form').addEventListener('submit', checkPassword);
 
 // ─────────────────────────────────────────────
 //  API HELPERS
 // ─────────────────────────────────────────────
+// Resolves to the answer, or to { error } so each action can say what went wrong
+const send = async (url, method, body) => {
+  const { ok, data, error } = await request(url, method, body);
+  return ok ? data : { error };
+};
 const api = {
-  get:    url        => fetch(url).then(r => r.json()),
-  post:   (url, b)   => fetch(url, { method:'POST',   headers:{'Content-Type':'application/json'}, body: JSON.stringify(b) }).then(r => r.json()),
-  patch:  (url, b)   => fetch(url, { method:'PATCH',  headers:{'Content-Type':'application/json'}, body: JSON.stringify(b) }).then(r => r.json()),
-  delete: url        => fetch(url, { method:'DELETE' }).then(r => r.json()),
+  get:    url       => send(url, 'GET'),
+  post:   (url, b)  => send(url, 'POST', b),
+  patch:  (url, b)  => send(url, 'PATCH', b),
+  delete: url       => send(url, 'DELETE'),
 };
 
 // ─────────────────────────────────────────────
@@ -128,6 +106,7 @@ function toast(msg, type = 'success') {
 // ─────────────────────────────────────────────
 async function loadCustomGames() {
   const data = await api.get('/api/gamedata');
+  if (data.error) { toast(data.error, 'error'); return; }
   renderGameList(data);
 }
 
@@ -171,7 +150,8 @@ async function deleteGame() {
   if (!selectedGame) return;
   if (!confirm(`Delete "${selectedGame}" and all its routes? This cannot be undone.`)) return;
   const encoded = encodeURIComponent(selectedGame);
-  await api.delete(`/api/admin/games/${encoded}`);
+  const res = await api.delete(`/api/admin/games/${encoded}`);
+  if (res.error) { toast(res.error, 'error'); return; }
   toast(`Game deleted`);
   selectedGame = null;
   document.getElementById('route-editor').classList.add('hidden');
@@ -210,7 +190,7 @@ function renderRoutes(routes, gameName) {
       <div class="route-header">
         <button class="route-open" aria-expanded="${openRoutes.has(route.name)}">
           <span class="route-name">${escHtml(route.name)}</span>
-          <span class="route-enc-count">${route.encounters.length} encounters</span>
+          <span class="route-enc-count">${route.encounters.length} ${route.encounters.length === 1 ? 'encounter' : 'encounters'}</span>
         </button>
         <button class="btn btn-danger route-delete">Delete</button>
       </div>
@@ -254,7 +234,8 @@ async function deleteRoute(routeName) {
   if (!confirm(`Delete route "${routeName}"?`)) return;
   const ge = encodeURIComponent(selectedGame);
   const re = encodeURIComponent(routeName);
-  await api.delete(`/api/admin/games/${ge}/routes/${re}`);
+  const res = await api.delete(`/api/admin/games/${ge}/routes/${re}`);
+  if (res.error) { toast(res.error, 'error'); return; }
   toast(`Route deleted`);
   await selectGame(selectedGame);
 }
@@ -274,7 +255,8 @@ async function addEncounter(routeName, idx) {
   const updated = [...route.encounters, name];
   const ge = encodeURIComponent(selectedGame);
   const re = encodeURIComponent(routeName);
-  await api.patch(`/api/admin/games/${ge}/routes/${re}`, { encounters: updated });
+  const res = await api.patch(`/api/admin/games/${ge}/routes/${re}`, { encounters: updated });
+  if (res.error) { toast(res.error, 'error'); return; }
 
   input.value = '';
   toast(`${name} added`);
@@ -289,7 +271,8 @@ async function removeEncounter(routeName, encName) {
   const updated = route.encounters.filter(e => e !== encName);
   const ge = encodeURIComponent(selectedGame);
   const re = encodeURIComponent(routeName);
-  await api.patch(`/api/admin/games/${ge}/routes/${re}`, { encounters: updated });
+  const res = await api.patch(`/api/admin/games/${ge}/routes/${re}`, { encounters: updated });
+  if (res.error) { toast(res.error, 'error'); return; }
   toast(`${encName} removed`);
   await selectGame(selectedGame);
 }
@@ -297,6 +280,7 @@ async function removeEncounter(routeName, encName) {
 // ─────────────────────────────────────────────
 //  WIRING
 // ─────────────────────────────────────────────
+loadCustomGames();
 document.getElementById('add-game-form').addEventListener('submit', e => { e.preventDefault(); addGame(); });
 document.getElementById('add-route-form').addEventListener('submit', e => { e.preventDefault(); addRoute(); });
 document.getElementById('delete-game-btn').addEventListener('click', deleteGame);

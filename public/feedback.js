@@ -7,20 +7,10 @@
 // Every request goes through call(). If it fails, a bar at the top says so and call() throws, so the
 // code after it never runs as if the save had worked. What was typed stays on the page.
 async function call(url, method = 'GET', body) {
-  let res;
-  try {
-    res = await fetch(url, body === undefined ? { method } : {
-      method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
-    });
-  } catch (e) {
-    throw failed(method, 'The tracker\'s server is not answering. Start it with "node server.js", then try again.');
-  }
-  if (!res.ok) {
-    const why = (await res.json().catch(() => ({}))).error;
-    throw failed(method, why ? `The server said: ${why}.` : `The server answered with error ${res.status}.`);
-  }
+  const { ok, data, error } = await request(url, method, body);    // cloud.js
+  if (!ok) throw failed(method, error);
   document.getElementById('fail-bar').classList.add('hidden');
-  return res.json();
+  return data;
 }
 
 const api = {

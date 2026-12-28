@@ -1,4 +1,9 @@
 node_modules/
+
+# Your own runs and games. They belong on your computer or in your account, not in the code.
+nuzlocke.db.json
+gamedata-custom.json
+
 *.exe
 .env
 __pycache__/

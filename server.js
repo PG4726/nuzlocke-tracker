@@ -3,9 +3,17 @@ const express = require('express');
 const path    = require('path');
 const fs      = require('fs');
 const db      = require('./db');
+const shape   = require('./public/shape.js');
 
 const app  = express();
 const PORT = 3000;
+
+// This server is only for your own computer: there is no sign-in here. It listens on this machine alone,
+// and turns away requests that reached it under another name. The website uses Supabase instead (public/cloud.js).
+app.use((req, res, next) => {
+  if (!/^(localhost|127\.0\.0\.1)(:\d+)?$/.test(req.headers.host || '')) return res.status(403).json({ error: 'Open the tracker at http://localhost:3000' });
+  next();
+});
 
 app.use('/api/import', express.json({ limit: '10mb' }));   // a full backup can be large
 app.use(express.json());
@@ -127,8 +135,7 @@ app.delete('/api/runs/:id', (req, res) => {
 // POST /api/import: add runs from an exported file. Always adds, never overwrites.
 app.post('/api/import', (req, res) => {
   const runs = req.body && req.body.runs;
-  const ok = Array.isArray(runs) && runs.length && runs.every(r => r && typeof r.game === 'string' && r.game.trim());
-  if (!ok) return res.status(400).json({ error: 'No runs found in that file' });
+  if (!shape.usable(runs)) return res.status(400).json({ error: 'No runs found in that file' });
   res.status(201).json(db.importRuns(runs));
 });
 
@@ -153,12 +160,12 @@ app.delete('/api/pokemon/:id', (req, res) => {
   res.json({ success: true });
 });
 
-app.listen(PORT, () => {
+app.listen(PORT, '127.0.0.1', () => {
   console.log(`
   ╔══════════════════════════════════════╗
   ║   NUZLOCKE TRACKER SERVER ONLINE     ║
   ║   http://localhost:${PORT}           ║
-  ║ ADMIN: http://localhost:${PORT}/admin║
+  ║ YOUR GAMES:  /admin.html             ║
   ╚══════════════════════════════════════╝
   `);
 });

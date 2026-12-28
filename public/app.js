@@ -1864,8 +1864,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   // Fetch any custom games from the admin portal and merge into GAME_DATA
   // so admin-added games appear in the dropdown automatically
   try {
-    const customData = await fetch('/api/gamedata').then(r => r.json());
-    Object.assign(GAME_DATA, customData);
+    const custom = await request('/api/gamedata');
+    if (custom.ok) Object.assign(GAME_DATA, custom.data); else console.warn(custom.error);
   } catch (e) {
     console.warn('Could not load custom game data:', e);
   }

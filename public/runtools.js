@@ -243,8 +243,12 @@ async function importFile(input) {
   if (!file) return;
   let data;
   try { data = JSON.parse(await file.text()); } catch (e) { data = null; }
+  // The database file itself (nuzlocke.db.json) works too, so an older copy of the tracker can be moved over
+  if (data && !data.app && Array.isArray(data.runs) && Array.isArray(data.pokemon)) {
+    data = { app: 'nuzlocke-tracker', runs: data.runs.map(r => ({ ...r, pokemon: data.pokemon.filter(p => p.run_id === r.id) })) };
+  }
   if (!data || data.app !== 'nuzlocke-tracker' || !Array.isArray(data.runs) || !data.runs.length) {
-    ask({ title: 'That file did not work', text: 'It was not exported from this tracker. Pick a .json file made with "Export run" or "Back up all".' });
+    ask({ title: 'That file did not work', text: 'It was not exported from this tracker. Pick a .json file made with "Export run" or "Back up all", or your nuzlocke.db.json.' });
     return;
   }
   const here  = await api.get('/api/runs');
