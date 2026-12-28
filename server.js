@@ -163,7 +163,7 @@ app.delete('/api/pokemon/:id', (req, res) => {
 app.listen(PORT, '127.0.0.1', () => {
   console.log(`
   ╔══════════════════════════════════════╗
-  ║   NUZLOCKE TRACKER SERVER ONLINE     ║
+  ║   LOCKEBOOK SERVER ONLINE            ║
   ║   http://localhost:${PORT}           ║
   ║ YOUR GAMES:  /admin.html             ║
   ╚══════════════════════════════════════╝

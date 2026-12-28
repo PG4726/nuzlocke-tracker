@@ -220,6 +220,7 @@ async function packRuns(runs) {
     const mons = await api.get(`/api/runs/${id}/pokemon`);
     packed.push({ ...run, pokemon: mons.map(({ id: _, run_id, ...m }) => m) });
   }
+  // The site's old name stays in here, so backups made before the rename still import
   return { app: 'nuzlocke-tracker', format: 1, exported_at: new Date().toISOString(), runs: packed };
 }
 
@@ -234,7 +235,7 @@ async function exportRun() {
 async function backUpAll() {
   const runs = await api.get('/api/runs');
   if (!runs.length) { ask({ title: 'Nothing to back up', text: 'You have no runs yet.' }); return; }
-  saveFile(`nuzlocke-backup-${today()}.json`, await packRuns(runs));
+  saveFile(`lockebook-backup-${today()}.json`, await packRuns(runs));
 }
 
 async function importFile(input) {

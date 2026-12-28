@@ -127,7 +127,7 @@ async function cloudRequest(url, method, body) {
 //  SIGNING IN
 // ─────────────────────────────────────────────
 const GATE = {
-  in:    { title: 'Sign in', text: 'Your runs are saved to your account, so they follow you to any device.', go: 'Sign in', pass: 'current-password' },
+  in:    { title: 'Sign in', text: 'Lockebook keeps track of your Nuzlocke runs. They are saved to your account, so they follow you to any device.', go: 'Sign in', pass: 'current-password' },
   up:    { title: 'Create an account', text: 'An email and a password is all it takes. Only you can see your runs.', go: 'Create account', pass: 'new-password' },
   reset: { title: 'Reset your password', text: 'We will email you a link to choose a new one.', go: 'Send the link' },
   fresh: { title: 'Choose a new password', text: 'You will use it the next time you sign in.', go: 'Save password', pass: 'new-password' },
