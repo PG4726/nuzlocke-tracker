@@ -69,6 +69,9 @@ const CLOUD_ROUTES = [
   ['DELETE', /^\/api\/runs\/(\d+)$/, async ([id]) => { one(await run_(cloud.from('runs').delete().eq('id', id).select())); return { success: true }; }],
   ['GET', /^\/api\/runs\/(\d+)\/pokemon$/, async ([id]) => (await run_(cloud.from('pokemon').select('*').eq('run_id', id).order('id'))).map(tidy)],
   ['POST', /^\/api\/runs\/(\d+)\/pokemon$/, async ([id], b) => one(await run_(cloud.from('pokemon').insert({ ...only(MON_FIELDS, b), run_id: Number(id) }).select()))],
+  // One insert, so either all of them are saved or none
+  ['POST', /^\/api\/runs\/(\d+)\/pokemon\/many$/, async ([id], b) => (await run_(cloud.from('pokemon')
+    .insert(shape.pokemon(b.pokemon).map(m => ({ badges_at_death: null, ...m, run_id: Number(id) }))).select())).map(tidy)],
   ['PATCH', /^\/api\/pokemon\/(\d+)$/, async ([id], b) => one(await run_(cloud.from('pokemon').update(only(MON_FIELDS, b)).eq('id', id).select()))],
   ['DELETE', /^\/api\/pokemon\/(\d+)$/, async ([id]) => { one(await run_(cloud.from('pokemon').delete().eq('id', id).select())); return { success: true }; }],
 

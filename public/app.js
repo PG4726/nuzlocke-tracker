@@ -600,6 +600,7 @@ async function selectRun(id) {
 
   // Populate the location dropdown for this game
   populateLocationDropdown(run.game);
+  document.getElementById('save-import').classList.toggle('hidden', !canReadSave(run.game));
 
   initTeamBuilderFromParty();
   renderTeamBuilder();

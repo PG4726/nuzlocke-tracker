@@ -16,7 +16,7 @@ app.use((req, res, next) => {
 });
 
 app.use('/api/import', express.json({ limit: '10mb' }));   // a full backup can be large
-app.use(express.json());
+app.use(express.json({ limit: '1mb' }));                    // 24 full boxes from a save fit in this
 app.use(express.static(path.join(__dirname, 'public')));
 
 // ─────────────────────────────────────────────
@@ -148,6 +148,13 @@ app.get('/api/runs/:id/pokemon', (req, res) =>
 app.post('/api/runs/:id/pokemon', (req, res) => {
   if (!req.body.species) return res.status(400).json({ error: 'Species is required' });
   res.status(201).json(db.createPokemon(Number(req.params.id), req.body));
+});
+// Several at once, from a save file. All of them are added or none.
+app.post('/api/runs/:id/pokemon/many', (req, res) => {
+  const id = Number(req.params.id), list = shape.pokemon(req.body.pokemon);
+  if (!db.getRunById(id)) return res.status(404).json({ error: 'Run not found' });
+  if (!list.length) return res.status(400).json({ error: 'No Pokémon to add' });
+  res.status(201).json(db.addManyPokemon(id, list));
 });
 app.patch('/api/pokemon/:id', (req, res) => {
   const updated = db.updatePokemon(Number(req.params.id), req.body);

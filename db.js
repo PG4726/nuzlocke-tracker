@@ -96,6 +96,18 @@ function importRuns(runs) {
 // ─────────────────────────────────────────────
 //  POKEMON
 // ─────────────────────────────────────────────
+// `list` has been through shape.pokemon already
+function addManyPokemon(runId, list) {
+  const db    = read();
+  const added = list.map(p => {
+    const mon = { id: nextId(db.pokemon), run_id: runId, ...p };
+    db.pokemon.push(mon);
+    return mon;
+  });
+  write(db);
+  return added;
+}
+
 
 function getPokemonByRun(runId) {
   return read().pokemon.filter(p => p.run_id === runId);
@@ -133,5 +145,5 @@ function deletePokemon(id) {
 
 module.exports = {
   getAllRuns, getRunById, createRun, updateRun, deleteRun, importRuns,
-  getPokemonByRun, createPokemon, updatePokemon, deletePokemon,
+  getPokemonByRun, createPokemon, addManyPokemon, updatePokemon, deletePokemon,
 };

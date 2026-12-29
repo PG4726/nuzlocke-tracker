@@ -544,6 +544,15 @@ summary.guide-boss-header:focus-visible { outline-offset: calc(-1 * var(--s1)); 
 #ask-modal .btn-danger { order: 1; }
 
 /* Winning a run: the team walks on, one after another, once */
+/* Pokémon found in a save file */
+.save-import { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); margin-bottom: var(--s4); color: var(--text-dim); font-size: var(--t-small); line-height: 1.5rem; }
+.save-list { margin-bottom: var(--s4); border-bottom: 1px solid var(--w-line); }
+.save-row { display: flex; align-items: center; gap: var(--s3); padding: var(--s1) 0; border-top: 1px solid var(--w-line); }
+.save-row label { flex: 1; min-width: 0; display: flex; align-items: center; gap: var(--s3); min-height: 3.5rem; cursor: pointer; }
+.save-row input { flex: none; width: 1.25rem; height: 1.25rem; accent-color: var(--bar); }
+.save-row img, .save-row .sprite-unknown { flex: none; }
+.save-row b { color: var(--strong); }
+.save-row small { display: block; font-size: var(--t-small); line-height: 1.5rem; color: var(--text-dim); }
 .win-stage { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s2); margin: calc(-1 * var(--s6)) calc(-1 * var(--s6)) var(--s6); padding: var(--s2) var(--s6) var(--s4); color: var(--strong); background: var(--w-sky); border-bottom: var(--line) solid var(--frame); }
 .win-sprite { background-image: radial-gradient(ellipse 48% 12% at 50% 80%, var(--w-ground) 98%, transparent); }
 .win-mon { animation: walk-on 0.45s calc(0.15s + var(--i) * 0.12s) var(--go) backwards; }
@@ -657,6 +666,9 @@ body.gated .layout, body.gated .admin-page, body.gated .hof-page { visibility: h
   .admin-layout { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
+  .save-row, .save-row label { gap: var(--s2); }
+  .save-row .match-sprite, .save-row .sprite-unknown { width: 2.5rem; }
+  .save-row .input { padding-left: var(--s2); padding-right: var(--s2); }
   .match-row { grid-template-columns: 3rem 1fr; align-items: start; }
   .match-name { align-self: center; }
   .match-good, .match-bad { grid-column: 1 / -1; }
