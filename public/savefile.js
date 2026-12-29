@@ -160,9 +160,13 @@ function savePreviewHTML(mons) {
 }
 
 async function importSave(input) {
-  const file = input.files[0], game = currentGameName(), runId = currentRunId;
+  const file = input.files[0];
   input.value = '';
-  if (!file) return;
+  if (file) await addSave(file);
+}
+
+async function addSave(file) {
+  const game = currentGameName(), runId = currentRunId;
   let save;
   try { save = readSave(await file.arrayBuffer()); }
   catch (e) {
@@ -194,3 +198,36 @@ async function importSave(input) {
   if (moreBadges) await api.patch(`/api/runs/${runId}`, { badges: save.badges });
   if (runId === currentRunId) await selectRun(runId);
 }
+
+// ─────────────────────────────────────────────
+//  DROPPING A FILE ON THE PAGE
+// ─────────────────────────────────────────────
+// A save goes into the open run. A .json goes where the Import button would take it.
+const dropBox = Object.assign(document.createElement('div'), { className: 'drop-here hidden' });
+dropBox.innerHTML = '<p></p>';
+document.body.append(dropBox);
+
+const holdsFile  = e => e.dataTransfer && [...e.dataTransfer.types].includes('Files');
+const dialogOpen = () => ['ask-modal', 'edit-modal'].some(id => !document.getElementById(id).classList.contains('hidden')) || document.body.classList.contains('gated');
+const runIsOpen  = () => !document.getElementById('run-detail').classList.contains('hidden');
+
+document.addEventListener('dragover', e => {
+  if (!holdsFile(e)) return;
+  e.preventDefault();                             // or the browser would open the file and leave the page
+  if (dialogOpen()) { e.dataTransfer.dropEffect = 'none'; return; }
+  dropBox.firstChild.textContent = runIsOpen() && canReadSave(currentGameName()) ? `Drop your save to add it to ${currentGameName()}` : 'Drop a backup to import it';
+  dropBox.classList.remove('hidden');
+});
+document.addEventListener('dragleave', e => { if (!e.relatedTarget) dropBox.classList.add('hidden'); });
+document.addEventListener('drop', async e => {
+  if (!holdsFile(e)) return;
+  e.preventDefault();
+  dropBox.classList.add('hidden');
+  if (dialogOpen()) return;
+  const files = [...e.dataTransfer.files];
+  if (files.length !== 1) { ask({ title: 'One file at a time', text: 'Drop a single save or backup.' }); return; }
+  if (/\.json$/i.test(files[0].name)) { await importFile({ files }); return; }
+  if (!runIsOpen()) { ask({ title: 'Open a run first', text: 'A save is added to the run that is open. Open or start one, then drop the file again.' }); return; }
+  if (!canReadSave(currentGameName())) { ask({ title: 'Not for this game yet', text: `Saves can be read for ${SAVE_KINDS.flatMap(k => Object.values(k.games).flat()).join(', ')}. The open run is ${currentGameName()}.` }); return; }
+  await addSave(files[0]);
+});

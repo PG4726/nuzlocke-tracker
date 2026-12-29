@@ -131,7 +131,7 @@ async function cloudRequest(url, method, body) {
 // ─────────────────────────────────────────────
 const GATE = {
   in:    { title: 'Sign in', text: 'Lockebook keeps track of your Nuzlocke runs. They are saved to your account, so they follow you to any device.', go: 'Sign in', pass: 'current-password' },
-  up:    { title: 'Create an account', text: 'An email and a password is all it takes. Only you can see your runs.', go: 'Create account', pass: 'new-password' },
+  up:    { title: 'Create an account', text: 'An email and a password is all it takes. Other players cannot see your runs. The site owner sees your game data, but not your notes. <a href="/terms.html">Terms and privacy</a>', go: 'Create account', pass: 'new-password' },
   reset: { title: 'Reset your password', text: 'We will email you a link to choose a new one.', go: 'Send the link' },
   fresh: { title: 'Choose a new password', text: 'You will use it the next time you sign in.', go: 'Save password', pass: 'new-password' },
 };
@@ -209,16 +209,55 @@ async function submitGate(mode, email, password) {
   if (mode === 'fresh') { orThrow(await cloud.auth.updateUser({ password })); recovering = false; enter((await cloud.auth.getSession()).data.session); }
 }
 
-let recovering = false;
-function enter(session) {
+let recovering = false, checked = false;
+// Supabase must not be called from inside its own sign-in callback, so this waits a moment
+function enter(session) { setTimeout(() => meetTerms(session), 0); }
+
+// Once per account: what the site owner can see. Runs stay out of the owner's page until this is answered.
+async function meetTerms(session) {
+  if (checked) return;
+  checked = true;
+  const { data, error } = await cloud.from('terms_seen').select('user_id').eq('user_id', session.user.id);
+  if (error || data.length) { letThrough(session); return; }      // could not be checked: ask next time
+  let gate = document.getElementById('gate');
+  if (!gate) {
+    gate = Object.assign(document.createElement('div'), { id: 'gate', className: 'gate' });
+    document.body.append(gate);
+  }
+  document.body.classList.add('gated');
+  gate.innerHTML = `<main class="admin-gate"><form>
+    <h2>What the site owner sees</h2>
+    <p>Whoever runs Lockebook can see the game data in your runs: the game, badges, and each Pokémon's species, level, place, and how it died. It is used for statistics.</p>
+    <p>Your notes, nicknames and email are left out of that. Other players see nothing. <a href="/terms.html">Terms and privacy</a></p>
+    <p class="gate-msg" role="alert"></p>
+    <button class="btn btn-primary">Got it, continue</button>
+    <button type="button" class="link-btn" id="terms-no">Sign out instead</button>
+  </form></main>`;
+  gate.querySelector('#terms-no').onclick = leave;
+  gate.querySelector('form').onsubmit = async e => {
+    e.preventDefault();
+    const btn = gate.querySelector('.btn-primary');
+    btn.disabled = true;
+    const { error } = await cloud.from('terms_seen').insert({ user_id: session.user.id });
+    btn.disabled = false;
+    if (error && error.code !== '23505') { gate.querySelector('.gate-msg').textContent = gateError(error); return; }
+    letThrough(session);
+  };
+  gate.querySelector('.btn-primary').focus();
+}
+
+async function leave() { await cloud.auth.signOut({ scope: 'local' }); location.assign('/'); }
+
+function letThrough(session) {
   document.getElementById('gate')?.remove();
   document.body.classList.remove('gated');
   if (!document.getElementById('sign-out')) {
     // At the end of the page: the bar at the top has no room for it on a phone
     const line = Object.assign(document.createElement('p'), { className: 'account-line', textContent: `Signed in as ${session.user.email}` });
     const btn = Object.assign(document.createElement('button'), { id: 'sign-out', type: 'button', className: 'link-btn', textContent: 'Sign out' });
-    btn.onclick = async () => { await cloud.auth.signOut({ scope: 'local' }); location.assign('/'); };
-    line.append(btn);
+    btn.onclick = leave;
+    line.append(btn, Object.assign(document.createElement('a'), { href: '/terms.html', textContent: 'Terms and privacy' }));
+    cloud.rpc('is_owner').then(({ data }) => { if (data) line.append(Object.assign(document.createElement('a'), { href: '/owner.html', textContent: 'Owner page' })); });
     document.querySelector('main').append(line);
   }
   letIn();

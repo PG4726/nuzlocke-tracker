@@ -544,6 +544,9 @@ summary.guide-boss-header:focus-visible { outline-offset: calc(-1 * var(--s1)); 
 #ask-modal .btn-danger { order: 1; }
 
 /* Winning a run: the team walks on, one after another, once */
+.drop-here { position: fixed; inset: 0; z-index: 1200; display: grid; place-items: center; padding: var(--s6); pointer-events: none; background: rgba(5, 13, 19, 0.84); }
+.drop-here.hidden { display: none; }
+.drop-here p { padding: var(--s6) var(--s8); color: #fff; font-weight: 700; font-size: var(--t-head); line-height: 2rem; background: var(--bar); border: var(--line) dashed #fff; border-radius: var(--r); }
 /* Pokémon found in a save file */
 .save-import { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); margin-bottom: var(--s4); color: var(--text-dim); font-size: var(--t-small); line-height: 1.5rem; }
 .save-list { margin-bottom: var(--s4); border-bottom: 1px solid var(--w-line); }
@@ -599,7 +602,7 @@ summary.guide-boss-header:focus-visible { outline-offset: calc(-1 * var(--s1)); 
 .admin-gate form { width: min(28rem, 100%); display: grid; gap: var(--s4); }
 .admin-gate h2, .admin-page h2.admin-h { font-size: var(--t-title); line-height: 3rem; font-weight: 700; color: #fff; }
 .admin-gate .input { color: #fff; background: var(--steel); border-color: var(--steel-line); }
-.admin-gate .btn { justify-self: start; }
+.admin-gate :is(.btn, .link-btn) { justify-self: start; }
 /* Signing in (cloud.js). The page underneath has nothing to show yet. */
 .gate { position: fixed; inset: var(--head) 0 0; z-index: 50; overflow: auto; background: var(--night); }
 body.gated .layout, body.gated .admin-page, body.gated .hof-page { visibility: hidden; }
@@ -611,6 +614,18 @@ body.gated .layout, body.gated .admin-page, body.gated .hof-page { visibility: h
 .account-line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); margin-top: var(--s8); color: var(--text-dim); overflow-wrap: anywhere; }
 .gate-links { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s6); }
 .link-btn { min-height: 2.75rem; padding: 0; color: #fff; background: none; border: 0; text-decoration: underline; text-underline-offset: 0.25rem; }
+.gate a, .account-line a, .terms a { color: #fff; }
+.terms { max-width: 44rem; } .terms h3 { margin: var(--s6) 0 var(--s2); font-size: var(--t-head); line-height: 2rem; color: #fff; } .terms p { margin-bottom: var(--s3); }
+.owner-totals { margin: var(--s2) 0 var(--s6); color: var(--text-dim); }
+.owner-totals b { color: #fff; }
+.owner-run { border-top: 1px solid var(--w-line); }
+.owner-run summary { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s4); min-height: 3rem; padding: var(--s2) 0; cursor: pointer; }
+.owner-run summary b { color: var(--strong); }
+.owner-run summary span { color: var(--text-dim); }
+.owner-scroll { overflow-x: auto; margin-bottom: var(--s4); }
+.owner-scroll table { width: 100%; border-collapse: collapse; }
+.owner-scroll :is(th, td) { padding: var(--s1) var(--s3) var(--s1) 0; text-align: left; vertical-align: top; }
+.owner-scroll th { font-size: var(--t-small); font-weight: 400; color: var(--text-dim); }
 .form-error { color: #FF8479; }
 .admin-page { max-width: 96rem; margin: 0 auto; padding: var(--s8) var(--s6); }
 .admin-layout { display: grid; grid-template-columns: 24rem minmax(0, 1fr); gap: var(--s6); align-items: start; margin-top: var(--s6); }
