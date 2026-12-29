@@ -1,0 +1,34 @@
+Lockebook
+Copyright (c) 2026 PG4726. All rights reserved.
+
+This code is public so that it can be read, not so that it can be reused. No license is given.
+You may not copy, modify, republish, host, sell or build on the code or the design of Lockebook,
+in whole or in part, without written permission from the author. What GitHub's own terms let its
+users do on GitHub (viewing and forking) still applies.
+
+Not covered by the above, because it belongs to other people:
+
+- Pokémon names, characters and games: Nintendo, Creatures Inc. and Game Freak. Lockebook is a fan
+  project and has no connection to them.
+- Encounter and boss data for hacks: collected from the documents of the hacks' own authors.
+- Font: "Pokemon B/W" by metax, CC BY 3.0, extended. See public/fonts/README.md.
+- Sprites: loaded from Pokémon Showdown and the Smogon Sprite Project, not stored here.
+- supabase-js (public/vendor): MIT license, Supabase.
+- Evolution families and move types (public/dexdata.js): from Pokémon Showdown through @pkmn/dex, MIT license.
+- Data generated from PokéAPI (public/savedata.js): the license below.
+
+PokéAPI license:
+
+Copyright (c) © 2013–2023 Paul Hallett and PokéAPI contributors (https://github.com/PokeAPI/pokeapi#contributing). Pokémon and Pokémon character names are trademarks of Nintendo.
+
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:
+
+* Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.
+
+* Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.
+
+* Neither the name of PokéAPI nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.

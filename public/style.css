@@ -618,6 +618,8 @@ body.gated .layout, body.gated .admin-page, body.gated .hof-page { visibility: h
 .terms { max-width: 44rem; } .terms h3 { margin: var(--s6) 0 var(--s2); font-size: var(--t-head); line-height: 2rem; color: #fff; } .terms p { margin-bottom: var(--s3); }
 .owner-totals { margin: var(--s2) 0 var(--s6); color: var(--text-dim); }
 .owner-totals b { color: #fff; }
+.owner-form { flex-wrap: wrap; align-items: flex-end; margin: var(--s4) 0 0; } .owner-form .field { flex: 1 1 16rem; max-width: 28rem; } .owner-form .input { width: 100%; }
+.owner-msg:empty { display: none; } .owner-msg { margin-top: var(--s4); }
 .owner-run { border-top: 1px solid var(--w-line); }
 .owner-run summary { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s4); min-height: 3rem; padding: var(--s2) 0; cursor: pointer; }
 .owner-run summary b { color: var(--strong); }

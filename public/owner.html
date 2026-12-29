@@ -27,6 +27,15 @@
       <button class="btn" id="download">Download as CSV</button>
       <div id="runs" style="margin-top:1rem"></div>
     </div>
+    <div class="panel hidden" id="owner-panel">
+      <div class="panel-title">Change the owner account</div>
+      <p>The other account gets this page and yours loses it. Sign in to Lockebook with the new account once before you do this.</p>
+      <form class="inline-form owner-form" id="hand-over">
+        <label class="field"><span>Email of the new owner</span><input class="input" type="email" name="email" autocomplete="off" required /></label>
+        <button class="btn">Change owner</button>
+      </form>
+      <p class="owner-msg" role="alert"></p>
+    </div>
   </main>
 
   <script src="config.js"></script>
@@ -70,6 +79,7 @@
       totals.innerHTML = `${many(data.included, 'player')}, ${many(data.runs.length, 'run')}, ${many(mons.length, 'Pokémon', 'Pokémon')}, ${many(mons.filter(m => m.status === 'dead').length, 'death')}.
         ${waiting ? `${many(waiting, 'account has', 'accounts have')} not seen the notice yet and ${waiting === 1 ? 'is' : 'are'} left out until the next sign-in.` : ''}`;
       document.getElementById('runs-panel').classList.remove('hidden');
+      document.getElementById('owner-panel').classList.remove('hidden');
       document.getElementById('runs').innerHTML = data.runs.map(runHTML).join('') || '<div class="empty-state">No runs yet. They appear here as players start them.</div>';
       const button = document.getElementById('download');
       button.disabled = !data.runs.length;
@@ -79,6 +89,33 @@
         setTimeout(() => URL.revokeObjectURL(url), 1000);
       };
     }
+    // Two steps: the first press shows exactly which account gets the page, the second does it
+    const form = document.getElementById('hand-over'), msg = document.querySelector('.owner-msg'), go = form.querySelector('button');
+    let sure = '';
+    form.email.addEventListener('input', () => { sure = ''; go.textContent = 'Change owner'; go.classList.remove('btn-danger'); msg.textContent = ''; });
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const email = form.email.value.trim();
+      if (!email) return;
+      if (sure !== email) {
+        sure = email;
+        go.textContent = 'Yes, hand it over';
+        go.classList.add('btn-danger');
+        msg.textContent = `${email} will see everyone's game data, and you will lose this page. Only they can hand it back. Press again to confirm.`;
+        return;
+      }
+      go.disabled = true;
+      const { data, error } = await cloud.rpc('hand_over', { new_email: email });
+      go.disabled = false;
+      if (error) {
+        sure = ''; go.textContent = 'Change owner'; go.classList.remove('btn-danger');
+        msg.textContent = /^(P0002|23505|42501)$/.test(error.code || '') ? error.message : 'Nothing was changed. Check your connection, then try again.';
+        return;
+      }
+      document.getElementById('runs-panel').classList.add('hidden');
+      document.getElementById('owner-panel').classList.add('hidden');
+      totals.textContent = `${data} is the owner now. Sign out and back in with that account to see this page.`;
+    });
     loadReport();
   </script>
 </body>
