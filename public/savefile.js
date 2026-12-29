@@ -208,7 +208,7 @@ dropBox.innerHTML = '<p></p>';
 document.body.append(dropBox);
 
 const holdsFile  = e => e.dataTransfer && [...e.dataTransfer.types].includes('Files');
-const dialogOpen = () => ['ask-modal', 'edit-modal'].some(id => !document.getElementById(id).classList.contains('hidden')) || document.body.classList.contains('gated');
+const dialogOpen = () => ['ask-modal', 'edit-modal'].some(id => !document.getElementById(id).classList.contains('hidden')) || document.body.classList.contains('gated') || document.getElementById('intro').open;
 const runIsOpen  = () => !document.getElementById('run-detail').classList.contains('hidden');
 
 document.addEventListener('dragover', e => {

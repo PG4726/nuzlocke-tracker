@@ -76,6 +76,7 @@
             <button id="zoom-reset-btn" title="Reset to 100%"><span id="zoom-level-display">100%</span></button>
             <button class="zoom-btn" id="zoom-in-btn" aria-label="Bigger">+</button>
           </div>
+          <button class="btn" type="button" onclick="showIntro()">What Lockebook does</button>
           <p class="credits">Font: Pokemon B/W by <a href="https://fontstruct.com/fontstructions/show/563645/pokemon_b_w_1">metax</a>, CC BY 3.0, extended. Sprites: Pokémon Showdown and the Smogon Sprite Project.</p>
         </div>
     </aside>
@@ -312,6 +313,36 @@
   </main>
 
   <!-- ── POKÉMON EDIT MODAL ── -->
+  <!-- Feature list: once for a new player, then from the sidebar (intro.js) -->
+  <dialog class="modal intro" id="intro" aria-labelledby="intro-title">
+    <h2 class="modal-title" id="intro-title">What Lockebook does</h2>
+    <div class="intro-list">
+      <h3>Keep your run</h3>
+      <ul>
+        <li>Party, box and graveyard, with how each one died</li>
+        <li>Every route marked caught, skipped or still open</li>
+        <li>Dupes clause strikes out lines you already have</li>
+        <li>In Black, White, Black 2 and White 2, add Pokémon by dropping your save on the page</li>
+      </ul>
+      <h3>Win the next fight</h3>
+      <ul>
+        <li>A warning when a Pokémon is over the level cap</li>
+        <li>Boss teams in the Guide tab, for most games</li>
+        <li>Damage calculator, Pokédex and repel tricks built in</li>
+      </ul>
+      <h3>Hold on to it</h3>
+      <ul>
+        <li>Stats, a caught log and a Hall of Fame for runs you win</li>
+        <li>Export a run or back up everything</li>
+        <li>Light or dark, with adjustable text size</li>
+      </ul>
+    </div>
+    <form method="dialog" class="intro-foot">
+      <span>You can open this again from the sidebar.</span>
+      <button class="btn btn-primary" autofocus>Start tracking</button>
+    </form>
+  </dialog>
+
   <div class="modal-overlay hidden" id="edit-modal">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="edit-title">
       <div class="modal-title" id="edit-title">Edit Pokémon</div>
@@ -379,6 +410,7 @@
   <script src="savedata.js"></script>
   <script src="savefile.js"></script>
   <script src="app.js"></script>
+  <script src="intro.js"></script>
 
 
   <!-- ── DAMAGE CALC ── -->

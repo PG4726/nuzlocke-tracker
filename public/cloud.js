@@ -261,6 +261,7 @@ function letThrough(session) {
     document.querySelector('main').append(line);
   }
   letIn();
+  maybeIntro();
 }
 
 if (cloud) document.addEventListener('DOMContentLoaded', () => {
