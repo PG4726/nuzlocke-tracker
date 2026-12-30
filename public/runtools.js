@@ -53,7 +53,8 @@ function progressIndex(bosses) {
   return last;
 }
 
-const topLevel = boss => Math.max(...visibleTeams(boss).flatMap(t => t.team.map(m => monLevel(m, t))));
+// Radical Red's documents give each fight's cap outright; elsewhere it is the boss's highest level
+const topLevel = boss => Math.max(...visibleTeams(boss).flatMap(t => t.cap ? [t.cap] : t.team.map(m => monLevel(m, t))));
 
 // The fight the cap comes from: { name, where, level, index, unchecked } or null when nothing is left
 function nextCap() {

@@ -92,7 +92,8 @@ const BADGE_DATA = {
   "Pokémon Yellow":     KANTO_BADGES,
   "Pokémon FireRed":    KANTO_BADGES,
   "Pokémon LeafGreen":  KANTO_BADGES,
-  "Radical Red":        KANTO_BADGES,
+  // Radical Red fights Sabrina before Koga
+  "Radical Red":        [0, 1, 2, 3, 5, 4, 6, 7].map(i => KANTO_BADGES[i]),
   "Pokémon Gold":       JOHTO_BADGES,
   "Pokémon Silver":     JOHTO_BADGES,
   "Pokémon Crystal":    JOHTO_BADGES,

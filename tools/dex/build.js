@@ -13,7 +13,9 @@ Object.values(S.GAME_DATA).forEach(g => g.routes.forEach(r => r.encounters.forEa
 const suffix = { Alolan: 'Alola', Galarian: 'Galar', Hisuian: 'Hisui', Paldean: 'Paldea' };
 const family = {};
 for (const name of [...names].sort()) {
-  let s = Dex.species.get(name.replace(/^(Alolan|Galarian|Hisuian|Paldean) (.+)$/, (_, a, b) => `${b}-${suffix[a]}`));
+  // Radical Red's own forms belong to the ordinary Pokémon's line
+  const plain = /^Sevii |^Dialga-Primal$|^Toxtricity-Mega$/.test(name) ? name.replace(/^Sevii |-(Primal|Mega)$/g, '') : name;
+  let s = Dex.species.get(plain.replace(/^(Alolan|Galarian|Hisuian|Paldean) (.+)$/, (_, a, b) => `${b}-${suffix[a]}`));
   if (!s.exists) throw new Error('unknown species ' + name);
   while (s.prevo) s = Dex.species.get(s.prevo);
   // Regional forms count as the same line: Galarian Meowth, Perrserker and Persian are all Meowth.
@@ -27,7 +29,9 @@ const SKIP = new Set(['Seismic Toss', 'Night Shade', 'Sonic Boom', 'Dragon Rage'
 const byType = {};
 const used = new Set(Object.values(S.GYM_DATA).flat().flatMap(b => (b.teams || [b]).flatMap(t => (t.team || []).flatMap(m => m.moves || []))));
 for (const move of [...used].sort()) {
-  const m = Dex.moves.get(move);
+  // moves that only Radical Red has, with the types its calculator gives them
+  const own = { 'Dark Hole': 'Dark', 'Draco Barrage': 'Dragon', 'Soul Robbery': 'Psychic' }[move];
+  const m = own ? { exists: true, type: own, category: 'Special' } : Dex.moves.get(move);
   if (move === '—' || SKIP.has(move)) continue;
   if (!m.exists) throw new Error('unknown move ' + move);
   if (m.category !== 'Status') (byType[m.type] ||= []).push(move);

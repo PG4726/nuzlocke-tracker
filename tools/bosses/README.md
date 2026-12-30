@@ -25,3 +25,13 @@ It reads them as JSON and never runs them. It writes `game-differences.json`, wh
 
     python3 tools/bosses/ek_build.py mastersheet.txt encounters.txt ek2.js
     node tools/bosses/ek_verify.js mastersheet.txt encounters.txt ek2.js
+
+## Radical Red
+
+`rr_build.js` writes `public/gamedata-rr.js`, `public/gymdata-rr.js` and `public/typedata-rr.js`. It reads the
+JSON in github.com/idoggiebites-oss/radical-red-tracker (commit of 26 Dec 2026), which imports the official 4.1
+sheets. Story fights and rematches only: no grunts, optional trainers or postgame.
+
+    npm install --no-save @pkmn/dex
+    node tools/bosses/rr_build.js radical-red-tracker/src/data
+    node tools/dex/build.js

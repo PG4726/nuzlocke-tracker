@@ -73,6 +73,7 @@ function spriteId(species) {
     .replace(/♀/g, 'f').replace(/♂/g, 'm')
     .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   if (FORM_IDS[s]) return FORM_IDS[s];
+  if (typeof EXTRA_SPRITE_IDS !== 'undefined' && EXTRA_SPRITE_IDS[s]) return EXTRA_SPRITE_IDS[s];
   let form = '';
   const m = s.match(/^(alolan|galarian|hisuian|paldean)\s+/);
   if (m) { form = '-' + REGION_FORMS[m[1]]; s = s.slice(m[0].length); }

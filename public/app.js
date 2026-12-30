@@ -1230,7 +1230,9 @@ let guideOpen  = null;          // indexes of the open cards; null = not decided
 let guideTabs  = {};            // boss index → which of its teams is showing
 let guideRunId = null;
 
-const GUIDE_MODES = [['easy', 'Easy'], ['normal', 'Normal'], ['challenge', 'Challenge']];
+const GUIDE_MODES = [['easy', 'Easy'], ['normal', 'Normal'], ['challenge', 'Challenge'], ['hardcore', 'Hardcore']];
+// The difficulties a game's own data has, so each game offers exactly those
+const gameModes = bosses => GUIDE_MODES.filter(([m]) => bosses.some(b => (b.teams || []).some(t => (t.modes || []).includes(m))));
 
 // Older games keep one flat team per boss; newer data has several teams with conditions.
 const bossTeams = boss => boss.teams || [{ team: boss.team }];
@@ -1340,7 +1342,7 @@ function drawGuide() {
   const every    = bosses.flatMap(bossTeams);
   const distinct = key => [...new Set(every.map(t => t[key]).filter(Boolean))];
   const pickers  = [
-    every.some(t => t.modes) ? guidePicker('mode', 'Difficulty', GUIDE_MODES) : '',
+    every.some(t => t.modes) ? guidePicker('mode', 'Difficulty', gameModes(bosses)) : '',
     distinct('starter').length ? guidePicker('starter', 'Your starter', [['', 'Show all'], ...distinct('starter').map(s => [s, s])]) : '',
     distinct('rival').length ? guidePicker('rival', 'You battle', [['', 'Show both'], ...distinct('rival').map(s => [s, s])]) : '',
   ].join('');

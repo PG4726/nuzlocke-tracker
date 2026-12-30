@@ -11,6 +11,9 @@ Not covered by the above, because it belongs to other people:
 - Pokémon names, characters and games: Nintendo, Creatures Inc. and Game Freak. Lockebook is a fan
   project and has no connection to them.
 - Encounter and boss data for hacks: collected from the documents of the hacks' own authors.
+- Radical Red data (public/*-rr.js): the hack's official 4.1 Locations and Bosses sheets, read through
+  github.com/idoggiebites-oss/radical-red-tracker. Its custom types come from the Radical Red calculator
+  (MIT license, Honko and contributors).
 - Font: "Pokemon B/W" by metax, CC BY 3.0, extended. See public/fonts/README.md.
 - Sprites: loaded from Pokémon Showdown and the Smogon Sprite Project, not stored here.
 - supabase-js (public/vendor): MIT license, Supabase.
