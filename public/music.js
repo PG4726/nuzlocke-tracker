@@ -1,7 +1,8 @@
 // Background music: YouTube's official embedded player, docked in a corner.
 // YouTube's rules shape this: the player is always shown while it plays (closing
 // the dock pauses), nothing is drawn over it, and it is at least 200 × 200 px.
-// Nothing is loaded from YouTube until the music button is first pressed.
+// Nothing is loaded from YouTube until the button is pressed, or the dock was
+// left open on the last visit. It never starts playing by itself.
 (() => {
   const PLAYLIST = 'PLtykicwI128zRoJQ1MKGb8c1N_UyvcU-f';   // Pokemon Black and White OST, by APhoenix18
   const dock = document.getElementById('music-dock');
@@ -9,6 +10,7 @@
   const note = document.getElementById('music-note');
   const narrow  = window.matchMedia('(max-width: 899px)');
   const popups  = ['calc-overlay', 'dex-overlay'].map(id => document.getElementById(id));
+  const KEY = 'lockebook-music';
   let player, wanted = false, resume = false, skips = 0;
 
   function load() {
@@ -52,6 +54,11 @@
   function toggle() {
     wanted = !wanted;
     if (!wanted) resume = false;
+    try { localStorage.setItem(KEY, wanted ? '1' : '0'); } catch { /* not remembered */ }
+    open();
+  }
+
+  function open() {
     update();
     if (wanted && player === undefined) { note.hidden = true; load(); }
   }
@@ -60,4 +67,7 @@
   document.getElementById('music-close').addEventListener('click', toggle);
   popups.forEach(p => new MutationObserver(update).observe(p, { attributes: true, attributeFilter: ['class'] }));
   narrow.addEventListener('change', update);
+
+  try { wanted = localStorage.getItem(KEY) === '1'; } catch { /* storage blocked */ }
+  if (wanted) open();
 })();
