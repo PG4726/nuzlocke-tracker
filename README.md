@@ -71,7 +71,11 @@ This list describes what the app does today. It is updated in the same commit as
 | Blaze Black 2 Redux, Volt White 2 Redux | yes | Easy, Normal, Challenge |
 | Renegade Platinum, Emerald Kaizo | yes | one |
 | Radical Red 4.1 | yes | Normal, Hardcore |
+| Unbound 2.1.1.1 | yes | Difficult, Expert, Insane |
 | Storm Silver, Sacred Gold | areas only | |
+
+In Unbound, the two early rival fights come from the trainer sheets alone, and the Safari Zone list has no levels.
+Unbound's Vanilla difficulty, swarms and special encounters are not included.
 
 Vanilla game data (other than Black 2 and White 2) has not been checked against its sources yet.
 

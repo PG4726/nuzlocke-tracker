@@ -44,7 +44,7 @@ const beatenIndex = bosses => (currentRun && currentRun.beaten ? bosses.findInde
 const gymNo    = b => { const m = /^Gym Leader (\d+)$/.exec(b.title); return m && !b.postgame ? Number(m[1]) : 0; };
 // Elite Four members also turn up elsewhere in Renegade Platinum (Aaron and Flint), so the place has to match too
 const isLeague = b => /^(Elite Four( \d+)?|Champion)$/.test(b.title) && !b.postgame && (!b.teams || b.location.startsWith('Pokémon League'));
-const isMajor  = b => gymNo(b) > 0 || isLeague(b) || /^(Trial Captain|Island Kahuna|Top Champion)/.test(b.title);
+const isMajor  = b => gymNo(b) > 0 || b.major || isLeague(b) || /^(Trial Captain|Island Kahuna|Top Champion)/.test(b.title);
 
 function progressIndex(bosses) {
   if (!currentRun) return -1;

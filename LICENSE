@@ -14,6 +14,8 @@ Not covered by the above, because it belongs to other people:
 - Radical Red data (public/*-rr.js): the hack's official 4.1 Locations and Bosses sheets, read through
   github.com/idoggiebites-oss/radical-red-tracker. Its custom types come from the Radical Red calculator
   (MIT license, Honko and contributors).
+- Unbound data (public/*-ub.js): the Unbound community's trainer and location guide sheets,
+  github.com/ydarissep/Unbound-Pokedex and github.com/hzla/Dynamic-Calc-decomps.
 - Font: "Pokemon B/W" by metax, CC BY 3.0, extended. See public/fonts/README.md.
 - Sprites: loaded from Pokémon Showdown and the Smogon Sprite Project, not stored here.
 - supabase-js (public/vendor): MIT license, Supabase.

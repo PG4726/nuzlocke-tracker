@@ -29,8 +29,9 @@ const SKIP = new Set(['Seismic Toss', 'Night Shade', 'Sonic Boom', 'Dragon Rage'
 const byType = {};
 const used = new Set(Object.values(S.GYM_DATA).flat().flatMap(b => (b.teams || [b]).flatMap(t => (t.team || []).flatMap(m => m.moves || []))));
 for (const move of [...used].sort()) {
-  // moves that only Radical Red has, with the types its calculator gives them
-  const own = { 'Dark Hole': 'Dark', 'Draco Barrage': 'Dragon', 'Soul Robbery': 'Psychic' }[move];
+  // moves that only Radical Red or Unbound have, with the types their calculators give them.
+  // Bad Tantrum is Stomping Tantrum under the engine's shorter name (Complete-Fire-Red-Upgrade's name table).
+  const own = { 'Dark Hole': 'Dark', 'Draco Barrage': 'Dragon', 'Soul Robbery': 'Psychic', 'Metal Bash': 'Steel', 'Leech Fang': 'Bug', 'Bad Tantrum': 'Ground' }[move];
   const m = own ? { exists: true, type: own, category: 'Special' } : Dex.moves.get(move);
   if (move === '—' || SKIP.has(move)) continue;
   if (!m.exists) throw new Error('unknown move ' + move);

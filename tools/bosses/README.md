@@ -35,3 +35,26 @@ sheets. Story fights and rematches only: no grunts, optional trainers or postgam
     npm install --no-save @pkmn/dex
     node tools/bosses/rr_build.js radical-red-tracker/src/data
     node tools/dex/build.js
+
+## Unbound
+
+`ub_build.js` writes `public/gamedata-ub.js`, `public/gymdata-ub.js` and `public/typedata-ub.js` (2.1.1.1, story
+fights only). `ub_verify.js` is the second check. Then run `node tools/dex/build.js`.
+
+    npm install --no-save @pkmn/dex
+    node tools/bosses/ub_build.js unbound.js encounters.json sheets/
+    node tools/bosses/ub_verify.js unbound.js encounters.json sheets/
+
+Sources:
+
+- `unbound.js`: `backups/` in github.com/hzla/Dynamic-Calc-decomps (commit 119da7e). Read as text, never run.
+- `encounters.json`: `src/locations/` in github.com/ydarissep/Unbound-Pokedex (commit a250c4d). Maps it leaves
+  unnamed are identified by matching their Pokémon to the location guide: group 46 is KBT Expressway, group 32
+  the underwater parts of Route 14, Route 16 and Ruins of Void.
+- `sheets/`: `difficult.json`, `expert.json`, `insane.json`, `loc.json`, each `{tab name: rows of cell text}`,
+  saved on 30 Dec 2026 from these Google Sheets:
+  [Difficult](https://docs.google.com/spreadsheets/d/1_HF-bxEfamTW8S3q7tLjHWWPjo9E1QLS5dtMIhJHoeY/),
+  [Expert](https://docs.google.com/spreadsheets/d/1yl1AXKfarFb8_8-iF8We9zmLB135kxJ82yOGQDoMHOs/),
+  [Insane](https://docs.google.com/spreadsheets/d/1pLTQKQkWTnSkev4_kcjHbY0AkBujbTUDybxXFNZ_aVY/),
+  [location guide](https://docs.google.com/spreadsheets/d/1PyGm-yrit5Ow6cns2tBA9VEMwLVMzn3YhDRipABjLUM/).
+- Fight order: the 2.1.1 walkthrough (November 2022) on archive.org. Badge names: 9thimpact.com's Unbound guide.

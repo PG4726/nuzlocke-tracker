@@ -244,5 +244,11 @@
   "encounters": 1213,
   "bosses": 40,
   "bossMons": 622
+ },
+ "Pokémon Unbound": {
+  "areas": 183,
+  "encounters": 1040,
+  "bosses": 30,
+  "bossMons": 530
  }
 }

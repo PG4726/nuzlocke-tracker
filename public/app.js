@@ -1230,7 +1230,8 @@ let guideOpen  = null;          // indexes of the open cards; null = not decided
 let guideTabs  = {};            // boss index → which of its teams is showing
 let guideRunId = null;
 
-const GUIDE_MODES = [['easy', 'Easy'], ['normal', 'Normal'], ['challenge', 'Challenge'], ['hardcore', 'Hardcore']];
+const GUIDE_MODES = [['easy', 'Easy'], ['normal', 'Normal'], ['challenge', 'Challenge'], ['hardcore', 'Hardcore'],
+  ['difficult', 'Difficult'], ['expert', 'Expert'], ['insane', 'Insane']];
 // The difficulties a game's own data has, so each game offers exactly those
 const gameModes = bosses => GUIDE_MODES.filter(([m]) => bosses.some(b => (b.teams || []).some(t => (t.modes || []).includes(m))));
 
@@ -1285,6 +1286,9 @@ async function renderGuide() {
     if (id !== currentRunId) return;           // the player switched runs while we waited
     guideRunId = id;
     guidePicks = { mode: 'normal', starter: '', rival: '', ...(run.guide || {}) };
+    // Unbound has no Normal in its data: start on the first difficulty the game does have
+    const modes = gameModes(getBosses(currentGameName())).map(([m]) => m);
+    if (modes.length && !modes.includes(guidePicks.mode)) guidePicks.mode = modes[0];
     guideTabs  = {};
     guideOpen  = null;
     // Start with the fight that sets the cap open
