@@ -729,4 +729,18 @@ body.gated .layout, body.gated .admin-page, body.gated .hof-page { visibility: h
   .stats-fallen-row { flex-wrap: wrap; }
   .dex-overlay { padding: 0; }
 }
+/* ───────── Music dock ─────────
+   Sized in px: YouTube needs at least 200 × 200 whatever the text size is.
+   Above the Calc and Pokédex windows, which leave room for it. */
+#music-dock { position: fixed; right: 8px; bottom: 8px; z-index: 1050; width: min(324px, calc(100vw - 16px)); color: #fff; background: var(--frame); border: 2px solid var(--bar); }
+.music-head { display: flex; align-items: center; justify-content: space-between; padding: 0 var(--s1) 0 var(--s3); background: var(--bar); }
+#music-player { display: block; width: 100%; height: 200px; border: 0; }
+#music-note { margin: 0; padding: var(--s2) var(--s3); }
+#music-note a { color: inherit; }
+@media (min-width: 900px) { body.music-open .dex-overlay { padding-right: 344px; } }
+@media (max-width: 899px) { body.music-open .layout, body.music-open .sidebar { padding-bottom: 280px; } }
+
+/* No room for it in a phone's header, so it sits in the bottom corner */
+@media (max-width: 640px) { .header-right #music-btn { position: fixed; right: var(--s3); bottom: var(--s3); width: 3rem; height: 3rem; border: var(--line) solid var(--bar); } }
+
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
