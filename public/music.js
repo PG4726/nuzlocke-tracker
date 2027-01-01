@@ -3,10 +3,12 @@
 // left open on the last visit. It never starts playing by itself.
 // Without a Spotify login in this browser, Spotify plays 30-second previews.
 (() => {
-  const PLAYLIST = '4TBeXgXfY78Gto11SpbMBl';   // GlitchxCity Pokemon Lofi Mix, by ttarantox
+  const PLAYLIST = '4WCIVZPfuJ6rQuVQbf4gFd';   // GlitchxCity playlist (Pokémon lo-fi)
   const dock = document.getElementById('music-dock');
   const btn  = document.getElementById('music-btn');
   const note = document.getElementById('music-note');
+  const login = document.getElementById('music-login');
+  login.href = 'https://accounts.spotify.com/login?continue=' + encodeURIComponent('https://open.spotify.com/playlist/' + PLAYLIST);
   const narrow  = window.matchMedia('(max-width: 899px)');
   const popups  = ['calc-overlay', 'dex-overlay'].map(id => document.getElementById(id));
   const KEY = 'lockebook-music';

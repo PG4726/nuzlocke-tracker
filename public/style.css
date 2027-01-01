@@ -739,7 +739,8 @@ body.gated .layout, body.gated .admin-page, body.gated .hof-page { visibility: h
 #music-close { min-width: 44px; min-height: 44px; }
 #music-player { display: block; width: 100%; height: 232px; border: 0; }
 #music-note { margin: 0; padding: var(--s2) var(--s3); }
-#music-note a { color: inherit; }
+#music-note a, #music-login-line a { color: inherit; }
+#music-login-line { margin: 0; padding: var(--s2) var(--s3); font-size: 0.85rem; }
 @media (min-width: 900px) { body.music-open .dex-overlay { padding-right: 344px; } }
 @media (max-width: 640px) { #music-dock { left: 8px; width: auto; bottom: calc(12px + env(safe-area-inset-bottom)); } }
 @media (max-width: 899px) { body.music-open .layout, body.music-open .sidebar { padding-bottom: 280px; } }
