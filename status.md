@@ -9,9 +9,9 @@ Code: https://github.com/PG4726/nuzlocke-tracker (branch `main`)
 
 ## Start here
 
-1. Music: the Spotify player is live on `main` (commits `d1e72be`, `81d25c5`, deployed 1 Jan). Pranav has not yet confirmed it plays on his laptop and phone. A capsule redesign (music bars in the header, player drops down, login tip can be hidden) is written locally but NOT pushed and NOT tested on a real Spotify login.
-2. Do NOT audit vanilla game data until the music feature is confirmed working (Pranav's instruction, 1 Jan).
-3. After that: audit routes and bosses of the vanilla games, one game pair per chat, starting with Black and White.
+1. Music: the capsule player was rebuilt on 2 Jan. Next: Pranav checks it on the live site, logged in to Spotify, on laptop and phone. The earlier local version was never found. On his laptop the old player gave 30-second previews and Spotify's ad even though he was logged in with Premium; the cause is not confirmed (blocked third-party cookies suspected).
+2. Vanilla data audit: started 2 Jan with Black and White. The earlier "wait for the music player" rule was lifted by Pranav on 2 Jan. Vanilla games first, then Emerald Kaizo and the other hacks.
+3. Save import for Gen 4 and Gen 3: being built from documented layouts, to be corrected when Pranav supplies real saves.
 
 ## Checklist
 
@@ -20,7 +20,8 @@ Ticked = built and on the live site. Unticked = not built. Never delete an item;
 ### Music player
 - [x] Stage 1: header button and docked player. Was YouTube, which showed "video unavailable". Switched to Spotify on 1 Jan (`d1e72be`, `81d25c5`). Playlist: GlitchxCity playlist `4WCIVZPfuJ6rQuVQbf4gFd`, loaded through Spotify's iFrame API. Loads only when pressed.
 - [x] "Log in to Spotify" link under the player (`81d25c5`).
-- [ ] Capsule redesign: music bars in the header that move while playing; player drops down only when clicked; no "Unova soundtrack" title; login tip with a ✕ that remembers being hidden. Written locally, not pushed, not tested on a real login.
+- [ ] Capsule redesign: music bars in the header that move while playing; player drops down only when clicked; no "Unova soundtrack" title; login tip with a ✕ that remembers being hidden. The first version was lost; rebuilt 2 Jan, not tested on a real login. Tick once Pranav has checked it on the live site. Changes from the first idea: the login tip has no ✕ and shows only when the track length says it is a preview; closing the player no longer pauses it; the player no longer reopens by itself on the next visit.
+- [ ] Full tracks and no Spotify ad for logged-in listeners. The ad is inside Spotify's own frame, so our code cannot remove it. First find out whether allowing third-party cookies fixes it. Spotify's Web Playback SDK would let us draw our own player, but development apps are limited to 5 listed users, so it does not suit a public site.
 - [ ] Pranav confirms playback on laptop and phone.
 - [ ] Save the music dock to Figma.
 - Known limits: logged-out visitors hear 30-second previews. Spotify's own sign-up ad shows inside the player for logged-out visitors and can't be removed from our side. Spotify embeds in some browsers (e.g. Brave, Widevine not active) play 30 seconds even when logged in. Opening Terms, Owner, the full Hall of Fame or signing out reloads the page and stops the music.
@@ -37,6 +38,12 @@ Ticked = built and on the live site. Unticked = not built. Never delete an item;
 - [ ] Update levels from a newer save. Today Pokémon already in the run are only left unticked.
 - [ ] Test Black 2 / White 2 save reading on a real save. Only tried on a rearranged copy.
 - [ ] Save reading for Radical Red. The Gen 5 reader cannot read it.
+
+### Major: Soul Link (not started)
+- [ ] Soul Link runs for two players: Pokémon caught in the same area are linked, and when one dies its partner dies too. Needs careful design first: how two accounts share a run, the database access rules, and what happens when the two sides disagree. Do not begin until Pranav says so.
+
+### Going public (planning)
+- [ ] Plan a public launch to real users on Reddit, Twitter and similar. Settle first: real-account tests (below), free hosting and database limits under many users, community self-promotion rules, and the rights position on Pokémon names, sprites and game data.
 
 ### Other
 - [ ] Randomizer run support (parked 29 Dec). Read the Universal Pokemon Randomizer log in the browser, not the ROM. Setting on the run's main screen: reveal an area once reached, or show all. Needs one real log and whether it is ZX or FVX.
@@ -95,7 +102,7 @@ Ticked = built and on the live site. Unticked = not built. Never delete an item;
 - [x] Unbound 2.1.1.1 (`05f30c3`; Difficult, Expert, Insane, 30 story fights).
 
 ## Decided
-- Pranav plays the Complete versions, not Classic. No Soul Link. The level cap follows gyms.
+- Pranav plays the Complete versions, not Classic. Soul Link was ruled out earlier; since 2 Jan it is planned (see Major). The level cap follows gyms.
 - The site is called Lockebook. The repo, Vercel and Supabase projects and the `app` marker in backup files keep the old name nuzlocke-tracker on purpose: changing the marker would stop older backups importing.
 - Hosting must cost nothing. The repo stays public.
 - Copyright, not a patent: `LICENSE` says all rights reserved, under PG4726. New data sources go in that list.

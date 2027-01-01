@@ -18,8 +18,10 @@
   <header class="site-header">
     <div class="header-inner">
       <h1 class="logo"><svg class="logo-mark" viewBox="0 0 6 8" shape-rendering="crispEdges" aria-hidden="true"><path fill="#F4B63A" d="M4 0h2v1H5v1H4v1h2v1H5v1H4v1H3v1H2v1H1V7h1V6h1V5H0V4h1V3h1V2h1V1h1z"/></svg><span class="logo-text">Lockebook</span></h1>
+      <button id="music-btn" type="button" aria-label="Music player" title="Music" aria-expanded="false" aria-controls="music-dock">
+        <span class="music-pill" aria-hidden="true"><svg viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="currentColor" d="M3 0h5v6H6V2H5v5H3v1H1V7H0V6h1V5h2z"/></svg><span class="music-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+      </button>
       <div class="header-right">
-        <button class="dex-btn" id="music-btn" aria-label="Music" title="Music" aria-pressed="false">♪</button>
         <button class="dex-btn" id="calc-btn" onclick="toggleCalc()">Calc</button>
         <button class="dex-btn" id="dex-btn" onclick="toggleDex()">Pokédex</button>
         <button class="theme-switch" type="button" role="switch" aria-checked="false" aria-label="Dark windows" onclick="toggleTheme()"><span>Light</span><span>Dark</span></button>
@@ -470,13 +472,9 @@
   </div>
 
   <!-- ── MUSIC ── outside the page layout, so changing tabs or runs never reloads it -->
-  <div id="music-dock" class="hidden" role="region" aria-label="Music player">
-    <div class="music-head">
-      <span>Unova soundtrack</span>
-      <button class="dex-close-btn" id="music-close" aria-label="Close and pause">✕</button>
-    </div>
+  <div id="music-dock" role="region" aria-label="Music player" inert>
     <div id="music-player"></div>
-    <p id="music-login-line">Not logged into Spotify? You only hear 30-second previews. <a id="music-login" href="https://accounts.spotify.com/login" target="_blank" rel="noopener">Log in to Spotify</a> for full tracks.</p>
+    <p id="music-login-line" hidden>Only hearing 30-second previews? <a id="music-login" href="https://accounts.spotify.com/login" target="_blank" rel="noopener">Log in to Spotify</a>, then reload this page. Already logged in? Your browser may be blocking Spotify's cookies here: allow third-party cookies for this site.</p>
     <p id="music-note" hidden>The player did not load. <a href="https://open.spotify.com/playlist/4WCIVZPfuJ6rQuVQbf4gFd" target="_blank" rel="noopener">Open the playlist on Spotify</a></p>
   </div>
   <script src="music.js"></script>

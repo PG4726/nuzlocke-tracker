@@ -38,8 +38,9 @@ This list describes what the app does today. It is updated in the same commit as
 
 ## Tools
 - Damage calculator (KinglerCalc) and Showdown Pokédex, opened inside the page
-- Music: the ♪ button opens a docked Spotify player with a Pokémon lo-fi playlist, which keeps playing
-  while you change tabs or runs. Closing it pauses. It remembers whether it was open and never starts by itself. On phones it also pauses while Calc or the Pokédex is open
+- Music: a capsule in the header opens a Spotify player with a Pokémon lo-fi playlist. Its bars move while music
+  plays. The music keeps playing when the player is closed and while you change tabs or runs. It never starts by itself.
+  A login tip shows only when Spotify is playing 30-second previews
 - Repel manipulation strategies and "Did you know?" tips
 - Badges with their own art, counted with + and −
 

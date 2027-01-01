@@ -1,65 +1,52 @@
-// Background music: Spotify's official embedded player, docked in a corner.
-// Nothing is loaded from Spotify until the button is pressed, or the dock was
-// left open on the last visit. It never starts playing by itself.
-// Without a Spotify login in this browser, Spotify plays 30-second previews.
+// Background music: Spotify's official embedded player, behind the capsule in the header.
+// Nothing is loaded from Spotify until the capsule is pressed, and it never starts playing by itself.
+// Closing the player only hides it: the music keeps playing.
 (() => {
   const PLAYLIST = '4WCIVZPfuJ6rQuVQbf4gFd';   // GlitchxCity playlist (Pokémon lo-fi)
-  const dock = document.getElementById('music-dock');
-  const btn  = document.getElementById('music-btn');
-  const note = document.getElementById('music-note');
-  const login = document.getElementById('music-login');
-  login.href = 'https://accounts.spotify.com/login?continue=' + encodeURIComponent('https://open.spotify.com/playlist/' + PLAYLIST);
-  const narrow  = window.matchMedia('(max-width: 899px)');
-  const popups  = ['calc-overlay', 'dex-overlay'].map(id => document.getElementById(id));
-  const KEY = 'lockebook-music';
-  let controller, loading = false, wanted = false, resume = false;
+  const PREVIEW = 30500;                       // ms: a "track" this short is a preview
+  const dock  = document.getElementById('music-dock');
+  const btn   = document.getElementById('music-btn');
+  const note  = document.getElementById('music-note');
+  const tip   = document.getElementById('music-login-line');
+  document.getElementById('music-login').href =
+    'https://accounts.spotify.com/login?continue=' + encodeURIComponent('https://open.spotify.com/playlist/' + PLAYLIST);
+  let loading = false;
 
   function load() {
     loading = true;
+    note.hidden = true;
     window.onSpotifyIframeApiReady = api => {
       api.createController(document.getElementById('music-player'), {
-        uri: `spotify:playlist:${PLAYLIST}`, width: '100%', height: 232
-      }, c => { controller = c; update(); });
+        uri: `spotify:playlist:${PLAYLIST}`, width: '100%', height: 152
+      }, c => c.addListener('playback_update', heard));
     };
     const s = document.createElement('script');
     s.src = 'https://open.spotify.com/embed/iframe-api/v1';
-    s.onerror = () => { s.remove(); note.hidden = false; };
+    s.onerror = () => { s.remove(); loading = false; note.hidden = false; };   // pressing again retries
     document.head.append(s);
   }
 
-  // Shows or hides the dock. On a phone there is no room beside Calc or the
-  // Pokédex, so the dock is put away and paused until that window closes.
-  function update() {
-    const popup = popups.some(p => !p.classList.contains('hidden'));
-    const show = wanted && !(popup && narrow.matches);
-    if (!show && controller) {
-      if (wanted) resume = true;   // hidden, but still wanted: play again when shown
-      controller.pause();
-    }
-    dock.classList.toggle('hidden', !show);
-    document.body.classList.toggle('music-open', show);
-    btn.classList.toggle('active', wanted);
-    btn.setAttribute('aria-pressed', String(wanted));
-    if (show && resume && controller) { controller.resume(); resume = false; }
+  // Spotify does not say who is logged in. The length of the track gives it away.
+  function heard({ data }) {
+    btn.classList.toggle('playing', !data.isPaused && !data.isBuffering);
+    if (data.duration > 0) tip.hidden = data.duration > PREVIEW;
   }
 
-  function toggle() {
-    wanted = !wanted;
-    if (!wanted) resume = false;
-    try { localStorage.setItem(KEY, wanted ? '1' : '0'); } catch { /* not remembered */ }
-    open();
+  const isOpen = () => !dock.inert;
+  function show(open) {
+    // Just under the capsule, or under the header when the capsule sits inside it
+    if (open) dock.style.top = 8 + Math.max(...[btn.firstElementChild, btn.closest('header')].map(e => e.getBoundingClientRect().bottom)) + 'px';
+    dock.inert = !open;
+    btn.setAttribute('aria-expanded', String(open));
+    if (open && !loading) load();
   }
 
-  function open() {
-    update();
-    if (wanted && !loading) load();
-  }
-
-  btn.addEventListener('click', toggle);
-  document.getElementById('music-close').addEventListener('click', toggle);
-  popups.forEach(p => new MutationObserver(update).observe(p, { attributes: true, attributeFilter: ['class'] }));
-  narrow.addEventListener('change', update);
-
-  try { wanted = localStorage.getItem(KEY) === '1'; } catch { /* storage blocked */ }
-  if (wanted) open();
+  btn.addEventListener('click', () => show(!isOpen()));
+  document.addEventListener('pointerdown', e => {
+    if (isOpen() && !dock.contains(e.target) && !btn.contains(e.target)) show(false);
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && isOpen()) { show(false); btn.focus(); }
+  });
+  try { localStorage.removeItem('lockebook-music'); } catch { /* storage blocked */ }   // kept by the old player
 })();
