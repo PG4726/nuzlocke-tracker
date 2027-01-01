@@ -12,6 +12,16 @@
     'https://accounts.spotify.com/login?continue=' + encodeURIComponent('https://open.spotify.com/playlist/' + PLAYLIST);
   let loading = false;
 
+  // Show the cookie steps for this browser only
+  const ua = navigator.userAgent;
+  const browser = navigator.brave || /Firefox|OPR\/|SamsungBrowser|CriOS|FxiOS|EdgiOS|EdgA/.test(ua) ? 'other'
+    : /Edg\//.test(ua) ? 'edge'
+    : /Chrome\//.test(ua) ? (/Android/.test(ua) ? 'chrome-android' : 'chrome')
+    : /Safari\//.test(ua) ? (/iPhone|iPad/.test(ua) || navigator.maxTouchPoints > 1 ? 'safari-ios' : 'safari')
+    : 'other';
+  tip.querySelector(`[data-browser="${browser}"]`).hidden = false;
+  tip.querySelectorAll('.music-site').forEach(b => { b.textContent = location.hostname; });
+
   function load() {
     loading = true;
     note.hidden = true;

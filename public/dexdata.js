@@ -430,6 +430,7 @@ const MOVES_BY_TYPE = {
   "Quick Attack",
   "Rage",
   "Rapid Spin",
+  "Razor Wind",
   "Retaliate",
   "Return",
   "Rock Climb",

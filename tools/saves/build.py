@@ -1,47 +1,109 @@
-"""Builds public/savedata.js: the numbers a Gen 5 save uses, turned into names.
+"""Builds public/savedata.js: the numbers a Gen 3, 4 or 5 save uses, turned into names.
 
     python3 tools/saves/build.py <folder>
 
-The folder holds these files from github.com/PokeAPI/pokeapi (data/v2/csv):
-pokemon_species, pokemon_species_names, experience, locations, location_names, location_game_indices.
-Place names were compared one by one with a second source, PKHeX's English place list for Black 2 and
-White 2. They agree except for the wording of the few in PLACE_FIXES, which follow the game.
+The folder holds these files.
+From github.com/PokeAPI/pokeapi (data/v2/csv): pokemon_species, pokemon_species_names,
+pokemon_game_indices, experience, locations, location_names, location_game_indices (all .csv).
+charmap_gen3.txt: charmap.txt of github.com/pret/pokeemerald.
+charmap_gen4.txt: tools/msgenc/charmap.txt of github.com/pret/pokeplatinum.
+text_rsefrlg_00000_en.txt: PKHeX.Core/Resources/text/locations/gen3 of github.com/kwsch/PKHeX.
+
+Gen 4 and 5 place names come from PokeAPI. They were compared one by one with a second source, PKHeX's
+English place lists (Gen 4: text_hgss_*; Gen 5: Black 2 and White 2). They agree except for the wording
+of the few fixed below, which follow the game.
+Gen 3 place names come from PKHeX, because PokeAPI lacks many of them. They were compared one by one
+with pret/pokeemerald's region_map_sections.json and agree apart from PKHeX's notes in brackets.
 """
-import csv, json, os, sys
+import csv, json, os, re, sys
 
 folder = sys.argv[1]
 read = lambda name: list(csv.DictReader(open(os.path.join(folder, name + '.csv'), encoding='utf-8')))
-english = lambda rows, key: {int(r[key]): r['name'].replace('\u2019', "'") for r in rows if r['local_language_id'] == '9'}
+lines = lambda name: open(os.path.join(folder, name), encoding='utf-8-sig').read().split('\n')
+spoken = lambda rows, key, language: {int(r[key]): r['name'].replace('\u2019', "'") for r in rows if r['local_language_id'] == language}
+english = lambda rows, key: spoken(rows, key, '9')
 
-names = english(read('pokemon_species_names'), 'pokemon_species_id')
+species_names = read('pokemon_species_names')
+names = english(species_names, 'pokemon_species_id')
 growth = {int(r['id']): int(r['growth_rate_id']) for r in read('pokemon_species')}
 needed = {}
 for r in read('experience'):
     needed.setdefault(int(r['growth_rate_id']), {})[int(r['level'])] = int(r['experience'])
 
 place_names = english(read('location_names'), 'location_id')
-places = {}
-for r in read('location_game_indices'):
+indices = read('location_game_indices')
+places, places4 = {}, {}
+for r in indices:
     n = int(r['game_index'])
     if r['generation_id'] == '5' and 4 <= n <= 153 and int(r['location_id']) in place_names:
         places[n] = place_names[int(r['location_id'])]
+    if r['generation_id'] == '4' and n > 0 and int(r['location_id']) in place_names:
+        places4[n] = re.sub('^Sea Route ', 'Route ', place_names[int(r['location_id'])])
 PLACE_FIXES = {120: 'Pokéstar Studios', 147: 'Nature Preserve', 148: 'Medal Office',
                150: 'Rock Peak Chamber', 151: 'Iceberg Chamber', 152: 'Iron Chamber'}
 places.update(PLACE_FIXES)
 places.pop(138, None)                      # an unused entry
 
+# Gen 3: line number = place number. 253 to 255 (gift egg, trade, event) are not places and are left out.
+NOTES = re.compile(r' \((RSE|Kanto|FRLG|E|unused)\)$')
+places3 = {n: NOTES.sub('', s.strip()) for n, s in enumerate(lines('text_rsefrlg_00000_en.txt')) if s.strip() and n < 253}
+places3.update({58: 'Battle Frontier', 196: 'Celadon Dept.'})   # one number, named differently by two games
+
+# Gen 3 numbers species its own way after 251. PokeAPI version 9 is Emerald.
+species3 = {int(r['game_index']): int(r['pokemon_id']) for r in read('pokemon_game_indices')
+            if r['version_id'] == '9' and int(r['game_index']) > 251}
+
+# Character code -> character. Gen 3: the part of the charmap before the Japanese one. FF ends a name.
+chars3 = {}
+for s in lines('charmap_gen3.txt'):
+    if s.startswith('@ Hiragana'):
+        break
+    m = re.match(r"^'(\\'|.)'\s*=\s*([0-9A-F]{2})\s*$", s)
+    if m and m[2] != 'FF':
+        chars3.setdefault(int(m[2], 16), m[1][-1])
+# Gen 4: everything below 0x200 (Japanese and Western letters). Korean is left out.
+chars4 = {}
+for s in lines('charmap_gen4.txt'):
+    m = re.match(r'^([0-9A-F]{4})=(.)\r?$', s)
+    if m and 0 < int(m[1], 16) < 0x200:
+        chars4[int(m[1], 16)] = m[2]
+
+# A Gen 3 Pokémon with no nickname is stored under its species name in its own language, so those are
+# needed to tell the two apart. The key is the game's language number; only names unlike the English ones.
+GAME_LANGUAGES = {3: '5', 4: '8', 5: '6', 7: '7'}   # French, Italian, German, Spanish: PokeAPI's numbers
+names3 = {}
+for game, api in GAME_LANGUAGES.items():
+    other = spoken(species_names, 'pokemon_species_id', api)
+    assert len([n for n in range(1, 387) if n in other]) == 386
+    names3[game] = {n: other[n] for n in range(1, 387) if other[n] != names[n]}
+
 assert len([n for n in range(1, 650) if n in names]) == 649
 assert all(len(needed[g]) == 100 for g in needed)
+assert sorted(species3) == list(range(277, 412)) and sorted(species3.values()) == list(range(252, 387))
+assert chars3[0xBB] == 'A' and chars3[0xD5] == 'a' and chars3[0xA1] == '0'
+assert chars4[0x12B] == 'A' and chars4[0x145] == 'a' and chars4[0x121] == '0'
+assert places3[16] == 'Route 101' and places4[16] == 'Route 201'
 
+table = lambda d: json.dumps(dict(sorted(d.items())), ensure_ascii=False, separators=(', ', ': '))
 out = f"""// GENERATED by tools/saves/build.py. Do not edit by hand.
-// What the numbers in a Black, White, Black 2 or White 2 save stand for.
+// What the numbers in a Gen 3, 4 or 5 save stand for.
 const SAVE_SPECIES = {json.dumps([''] + [names[n] for n in range(1, 650)], ensure_ascii=False)};
 // How fast each species levels: one digit each, a key of SAVE_EXP
 const SAVE_GROWTH = '{'0' + ''.join(str(growth[n]) for n in range(1, 650))}';
 // Experience needed for level 1, 2, 3 ... 100
 const SAVE_EXP = {json.dumps({g: [needed[g][l] for l in range(1, 101)] for g in sorted(needed)}, separators=(',', ':'))};
+// Met places: Gen 5, Gen 4, Gen 3
 const SAVE_PLACES = {json.dumps(dict(sorted(places.items())), ensure_ascii=False)};
+const SAVE_PLACES4 = {table(places4)};
+const SAVE_PLACES3 = {table(places3)};
+// Gen 3 species number -> National Dex number, from 277 on (below 252 they are the same)
+const SAVE_SPECIES3 = {table(species3)};
+// Gen 3 species names in other languages, where they differ from the English ones
+const SAVE_NAMES3 = {json.dumps(names3, ensure_ascii=False, separators=(',', ':'))};
+// Character codes of nicknames
+const SAVE_CHARS3 = {table(chars3)};
+const SAVE_CHARS4 = {table(chars4)};
 """
 target = os.path.join(os.path.dirname(__file__), '..', '..', 'public', 'savedata.js')
 open(target, 'w', encoding='utf-8').write(out)
-print(len(places), 'places,', len(out), 'characters')
+print(len(places), len(places4), len(places3), 'places (Gen 5, 4, 3),', len(chars3), len(chars4), 'characters (Gen 3, 4),', len(out), 'bytes of text')

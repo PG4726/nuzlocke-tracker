@@ -15,9 +15,11 @@ This list describes what the app does today. It is updated in the same commit as
 - Nickname, level, place caught, party or box
 - Edit, move or delete. Deaths keep a cause and the badge count at the time
 - Party, PC box, graveyard and a caught log
-- Black, White, Black 2, White 2, Blaze Black, Volt White and both Redux games: add party and boxes from a
-  `.dsv` or `.sav` save. The file is read in the browser and never uploaded. You tick what to add, a save
-  from the wrong game or with a bad checksum is refused, and the badge count follows the save
+- Add party and boxes from a save: Ruby, Sapphire, Emerald, FireRed, LeafGreen, Diamond, Pearl, Platinum,
+  HeartGold, SoulSilver, Black, White, Black 2, White 2, and Emerald Kaizo, Renegade Platinum, Sacred Gold,
+  Storm Silver, Blaze Black, Volt White and both Redux games. DS saves are `.dsv` or `.sav`, GBA saves `.sav`.
+  The file is read in the browser and never uploaded. You tick what to add, a save from the wrong game or with
+  a bad checksum is refused, and the badge count follows the save. Gen 3 and Gen 4 are not yet tried on real saves
 
 ## Routes and rules
 - Every area marked caught, skipped or open
@@ -40,7 +42,7 @@ This list describes what the app does today. It is updated in the same commit as
 - Damage calculator (KinglerCalc) and Showdown Pokédex, opened inside the page
 - Music: a capsule in the header opens a Spotify player with a Pokémon lo-fi playlist. Its bars move while music
   plays. The music keeps playing when the player is closed and while you change tabs or runs. It never starts by itself.
-  A login tip shows only when Spotify is playing 30-second previews
+  A login tip, with cookie steps for the visitor's browser, shows only when Spotify is playing 30-second previews
 - Repel manipulation strategies and "Did you know?" tips
 - Badges with their own art, counted with + and −
 

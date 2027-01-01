@@ -20,6 +20,8 @@ Not covered by the above, because it belongs to other people:
 - Sprites: loaded from Pokémon Showdown and the Smogon Sprite Project, not stored here.
 - supabase-js (public/vendor): MIT license, Supabase.
 - Evolution families and move types (public/dexdata.js): from Pokémon Showdown through @pkmn/dex, MIT license.
+- Black and White data (public/gamedata-gen5.js, public/gymdata-gen5.js): PokéAPI (the license below),
+  github.com/hzla/Dynamic-Calc-decomps and serebii.net.
 - Data generated from PokéAPI (public/savedata.js): the license below.
 
 PokéAPI license:

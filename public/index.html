@@ -474,7 +474,47 @@
   <!-- ── MUSIC ── outside the page layout, so changing tabs or runs never reloads it -->
   <div id="music-dock" role="region" aria-label="Music player" inert>
     <div id="music-player"></div>
-    <p id="music-login-line" hidden>Only hearing 30-second previews? <a id="music-login" href="https://accounts.spotify.com/login" target="_blank" rel="noopener">Log in to Spotify</a>, then reload this page. Already logged in? Your browser may be blocking Spotify's cookies here: allow third-party cookies for this site.</p>
+    <div id="music-login-line" hidden>
+      <p>Only hearing 30-second previews? <a id="music-login" href="https://accounts.spotify.com/login" target="_blank" rel="noopener">Log in to Spotify</a>, then reload this page.</p>
+      <details>
+        <summary>Already logged in? Allow cookies</summary>
+        <p>Your browser may be hiding your Spotify login from this site.</p>
+        <!-- music.js shows the one that fits. Steps from Google's, Microsoft's and Apple's help pages, read 2 Jan 2027 -->
+        <ol data-browser="chrome" hidden>
+          <li>Open Chrome's menu (three dots), then Settings.</li>
+          <li>Privacy and security, then Third-party cookies.</li>
+          <li>Next to "Sites allowed to use third-party cookies", press Add.</li>
+          <li>Enter <b class="music-site"></b> and press Add.</li>
+          <li>Reload this page.</li>
+        </ol>
+        <ol data-browser="chrome-android" hidden>
+          <li>Open Chrome's menu (three dots), then Settings.</li>
+          <li>Privacy and security, then Third-party cookies.</li>
+          <li>Tap "Add site exception".</li>
+          <li>Enter <b class="music-site"></b> and tap Add.</li>
+          <li>Reload this page.</li>
+        </ol>
+        <ol data-browser="edge" hidden>
+          <li>Open Edge's menu (three dots), then Settings.</li>
+          <li>Privacy, search, and services, then Cookies.</li>
+          <li>Next to "Allowed to save cookies", press Add site.</li>
+          <li>Enter <b class="music-site"></b>. If there is a box for third-party cookies, tick it.</li>
+          <li>Reload this page.</li>
+        </ol>
+        <ol data-browser="safari" hidden>
+          <li>Open the Safari menu, then Settings, then Privacy.</li>
+          <li>Turn off "Prevent cross-site tracking". This changes it for every site, so you may prefer the link below.</li>
+          <li>Reload this page.</li>
+        </ol>
+        <ol data-browser="safari-ios" hidden>
+          <li>Open the Settings app, then Apps, then Safari.</li>
+          <li>Turn off "Prevent Cross-Site Tracking". This changes it for every site, so you may prefer the link below.</li>
+          <li>Reload this page.</li>
+        </ol>
+        <p data-browser="other" hidden>Look in your browser's privacy settings for third-party cookies, and allow them for <b class="music-site"></b>. Then reload this page.</p>
+        <p>Still previews? <a href="https://open.spotify.com/playlist/4WCIVZPfuJ6rQuVQbf4gFd" target="_blank" rel="noopener">Play it on Spotify</a> instead.</p>
+      </details>
+    </div>
     <p id="music-note" hidden>The player did not load. <a href="https://open.spotify.com/playlist/4WCIVZPfuJ6rQuVQbf4gFd" target="_blank" rel="noopener">Open the playlist on Spotify</a></p>
   </div>
   <script src="music.js"></script>

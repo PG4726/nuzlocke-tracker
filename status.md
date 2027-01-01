@@ -10,8 +10,8 @@ Code: https://github.com/PG4726/nuzlocke-tracker (branch `main`)
 ## Start here
 
 1. Music: the capsule player was rebuilt on 2 Jan. Next: Pranav checks it on the live site, logged in to Spotify, on laptop and phone. The earlier local version was never found. On his laptop the old player gave 30-second previews and Spotify's ad even though he was logged in with Premium; the cause is not confirmed (blocked third-party cookies suspected).
-2. Vanilla data audit: started 2 Jan with Black and White. The earlier "wait for the music player" rule was lifted by Pranav on 2 Jan. Vanilla games first, then Emerald Kaizo and the other hacks.
-3. Save import for Gen 4 and Gen 3: being built from documented layouts, to be corrected when Pranav supplies real saves.
+2. Vanilla data audit: Black and White done 2 Jan. Black 2 and White 2 should be next, see Game data. The earlier "wait for the music player" rule was lifted by Pranav on 2 Jan. Vanilla games first, then Emerald Kaizo and the other hacks.
+3. Save import for Gen 4 and Gen 3: built from documented layouts, to be corrected when Pranav supplies real saves.
 
 ## Checklist
 
@@ -21,19 +21,25 @@ Ticked = built and on the live site. Unticked = not built. Never delete an item;
 - [x] Stage 1: header button and docked player. Was YouTube, which showed "video unavailable". Switched to Spotify on 1 Jan (`d1e72be`, `81d25c5`). Playlist: GlitchxCity playlist `4WCIVZPfuJ6rQuVQbf4gFd`, loaded through Spotify's iFrame API. Loads only when pressed.
 - [x] "Log in to Spotify" link under the player (`81d25c5`).
 - [ ] Capsule redesign: music bars in the header that move while playing; player drops down only when clicked; no "Unova soundtrack" title; login tip with a ✕ that remembers being hidden. The first version was lost; rebuilt 2 Jan, not tested on a real login. Tick once Pranav has checked it on the live site. Changes from the first idea: the login tip has no ✕ and shows only when the track length says it is a preview; closing the player no longer pauses it; the player no longer reopens by itself on the next visit.
+- [x] Cookie steps in the login tip, for the visitor's own browser (2 Jan). Chrome, Edge and Safari steps come from their makers' help pages. Firefox, Brave and others get general wording because their help pages could not be read. Not confirmed that allowing cookies fixes the previews.
 - [ ] Full tracks and no Spotify ad for logged-in listeners. The ad is inside Spotify's own frame, so our code cannot remove it. First find out whether allowing third-party cookies fixes it. Spotify's Web Playback SDK would let us draw our own player, but development apps are limited to 5 listed users, so it does not suit a public site.
 - [ ] Pranav confirms playback on laptop and phone.
 - [ ] Save the music dock to Figma.
 - Known limits: logged-out visitors hear 30-second previews. Spotify's own sign-up ad shows inside the player for logged-out visitors and can't be removed from our side. Spotify embeds in some browsers (e.g. Brave, Widevine not active) play 30 seconds even when logged in. Opening Terms, Owner, the full Hall of Fame or signing out reloads the page and stops the music.
 
 ### Game data
-- [ ] Audit vanilla routes and bosses, one game pair per chat, starting with Black and White. Check every area and boss team against data read from the game (hzla/Dynamic-Calc backups) plus a second source. Only Black 2 and White 2 are checked today. Known gap: Pansage met in the Dreamyard is missing; check where the three monkey gifts are listed.
+- [ ] Audit vanilla routes and bosses, one game pair per chat, starting with Black and White. Check every area and boss team against data read from the game (hzla/Dynamic-Calc backups) plus a second source. Only Black 2 and White 2 bosses were checked before.
+- [x] Black and White audited, 2 Jan: wild areas, gifts, statics, trades and bosses, against PokeAPI, hzla's `bw.js` and Serebii (`tools/bosses/bw_verify.js`). Much was wrong, including Alder's levels (54 to 56, now 75 to 77). Monkey gifts are in the Dreamyard: Snivy gets Panpour, Tepig gets Pansage, Oshawott gets Pansear. "Castelia Sewers" and "Reversal Mountain" were removed: neither source has wild Pokémon there in these games. Older runs keep renamed places as text, but the new area is not marked as used.
+- [ ] Black 2 and White 2 wild areas: they look copied from Black and White. Against PokeAPI about 410 species entries per version and 24 areas are missing. Also check Kyurem, Reshiram, Zekrom and the Swords of Justice levels and places.
+- [ ] Black and White abilities where the sources disagree (Krokorok, Swanna, Drayden's Haxorus, Accelgor, Escavalier, Lillipup, Whirlipede, Dwebble, Excadrill, Swoobat). The site's value was kept. Clay's Palpitoad, N's Klinklang and Ghetsis's Seismitoad and Bisharp show none.
 - [ ] Verify Blaze Black / Volt White routes and gyms against Drayano's documents. They came from partial snippets.
 - [ ] Storm Silver and Sacred Gold: boss teams and accuracy check. Today they have areas only.
 - [ ] Unbound Vanilla difficulty, swarms and special encounters. No Vanilla source was found. Safari Zone has no levels; two early rival fights come from trainer sheets only.
 
 ### Save file import
-- [ ] Gen 4 Platinum save layout (for Renegade Platinum). Needs a Renegade Platinum `.dsv` from Pranav, saved in-game.
+- [x] Gen 3 and Gen 4 save import, built 2 Jan from PKHeX and pret layouts. Ruby to LeafGreen, Diamond to SoulSilver, Emerald Kaizo, Renegade Platinum, Sacred Gold, Storm Silver. Tested on made-up saves only (`node tools/saves/check.js`). The four hacks rest on one source (hzla/pk-savereader).
+- [ ] Try Gen 3 and Gen 4 import on real saves: Renegade Platinum and Emerald Kaizo first, then one of each vanilla family. Save in-game, then run `node tools/saves/check.js <file>`.
+- [ ] Gen 4 Platinum save layout (for Renegade Platinum). Written, see above. Needs a Renegade Platinum `.dsv` from Pranav, saved in-game.
 - [ ] Keep moves, ability and item from the save. Needs new database fields.
 - [ ] Update levels from a newer save. Today Pokémon already in the run are only left unticked.
 - [ ] Test Black 2 / White 2 save reading on a real save. Only tried on a rearranged copy.

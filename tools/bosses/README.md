@@ -58,3 +58,9 @@ Sources:
   [Insane](https://docs.google.com/spreadsheets/d/1pLTQKQkWTnSkev4_kcjHbY0AkBujbTUDybxXFNZ_aVY/),
   [location guide](https://docs.google.com/spreadsheets/d/1PyGm-yrit5Ow6cns2tBA9VEMwLVMzn3YhDRipABjLUM/).
 - Fight order: the 2.1.1 walkthrough (November 2022) on archive.org. Badge names: 9thimpact.com's Unbound guide.
+
+## Black and White
+
+`bw_verify.js` checks the hand-written Black and White entries. Its header says where the two sources come from.
+
+    node tools/bosses/bw_verify.js <folder of PokeAPI CSVs> <bw.js>

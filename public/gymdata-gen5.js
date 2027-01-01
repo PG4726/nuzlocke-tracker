@@ -2,107 +2,160 @@
 Object.assign(GYM_DATA, {
 
 "Pokémon Black": [
+  // Levels, species, moves and abilities: the game's own trainer data (backups/bw.js in
+  // github.com/hzla/Dynamic-Calc-decomps) and serebii.net/blackwhite. Check: tools/bosses/bw_verify.js
   { name:"Cilan / Chili / Cress", title:"Gym Leader 1", badge:"Trio Badge", location:"Striaton City", type:"varies",
     recommend:["Whichever type beats your starter's weakness"],
-    team:[
-      {species:"Lillipup",   level:12, ability:"Vital Spirit",  held:"—", moves:["Work Up","Bite","Odor Sleuth","Helping Hand"]},
-      {species:"Pansage",    level:14, ability:"Gluttony",      held:"—", moves:["Work Up","Bite","Leech Seed","Vine Whip"]},
+    teams:[
+      {starter:"Snivy", team:[
+        {species:"Lillipup",    level:12, ability:"Vital Spirit", held:"—", moves:["Bite","Work Up","Odor Sleuth","Helping Hand"]},
+        {species:"Pansear",     level:14, ability:"Gluttony",     held:"—", moves:["Incinerate","Work Up","Lick","Fury Swipes"]},
+      ]},
+      {starter:"Tepig", team:[
+        {species:"Lillipup",    level:12, ability:"Vital Spirit", held:"—", moves:["Bite","Work Up","Odor Sleuth","Helping Hand"]},
+        {species:"Panpour",     level:14, ability:"Gluttony",     held:"—", moves:["Water Gun","Work Up","Lick","Fury Swipes"]},
+      ]},
+      {starter:"Oshawott", team:[
+        {species:"Lillipup",    level:12, ability:"Vital Spirit", held:"—", moves:["Bite","Work Up","Odor Sleuth","Helping Hand"]},
+        {species:"Pansage",     level:14, ability:"Gluttony",     held:"—", moves:["Vine Whip","Work Up","Lick","Fury Swipes"]},
+      ]},
     ]},
-  { name:"Lenora",   title:"Gym Leader 2", badge:"Basic Badge",  location:"Nacrene City",   type:"Normal",
+  { name:"Lenora", title:"Gym Leader 2", badge:"Basic Badge", location:"Nacrene City", type:"Normal",
     recommend:["Fighting"],
-    team:[
-      {species:"Herdier",    level:18, ability:"Sand Rush",     held:"—",            moves:["Take Down","Bite","Helping Hand","Odor Sleuth"]},
-      {species:"Watchog",    level:20, ability:"Illuminate",    held:"Sitrus Berry", moves:["Retaliate","Hypnosis","Leer","Confuse Ray"]},
-    ]},
-  { name:"Burgh",    title:"Gym Leader 3", badge:"Insect Badge", location:"Castelia City",  type:"Bug",
+    teams:[{team:[
+      {species:"Herdier",     level:18, ability:"Intimidate",   held:"—", moves:["Take Down","Bite","Retaliate","Leer"]},
+      {species:"Watchog",     level:20, ability:"Illuminate",   held:"—", moves:["Leer","Crunch","Retaliate","Hypnosis"]},
+    ]}]},
+  { name:"Burgh", title:"Gym Leader 3", badge:"Insect Badge", location:"Castelia City", type:"Bug",
     recommend:["Fire","Flying","Rock"],
-    team:[
-      {species:"Whirlipede", level:21, ability:"Poison Point",  held:"—",            moves:["Poison Tail","Defense Curl","Struggle Bug","Rollout"]},
-      {species:"Dwebble",    level:21, ability:"Sturdy",        held:"—",            moves:["Rock Blast","Dig","Smack Down","Bug Bite"]},
-      {species:"Leavanny",   level:23, ability:"Swarm",         held:"Sitrus Berry", moves:["Razor Leaf","String Shot","Struggle Bug","Protect"]},
-    ]},
-  { name:"Elesa",    title:"Gym Leader 4", badge:"Bolt Badge",   location:"Nimbasa City",   type:"Electric",
+    teams:[{team:[
+      {species:"Whirlipede",  level:21, ability:"Poison Point", held:"—", moves:["Poison Tail","Struggle Bug","Pursuit","Screech"]},
+      {species:"Dwebble",     level:21, ability:"Sturdy",       held:"—", moves:["Smack Down","Struggle Bug","Feint Attack","Sand Attack"]},
+      {species:"Leavanny",    level:23, ability:"Swarm",        held:"—", moves:["Razor Leaf","Struggle Bug","String Shot","Protect"]},
+    ]}]},
+  { name:"Elesa", title:"Gym Leader 4", badge:"Bolt Badge", location:"Nimbasa City", type:"Electric",
     recommend:["Ground"],
-    team:[
-      {species:"Emolga",     level:25, ability:"Static",        held:"—",            moves:["Aerial Ace","Volt Switch","Quick Attack","Pursuit"]},
-      {species:"Emolga",     level:25, ability:"Static",        held:"—",            moves:["Aerial Ace","Volt Switch","Quick Attack","Pursuit"]},
-      {species:"Zebstrika",  level:27, ability:"Lightningrod",  held:"Sitrus Berry", moves:["Volt Switch","Flame Charge","Quick Attack","Pursuit"]},
-    ]},
-  { name:"Clay",     title:"Gym Leader 5", badge:"Quake Badge",  location:"Driftveil City", type:"Ground",
+    teams:[{team:[
+      {species:"Emolga",      level:25, ability:"Static",       held:"—", moves:["Pursuit","Quick Attack","Volt Switch","Aerial Ace"]},
+      {species:"Emolga",      level:25, ability:"Static",       held:"—", moves:["Pursuit","Quick Attack","Volt Switch","Aerial Ace"]},
+      {species:"Zebstrika",   level:27, ability:"Lightningrod", held:"—", moves:["Quick Attack","Spark","Volt Switch","Flame Charge"]},
+    ]}]},
+  { name:"Clay", title:"Gym Leader 5", badge:"Quake Badge", location:"Driftveil City", type:"Ground",
     recommend:["Water","Grass","Ice"],
-    team:[
-      {species:"Krokorok",   level:29, ability:"Moxie",         held:"—",            moves:["Dig","Swagger","Sand Tomb","Crunch"]},
-      {species:"Palpitoad",  level:29, ability:"Water Absorb",  held:"—",            moves:["Surf","Muddy Water","Supersonic","Uproar"]},
-      {species:"Excadrill",  level:31, ability:"Sand Rush",     held:"Sitrus Berry", moves:["Dig","Slash","Rock Slide","Hone Claws"]},
-    ]},
-  { name:"Skyla",    title:"Gym Leader 6", badge:"Jet Badge",    location:"Mistralton City",type:"Flying",
+    teams:[{team:[
+      {species:"Krokorok",    level:29, ability:"Moxie",        held:"—", moves:["Crunch","Swagger","Bulldoze","Torment"]},
+      {species:"Palpitoad",   level:29, held:"—", moves:["Muddy Water","Aqua Ring","Bulldoze","Bubble Beam"]},
+      {species:"Excadrill",   level:31, ability:"Sand Rush",    held:"—", moves:["Slash","Rock Slide","Bulldoze","Hone Claws"]},
+    ]}]},
+  { name:"Skyla", title:"Gym Leader 6", badge:"Jet Badge", location:"Mistralton City", type:"Flying",
     recommend:["Electric","Ice","Rock"],
-    team:[
-      {species:"Swoobat",    level:33, ability:"Unaware",       held:"—",            moves:["Heart Stamp","Calm Mind","Psybeam","Air Slash"]},
-      {species:"Unfezant",   level:33, ability:"Super Luck",    held:"—",            moves:["Air Slash","Quick Attack","Detect","Leer"]},
-      {species:"Swanna",     level:35, ability:"Big Pecks",     held:"Sitrus Berry", moves:["Scald","Air Slash","Roost","Mist"]},
-    ]},
-  { name:"Brycen",   title:"Gym Leader 7", badge:"Freeze Badge", location:"Icirrus City",   type:"Ice",
+    teams:[{team:[
+      {species:"Swoobat",     level:33, ability:"Unaware",      held:"—", moves:["Heart Stamp","Amnesia","Acrobatics","Assurance"]},
+      {species:"Unfezant",    level:33, ability:"Big Pecks",    held:"—", moves:["Quick Attack","Air Slash","Leer","Razor Wind"]},
+      {species:"Swanna",      level:35, ability:"Big Pecks",    held:"—", moves:["Aqua Ring","Aerial Ace","Air Slash","Bubble Beam"]},
+    ]}]},
+  { name:"Brycen", title:"Gym Leader 7", badge:"Freeze Badge", location:"Icirrus City", type:"Ice",
     recommend:["Fire","Fighting","Rock","Steel"],
-    team:[
-      {species:"Vanillish",  level:37, ability:"Ice Body",      held:"—",            moves:["Icy Wind","Astonish","Acid Armor","Mirror Shot"]},
-      {species:"Cryogonal",  level:37, ability:"Levitate",      held:"—",            moves:["Ice Beam","Reflect","Haze","Aurora Beam"]},
-      {species:"Beartic",    level:39, ability:"Snow Cloak",    held:"Sitrus Berry", moves:["Brine","Icicle Crash","Swagger","Hail"]},
-    ]},
-  { name:"Drayden",  title:"Gym Leader 8", badge:"Legend Badge", location:"Opelucid City",  type:"Dragon",
+    teams:[{team:[
+      {species:"Vanillish",   level:37, ability:"Ice Body",     held:"—", moves:["Mirror Shot","Acid Armor","Frost Breath","Astonish"]},
+      {species:"Cryogonal",   level:37, ability:"Levitate",     held:"—", moves:["Reflect","Aurora Beam","Frost Breath","Rapid Spin"]},
+      {species:"Beartic",     level:39, ability:"Snow Cloak",   held:"—", moves:["Slash","Brine","Icicle Crash","Swagger"]},
+    ]}]},
+  { name:"Drayden", title:"Gym Leader 8", badge:"Legend Badge", location:"Opelucid City", type:"Dragon",
     recommend:["Ice","Dragon","Fairy"],
-    team:[
-      {species:"Fraxure",    level:41, ability:"Rivalry",       held:"—",            moves:["Dragon Dance","Slash","Dragon Claw","Assurance"]},
-      {species:"Fraxure",    level:41, ability:"Mold Breaker",  held:"—",            moves:["Dragon Dance","Slash","Dragon Claw","Assurance"]},
-      {species:"Haxorus",    level:43, ability:"Rivalry",       held:"Sitrus Berry", moves:["Dragon Dance","Dragon Claw","Slash","Assurance"]},
-    ]},
-  { name:"Shauntal",  title:"Elite Four 1", badge:"—", location:"Pokémon League", type:"Ghost",
+    teams:[{team:[
+      {species:"Fraxure",     level:41, ability:"Rivalry",      held:"—", moves:["Dragon Dance","Dragon Rage","Dragon Tail","Assurance"]},
+      {species:"Druddigon",   level:41, ability:"Rough Skin",   held:"—", moves:["Chip Away","Revenge","Dragon Tail","Night Slash"]},
+      {species:"Haxorus",     level:43, ability:"Rivalry",      held:"—", moves:["Dragon Dance","Slash","Dragon Tail","Assurance"]},
+    ]}]},
+  { name:"Shauntal", title:"Elite Four 1", badge:"—", location:"Pokémon League", type:"Ghost",
     recommend:["Ghost","Dark"],
-    team:[
-      {species:"Cofagrigus",  level:48, ability:"Mummy",        held:"—",            moves:["Shadow Ball","Toxic","Will-O-Wisp","Protect"]},
-      {species:"Drifblim",    level:48, ability:"Unburden",     held:"—",            moves:["Shadow Ball","Will-O-Wisp","Hex","Baton Pass"]},
-      {species:"Golurk",      level:48, ability:"No Guard",     held:"—",            moves:["Shadow Punch","Earthquake","Hammer Arm","Iron Defense"]},
-      {species:"Chandelure",  level:50, ability:"Flash Fire",   held:"Sitrus Berry", moves:["Shadow Ball","Fire Blast","Energy Ball","Psychic"]},
-    ]},
-  { name:"Marshal",   title:"Elite Four 2", badge:"—", location:"Pokémon League", type:"Fighting",
+    teams:[{team:[
+      {species:"Cofagrigus",  level:48, ability:"Mummy",        held:"—", moves:["Will-O-Wisp","Grass Knot","Psychic","Shadow Ball"]},
+      {species:"Jellicent",   level:48, ability:"Cursed Body",  held:"—", moves:["Energy Ball","Brine","Surf","Shadow Ball"]},
+      {species:"Golurk",      level:48, ability:"Iron Fist",    held:"—", moves:["Curse","Earthquake","Brick Break","Shadow Punch"]},
+      {species:"Chandelure",  level:50, ability:"Flame Body",   held:"—", moves:["Payback","Fire Blast","Psychic","Shadow Ball"]},
+    ]}]},
+  { name:"Marshal", title:"Elite Four 2", badge:"—", location:"Pokémon League", type:"Fighting",
     recommend:["Psychic","Flying","Fairy"],
-    team:[
-      {species:"Throh",       level:48, ability:"Guts",         held:"—",            moves:["Bulk Up","Seismic Toss","Storm Throw","Payback"]},
-      {species:"Sawk",        level:48, ability:"Sturdy",       held:"—",            moves:["Karate Chop","Retaliate","Reversal","Counter"]},
-      {species:"Mienshao",    level:50, ability:"Regenerator",  held:"—",            moves:["Drain Punch","U-turn","Jump Kick","Bounce"]},
-      {species:"Conkeldurr",  level:50, ability:"Sheer Force",  held:"Sitrus Berry", moves:["Hammer Arm","Stone Edge","Bulk Up","Payback"]},
-    ]},
-  { name:"Grimsley",  title:"Elite Four 3", badge:"—", location:"Pokémon League", type:"Dark",
+    teams:[{team:[
+      {species:"Throh",       level:48, ability:"Guts",         held:"—", moves:["Storm Throw","Bulldoze","Stone Edge","Payback"]},
+      {species:"Sawk",        level:48, ability:"Sturdy",       held:"—", moves:["Karate Chop","Grass Knot","Stone Edge","Retaliate"]},
+      {species:"Conkeldurr",  level:48, ability:"Sheer Force",  held:"—", moves:["Hammer Arm","Grass Knot","Stone Edge","Retaliate"]},
+      {species:"Mienshao",    level:50, ability:"Inner Focus",  held:"—", moves:["Jump Kick","U-turn","Rock Slide","Retaliate"]},
+    ]}]},
+  { name:"Grimsley", title:"Elite Four 3", badge:"—", location:"Pokémon League", type:"Dark",
     recommend:["Fighting","Bug","Fairy"],
-    team:[
-      {species:"Scrafty",     level:48, ability:"Shed Skin",    held:"—",            moves:["Hi Jump Kick","Crunch","Bulk Up","Dragon Dance"]},
-      {species:"Krookodile",  level:48, ability:"Intimidate",   held:"—",            moves:["Earthquake","Crunch","Dragon Tail","Stone Edge"]},
-      {species:"Liepard",     level:48, ability:"Prankster",    held:"—",            moves:["Hone Claws","Night Slash","Sucker Punch","Attract"]},
-      {species:"Bisharp",     level:50, ability:"Defiant",      held:"Sitrus Berry", moves:["Night Slash","Iron Head","Swords Dance","Sucker Punch"]},
-    ]},
-  { name:"Caitlin",   title:"Elite Four 4", badge:"—", location:"Pokémon League", type:"Psychic",
+    teams:[{team:[
+      {species:"Scrafty",     level:48, ability:"Moxie",        held:"—", moves:["Crunch","Brick Break","Poison Jab","Sand Attack"]},
+      {species:"Liepard",     level:48, ability:"Limber",       held:"—", moves:["Night Slash","Fake Out","Aerial Ace","Attract"]},
+      {species:"Krookodile",  level:48, ability:"Intimidate",   held:"—", moves:["Crunch","Dragon Claw","Earthquake","Foul Play"]},
+      {species:"Bisharp",     level:50, ability:"Defiant",      held:"—", moves:["Night Slash","X-Scissor","Metal Claw","Aerial Ace"]},
+    ]}]},
+  { name:"Caitlin", title:"Elite Four 4", badge:"—", location:"Pokémon League", type:"Psychic",
     recommend:["Bug","Ghost","Dark"],
-    team:[
-      {species:"Gothitelle",  level:48, ability:"Competitive",  held:"—",            moves:["Psychic","Flatter","Thunderbolt","Shadow Ball"]},
-      {species:"Reuniclus",   level:48, ability:"Magic Guard",  held:"—",            moves:["Psychic","Shadow Ball","Focus Blast","Recover"]},
-      {species:"Musharna",    level:48, ability:"Forewarn",     held:"—",            moves:["Psychic","Calm Mind","Moonlight","Yawn"]},
-      {species:"Sigilyph",    level:50, ability:"Wonder Skin",  held:"Sitrus Berry", moves:["Air Slash","Psychic","Ice Beam","Shadow Ball"]},
-    ]},
-  { name:"Alder",     title:"Champion",     badge:"—", location:"Pokémon League", type:"Mixed",
+    teams:[{team:[
+      {species:"Reuniclus",   level:48, ability:"Magic Guard",  held:"—", moves:["Psychic","Energy Ball","Focus Blast","Thunder"]},
+      {species:"Musharna",    level:48, ability:"Synchronize",  held:"—", moves:["Psychic","Shadow Ball","Charge Beam","Reflect"]},
+      {species:"Sigilyph",    level:48, ability:"Wonder Skin",  held:"—", moves:["Psychic","Shadow Ball","Ice Beam","Air Slash"]},
+      {species:"Gothitelle",  level:50, ability:"Frisk",        held:"—", moves:["Psychic","Shadow Ball","Thunderbolt","Calm Mind"]},
+    ]}]},
+  { name:"N", title:"Team Plasma", badge:"—", location:"N's Castle", type:"Mixed", major:true,
     recommend:["No weakness — check individual Pokémon"],
-    team:[
-      {species:"Accelgor",    level:54, ability:"Sticky Hold",  held:"—",            moves:["Bug Buzz","Focus Blast","Energy Ball","Acid Spray"]},
-      {species:"Bouffalant",  level:54, ability:"Reckless",     held:"—",            moves:["Retaliate","Head Charge","Zen Headbutt","Earthquake"]},
-      {species:"Druddigon",   level:54, ability:"Rough Skin",   held:"—",            moves:["Dragon Claw","Crunch","Revenge","Sucker Punch"]},
-      {species:"Vanilluxe",   level:54, ability:"Ice Body",     held:"—",            moves:["Blizzard","Flash Cannon","Ice Beam","Acid Armor"]},
-      {species:"Escavalier",  level:54, ability:"Shell Armor",  held:"—",            moves:["Megahorn","X-Scissor","Iron Head","Slash"]},
-      {species:"Volcarona",   level:56, ability:"Flame Body",   held:"Sitrus Berry", moves:["Quiver Dance","Fire Blast","Bug Buzz","Giga Drain"]},
-    ]},
+    teams:[{team:[
+      {species:"Zekrom",      level:52, ability:"Teravolt",     held:"—", moves:["Zen Headbutt","Giga Impact","Light Screen","Fusion Bolt"]},
+      {species:"Carracosta",  level:50, ability:"Sturdy",       held:"—", moves:["Aqua Jet","Waterfall","Stone Edge","Crunch"]},
+      {species:"Vanilluxe",   level:50, ability:"Ice Body",     held:"—", moves:["Frost Breath","Blizzard","Hail","Flash Cannon"]},
+      {species:"Archeops",    level:50, ability:"Defeatist",    held:"—", moves:["Dragon Claw","Acrobatics","Stone Edge","Crunch"]},
+      {species:"Zoroark",     level:50, ability:"Illusion",     held:"—", moves:["Night Slash","Flamethrower","Focus Blast","Retaliate"]},
+      {species:"Klinklang",   level:50, held:"—", moves:["Thunderbolt","Flash Cannon","Hyper Beam","Metal Sound"]},
+    ]}]},
+  { name:"Ghetsis", title:"Team Plasma", badge:"—", location:"N's Castle", type:"Mixed", major:true,
+    recommend:["No weakness — check individual Pokémon"],
+    teams:[{team:[
+      {species:"Cofagrigus",  level:52, ability:"Mummy",        held:"—", moves:["Protect","Shadow Ball","Psychic","Toxic"]},
+      {species:"Bouffalant",  level:52, ability:"Reckless",     held:"—", moves:["Head Charge","Wild Charge","Earthquake","Poison Jab"]},
+      {species:"Seismitoad",  level:52, held:"—", moves:["Muddy Water","Sludge Wave","Earthquake","Rain Dance"]},
+      {species:"Bisharp",     level:52, held:"—", moves:["Night Slash","X-Scissor","Stone Edge","Metal Burst"]},
+      {species:"Eelektross",  level:52, ability:"Levitate",     held:"—", moves:["Crunch","Wild Charge","Flamethrower","Acrobatics"]},
+      {species:"Hydreigon",   level:54, ability:"Levitate",     held:"—", moves:["Dragon Pulse","Surf","Fire Blast","Focus Blast"]},
+    ]}]},
+  { name:"Alder", title:"Champion", badge:"—", location:"Pokémon League", type:"Mixed", postgame:true,
+    recommend:["No weakness — check individual Pokémon"],
+    teams:[{team:[
+      {species:"Accelgor",    level:75, ability:"Sticky Hold",  held:"—", moves:["Focus Blast","Bug Buzz","Me First","Energy Ball"]},
+      {species:"Bouffalant",  level:75, ability:"Sap Sipper",   held:"—", moves:["Head Charge","Megahorn","Earthquake","Stone Edge"]},
+      {species:"Druddigon",   level:75, ability:"Rough Skin",   held:"—", moves:["Outrage","Superpower","Night Slash","Payback"]},
+      {species:"Vanilluxe",   level:75, ability:"Ice Body",     held:"—", moves:["Blizzard","Flash Cannon","Light Screen","Acid Armor"]},
+      {species:"Escavalier",  level:75, ability:"Shell Armor",  held:"—", moves:["X-Scissor","Iron Head","Aerial Ace","Giga Impact"]},
+      {species:"Volcarona",   level:77, ability:"Flame Body",   held:"—", moves:["Overheat","Quiver Dance","Bug Buzz","Hyper Beam"]},
+    ]}]},
 ],
 
 });
 
-GYM_DATA["Pokémon White"]   = GYM_DATA["Pokémon Black"];
+// White differs in two fights: Iris leads the Opelucid Gym, and N uses Reshiram.
+GYM_DATA["Pokémon White"] = GYM_DATA["Pokémon Black"].map(boss => ({
+"Drayden":
+  { name:"Iris", title:"Gym Leader 8", badge:"Legend Badge", location:"Opelucid City", type:"Dragon",
+    recommend:["Ice","Dragon","Fairy"],
+    teams:[{team:[
+      {species:"Fraxure",     level:41, ability:"Rivalry",      held:"—", moves:["Dragon Dance","Dragon Rage","Dragon Tail","Assurance"]},
+      {species:"Druddigon",   level:41, ability:"Sheer Force",  held:"—", moves:["Chip Away","Revenge","Dragon Tail","Night Slash"]},
+      {species:"Haxorus",     level:43, ability:"Mold Breaker", held:"—", moves:["Dragon Dance","Slash","Dragon Tail","Assurance"]},
+    ]}]},
+"N":
+  { name:"N", title:"Team Plasma", badge:"—", location:"N's Castle", type:"Mixed", major:true,
+    recommend:["No weakness — check individual Pokémon"],
+    teams:[{team:[
+      {species:"Reshiram",    level:52, ability:"Turboblaze",   held:"—", moves:["Extrasensory","Hyper Beam","Reflect","Fusion Flare"]},
+      {species:"Carracosta",  level:50, ability:"Sturdy",       held:"—", moves:["Aqua Jet","Waterfall","Stone Edge","Crunch"]},
+      {species:"Vanilluxe",   level:50, ability:"Ice Body",     held:"—", moves:["Frost Breath","Blizzard","Hail","Flash Cannon"]},
+      {species:"Archeops",    level:50, ability:"Defeatist",    held:"—", moves:["Dragon Claw","Acrobatics","Stone Edge","Crunch"]},
+      {species:"Zoroark",     level:50, ability:"Illusion",     held:"—", moves:["Night Slash","Flamethrower","Focus Blast","Retaliate"]},
+      {species:"Klinklang",   level:50, held:"—", moves:["Thunderbolt","Flash Cannon","Hyper Beam","Metal Sound"]},
+    ]}]},
+}[boss.name] || boss));
 GYM_DATA["Pokémon White 2"] = GYM_DATA["Pokémon Black 2"];
 
 // B2W2 has completely different gym leaders from BW1 — do NOT alias Black

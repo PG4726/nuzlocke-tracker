@@ -764,6 +764,10 @@ function updateLevelInput(gameName, routeName) {
     for (let i = min; i <= max; i++) {
       opts += `<option value="${i}">${i}</option>`;
     }
+    // An area's range is its usual one. Surfing, fishing and swarms can fall outside it.
+    opts += '<optgroup label="Other levels">';
+    for (let i = 1; i <= 100; i++) if (i < min || i > max) opts += `<option value="${i}">${i}</option>`;
+    opts += '</optgroup>';
     wrap.innerHTML = `<select class="input input-sm" id="add-level">${opts}</select>`;
   } else {
     wrap.innerHTML = '<input class="input input-sm" placeholder="Lv." id="add-level" type="number" min="1" max="100" />';
