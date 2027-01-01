@@ -38,7 +38,7 @@ This list describes what the app does today. It is updated in the same commit as
 
 ## Tools
 - Damage calculator (KinglerCalc) and Showdown Pokédex, opened inside the page
-- Music: the ♪ button opens a docked YouTube player with the Black and White soundtrack, which keeps playing
+- Music: the ♪ button opens a docked Spotify player with a Pokémon lo-fi playlist, which keeps playing
   while you change tabs or runs. Closing it pauses. It remembers whether it was open and never starts by itself. On phones it also pauses while Calc or the Pokédex is open
 - Repel manipulation strategies and "Did you know?" tips
 - Badges with their own art, counted with + and −

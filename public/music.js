@@ -1,54 +1,44 @@
-// Background music: YouTube's official embedded player, docked in a corner.
-// YouTube's rules shape this: the player is always shown while it plays (closing
-// the dock pauses), nothing is drawn over it, and it is at least 200 × 200 px.
-// Nothing is loaded from YouTube until the button is pressed, or the dock was
+// Background music: Spotify's official embedded player, docked in a corner.
+// Nothing is loaded from Spotify until the button is pressed, or the dock was
 // left open on the last visit. It never starts playing by itself.
+// Without a Spotify login in this browser, Spotify plays 30-second previews.
 (() => {
-  const PLAYLIST = 'PLtykicwI128zRoJQ1MKGb8c1N_UyvcU-f';   // Pokemon Black and White OST, by APhoenix18
+  const PLAYLIST = '4TBeXgXfY78Gto11SpbMBl';   // GlitchxCity Pokemon Lofi Mix, by ttarantox
   const dock = document.getElementById('music-dock');
   const btn  = document.getElementById('music-btn');
   const note = document.getElementById('music-note');
   const narrow  = window.matchMedia('(max-width: 899px)');
   const popups  = ['calc-overlay', 'dex-overlay'].map(id => document.getElementById(id));
   const KEY = 'lockebook-music';
-  let player, wanted = false, resume = false, skips = 0;
+  let controller, loading = false, wanted = false, resume = false;
 
   function load() {
-    window.onYouTubeIframeAPIReady = () => {
-      player = new YT.Player('music-player', {
-        width: '100%', height: '200',
-        playerVars: { listType: 'playlist', list: PLAYLIST, loop: 1, playsinline: 1 },
-        events: {
-          onStateChange: e => { if (e.data === YT.PlayerState.PLAYING) { skips = 0; note.hidden = true; } },
-          // A removed or non-embeddable video: move on, but give up if they all fail
-          onError: () => { if (++skips <= 10) player.nextVideo(); else fail(); }
-        }
-      });
+    loading = true;
+    window.onSpotifyIframeApiReady = api => {
+      api.createController(document.getElementById('music-player'), {
+        uri: `spotify:playlist:${PLAYLIST}`, width: '100%', height: 232
+      }, c => { controller = c; update(); });
     };
     const s = document.createElement('script');
-    s.src = 'https://www.youtube.com/iframe_api';
-    s.onerror = () => { s.remove(); player = undefined; fail(); };
+    s.src = 'https://open.spotify.com/embed/iframe-api/v1';
+    s.onerror = () => { s.remove(); note.hidden = false; };
     document.head.append(s);
-    player = null;   // asked for, not ready yet
   }
-
-  function fail() { note.hidden = false; }
 
   // Shows or hides the dock. On a phone there is no room beside Calc or the
   // Pokédex, so the dock is put away and paused until that window closes.
   function update() {
     const popup = popups.some(p => !p.classList.contains('hidden'));
     const show = wanted && !(popup && narrow.matches);
-    if (!show && player?.getPlayerState) {
-      const state = player.getPlayerState();
-      if (wanted && (state === 1 || state === 3)) resume = true;
-      player.pauseVideo();
+    if (!show && controller) {
+      if (wanted) resume = true;   // hidden, but still wanted: play again when shown
+      controller.pause();
     }
     dock.classList.toggle('hidden', !show);
     document.body.classList.toggle('music-open', show);
     btn.classList.toggle('active', wanted);
     btn.setAttribute('aria-pressed', String(wanted));
-    if (show && resume) { player.playVideo(); resume = false; }
+    if (show && resume && controller) { controller.resume(); resume = false; }
   }
 
   function toggle() {
@@ -60,7 +50,7 @@
 
   function open() {
     update();
-    if (wanted && player === undefined) { note.hidden = true; load(); }
+    if (wanted && !loading) load();
   }
 
   btn.addEventListener('click', toggle);
