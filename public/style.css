@@ -747,4 +747,10 @@ body.gated .layout, body.gated .admin-page, body.gated .hof-page { visibility: h
 /* No room for it in a phone's header, so it sits in the bottom corner */
 @media (max-width: 640px) { .header-right #music-btn { position: fixed; right: var(--s3); bottom: var(--s3); width: 3rem; height: 3rem; border: var(--line) solid var(--bar); } }
 
+/* Small phones: Runs, Calc, Pokédex and the theme switch must not touch */
+@media (max-width: 400px) {
+  .header-right .dex-btn, .theme-switch span { padding: 0 var(--s2); }
+  #sidebar-toggle.collapsed { padding: 0 var(--s3); }
+}
+
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
