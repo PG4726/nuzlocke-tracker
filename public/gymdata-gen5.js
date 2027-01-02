@@ -38,7 +38,7 @@ Object.assign(GYM_DATA, {
     teams:[{team:[
       {species:"Emolga",      level:25, ability:"Static",       held:"—", moves:["Pursuit","Quick Attack","Volt Switch","Aerial Ace"]},
       {species:"Emolga",      level:25, ability:"Static",       held:"—", moves:["Pursuit","Quick Attack","Volt Switch","Aerial Ace"]},
-      {species:"Zebstrika",   level:27, ability:"Lightningrod", held:"—", moves:["Quick Attack","Spark","Volt Switch","Flame Charge"]},
+      {species:"Zebstrika",   level:27, ability:"Lightning Rod", held:"—", moves:["Quick Attack","Spark","Volt Switch","Flame Charge"]},
     ]}]},
   { name:"Clay", title:"Gym Leader 5", badge:"Quake Badge", location:"Driftveil City", type:"Ground",
     recommend:["Water","Grass","Ice"],

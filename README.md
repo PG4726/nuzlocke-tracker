@@ -86,7 +86,7 @@ In Unbound, the two early rival fights come from the trainer sheets alone, and t
 Unbound's Vanilla difficulty, swarms and special encounters are not included.
 In Insurgence, Delta Pokémon borrow the ordinary sprite and count as the same line for the dupes clause. League rematches and a few late optional fights are not included, and levels stop at 100 here, though the game goes to 120.
 
-Gen 3 and Gen 5 games are checked against their sources. The other vanilla games are being checked now.
+Games from Gen 1 to Gen 6 are checked against their sources. The other vanilla games are being checked now.
 
 ## Running it yourself
 `npm install`, then `node server.js`, and open http://localhost:3000. Runs are kept in one local file, with no account.

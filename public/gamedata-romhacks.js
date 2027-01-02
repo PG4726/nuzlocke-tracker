@@ -491,6 +491,25 @@ Object.assign(GAME_DATA, {
   //                 VW gets Reshiram/Tornadus/blue Basculin/blue Shellos.
   // ══════════════════════════════════════════════════════════════
 
+  // >>> FireRed Omega (tools/bosses/)
+  //  ROM hack of FireRed by Drayano. Public wild Pokémon data exists, but the site does not yet have a full
+  //  build for it. Starter gift and a short public wild list are included first; boss data is a placeholder
+  //  skeleton and is not audited.
+  //  Sources checked: FireRed Omega location list and trainer documentation linked from its community docs.
+  "FireRed Omega": {
+    badgeCount: 8,
+    routes: [
+      { name: "Pallet Town", encounters: ["Pidgey", "Rattata"], levels: "2-5" },
+      { name: "Route 1", encounters: ["Pidgey", "Rattata", "Nidoran♀", "Nidoran♂", "Ponyta", "Doduo"], levels: "2-5" },
+      { name: "Viridian City", encounters: ["Doduo", "Mareep", "Houndour", "Ralts", "Skitty", "Swablu"], levels: "5-8" },
+      { name: "Route 22", encounters: ["Rattata", "Mankey", "Sentret", "Hoothoot", "Zigzagoon", "Skitty"], levels: "5-8" },
+      { name: "Route 2", encounters: ["Pidgey", "Sentret", "Hoothoot", "Hoppip", "Poochyena", "Zigzagoon"], levels: "5-8" },
+      { name: "Gift — Treecko (Route 2)", encounters: ["Treecko"], levels: "5" },
+      { name: "Gift — Torchic (Route 2)", encounters: ["Torchic"], levels: "5" },
+      { name: "Gift — Mudkip (Route 2)", encounters: ["Mudkip"], levels: "5" },
+    ]
+  },
+
   // >>> Blaze Black / Volt White (tools/bosses/bb_build.py)
   // GENERATED. Wild areas, trades and legendaries: Drayano's "Wild Pokemon" and "Item & Trade Changes" documents.
   // The wild document gives no levels. Gifts and statics it does not change are listed without levels.

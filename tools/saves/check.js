@@ -18,7 +18,7 @@ const box = vm.createContext({
   api: { post: async (...a) => page.posted.push(a), patch: async (...a) => page.posted.push(a) },
   escapeHtml: s => s, spriteImg: () => '',
 });
-vm.runInContext(pub('savedata.js') + pub('savefile.js') +
+vm.runInContext(pub('savedata.js') + pub('savedata-unbound.js') + pub('savefile.js') +
   '\nObject.assign(this, { readSave, canReadSave, placeInRun, addSave, crc16, SAVE_GAMES });', box);
 
 const read = bytes => {
@@ -460,8 +460,8 @@ same('a wild catch stays on Route 101', box.placeInRun(hoenn, 'Route 101', 'Zigz
 same('Kanto place in HeartGold', box.placeInRun(routes, 'Victory Road', 'Ponyta'), 'Victory Road (Kanto)');
 const listed = JSON.parse(fs.readFileSync(path.join(__dirname, '../games.json'), 'utf8'));
 same('every game a save can be read for is on the site', box.SAVE_GAMES.filter(g => !listed[g]), []);
-same('how many games', box.SAVE_GAMES.length, 22);
-same('expanded-engine hacks stay off', ['Radical Red', 'Pokémon Unbound'].filter(box.canReadSave), []);
+same('how many games', box.SAVE_GAMES.length, 23);
+same('expanded-engine hacks stay off', ['Radical Red'].filter(box.canReadSave), []);
 
 (async () => {
   const platinum = save4({ family: 'Pt', trainer: TRAINER, badges: 1, ...own(GEN4, 12) });

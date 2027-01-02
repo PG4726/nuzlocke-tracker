@@ -1,325 +1,239 @@
-// gymdata-gen2.js — Gold, Silver, Crystal, HeartGold, SoulSilver
+// gymdata-gen2.js — Gold, Silver, Crystal (HeartGold and SoulSilver are in gymdata-gen4.js)
+//
+// Gold, Silver and Crystal: levels, species and moves from the trainer tables of the pret decompilations
+// (github.com/pret/pokegold, pokecrystal: data/trainers/parties.asm). Every Pokémon on these teams has custom
+// moves in those tables and none holds an item. Gen 2 has no abilities. "recommend" is the site's own advice.
+// Kanto gyms are numbered in the order of the badge list (badgedata.js), as HeartGold and SoulSilver are;
+// the game lets most of them be taken in another order. Check: tools/bosses/gen12_verify.js
 Object.assign(GYM_DATA, {
 
 "Pokémon Gold": [
-  { name:"Falkner",   title:"Gym Leader 1", badge:"Zephyr Badge",  location:"Violet City",   type:"Flying",
+  { name:"Falkner", title:"Gym Leader 1", badge:"Zephyr Badge", location:"Violet City", type:"Flying",
     recommend:["Electric","Rock","Ice"],
-    team:[
-      {species:"Pidgey",   level:7,  ability:"—", held:"—", moves:["Tackle","Sand Attack","Gust","Mud Slap"]},
-      {species:"Pidgeotto",level:9,  ability:"—", held:"—", moves:["Tackle","Sand Attack","Gust","Mud Slap"]},
+    teams:[
+      {team:[
+        {species:"Pidgey",      level:7, moves:["Tackle","Mud-Slap"]},
+        {species:"Pidgeotto",   level:9, moves:["Tackle","Mud-Slap","Gust"]},
+      ]},
     ]},
-  { name:"Bugsy",     title:"Gym Leader 2", badge:"Hive Badge",    location:"Azalea Town",   type:"Bug",
+  { name:"Bugsy", title:"Gym Leader 2", badge:"Hive Badge", location:"Azalea Town", type:"Bug",
     recommend:["Fire","Flying","Rock"],
-    team:[
-      {species:"Metapod",  level:14, ability:"—", held:"—", moves:["Tackle","String Shot","Harden"]},
-      {species:"Kakuna",   level:14, ability:"—", held:"—", moves:["Tackle","String Shot","Harden","Poison Sting"]},
-      {species:"Scyther",  level:16, ability:"—", held:"—", moves:["Quick Attack","Leer","Focus Energy","Fury Cutter"]},
+    teams:[
+      {team:[
+        {species:"Metapod",     level:14, moves:["Tackle","String Shot","Harden"]},
+        {species:"Kakuna",      level:14, moves:["Poison Sting","String Shot","Harden"]},
+        {species:"Scyther",     level:16, moves:["Quick Attack","Leer","Fury Cutter"]},
+      ]},
     ]},
-  { name:"Whitney",   title:"Gym Leader 3", badge:"Plain Badge",   location:"Goldenrod City", type:"Normal",
+  { name:"Whitney", title:"Gym Leader 3", badge:"Plain Badge", location:"Goldenrod City", type:"Normal",
     recommend:["Fighting","Ghost"],
-    team:[
-      {species:"Clefairy",  level:17, ability:"—", held:"—", moves:["Pound","Growl","Encore","Metronome"]},
-      {species:"Miltank",   level:19, ability:"—", held:"—", moves:["Stomp","Attract","Rollout","Milk Drink"]},
+    teams:[
+      {team:[
+        {species:"Clefairy",    level:18, moves:["Doubleslap","Mimic","Encore","Metronome"]},
+        {species:"Miltank",     level:20, moves:["Rollout","Attract","Stomp","Milk Drink"]},
+      ]},
     ]},
-  { name:"Morty",     title:"Gym Leader 4", badge:"Fog Badge",     location:"Ecruteak City",  type:"Ghost",
+  { name:"Morty", title:"Gym Leader 4", badge:"Fog Badge", location:"Ecruteak City", type:"Ghost",
     recommend:["Dark","Ghost"],
-    team:[
-      {species:"Gastly",   level:21, ability:"—", held:"—", moves:["Hypnosis","Mean Look","Curse","Night Shade"]},
-      {species:"Haunter",  level:21, ability:"—", held:"—", moves:["Hypnosis","Mean Look","Curse","Night Shade"]},
-      {species:"Haunter",  level:23, ability:"—", held:"—", moves:["Hypnosis","Mean Look","Curse","Night Shade"]},
-      {species:"Gengar",   level:25, ability:"—", held:"—", moves:["Hypnosis","Mean Look","Curse","Shadow Ball"]},
+    teams:[
+      {team:[
+        {species:"Gastly",      level:21, moves:["Lick","Spite","Mean Look","Curse"]},
+        {species:"Haunter",     level:21, moves:["Hypnosis","Mimic","Curse","Night Shade"]},
+        {species:"Gengar",      level:25, moves:["Hypnosis","Shadow Ball","Mean Look","Dream Eater"]},
+        {species:"Haunter",     level:23, moves:["Spite","Mean Look","Mimic","Night Shade"]},
+      ]},
     ]},
-  { name:"Chuck",     title:"Gym Leader 5", badge:"Storm Badge",   location:"Cianwood City",  type:"Fighting",
+  { name:"Chuck", title:"Gym Leader 5", badge:"Storm Badge", location:"Cianwood City", type:"Fighting",
     recommend:["Psychic","Flying","Fairy"],
-    team:[
-      {species:"Primeape", level:27, ability:"—", held:"—", moves:["Leer","Focus Energy","Karate Chop","Thrash"]},
-      {species:"Poliwrath",level:30, ability:"—", held:"—", moves:["Surf","Focus Energy","Hypnosis","DynamicPunch"]},
+    teams:[
+      {team:[
+        {species:"Primeape",    level:27, moves:["Leer","Rage","Karate Chop","Fury Swipes"]},
+        {species:"Poliwrath",   level:30, moves:["Hypnosis","Mind Reader","Surf","Dynamic Punch"]},
+      ]},
     ]},
-  { name:"Jasmine",   title:"Gym Leader 6", badge:"Mineral Badge", location:"Olivine City",   type:"Steel",
+  { name:"Jasmine", title:"Gym Leader 6", badge:"Mineral Badge", location:"Olivine City", type:"Steel",
     recommend:["Fire","Fighting","Ground"],
-    team:[
-      {species:"Magnemite", level:30, ability:"—", held:"—", moves:["Thundershock","Supersonic","Sonicboom","Thunderwave"]},
-      {species:"Magnemite", level:30, ability:"—", held:"—", moves:["Thundershock","Supersonic","Sonicboom","Thunderwave"]},
-      {species:"Steelix",   level:35, ability:"—", held:"—", moves:["Iron Tail","Screech","Earthquake","Sandstorm"]},
+    teams:[
+      {team:[
+        {species:"Magnemite",   level:30, moves:["Thunderbolt","Supersonic","Sonicboom","Thunder Wave"]},
+        {species:"Magnemite",   level:30, moves:["Thunderbolt","Supersonic","Sonicboom","Thunder Wave"]},
+        {species:"Steelix",     level:35, moves:["Screech","Sunny Day","Rock Throw","Iron Tail"]},
+      ]},
     ]},
-  { name:"Pryce",     title:"Gym Leader 7", badge:"Glacier Badge", location:"Mahogany Town",  type:"Ice",
+  { name:"Pryce", title:"Gym Leader 7", badge:"Glacier Badge", location:"Mahogany Town", type:"Ice",
     recommend:["Fire","Fighting","Rock","Steel"],
-    team:[
-      {species:"Seel",      level:27, ability:"—", held:"—", moves:["Aurora Beam","Rest","Icy Wind","Headbutt"]},
-      {species:"Dewgong",   level:29, ability:"—", held:"—", moves:["Aurora Beam","Rest","Icy Wind","Headbutt"]},
-      {species:"Piloswine", level:31, ability:"—", held:"—", moves:["Blizzard","Hail","Earthquake","Mist"]},
+    teams:[
+      {team:[
+        {species:"Seel",        level:27, moves:["Headbutt","Icy Wind","Aurora Beam","Rest"]},
+        {species:"Dewgong",     level:29, moves:["Headbutt","Icy Wind","Aurora Beam","Rest"]},
+        {species:"Piloswine",   level:31, moves:["Icy Wind","Fury Attack","Mist","Blizzard"]},
+      ]},
     ]},
-  { name:"Clair",     title:"Gym Leader 8", badge:"Rising Badge",  location:"Blackthorn City", type:"Dragon",
+  { name:"Clair", title:"Gym Leader 8", badge:"Rising Badge", location:"Blackthorn City", type:"Dragon",
     recommend:["Ice","Dragon","Fairy"],
-    team:[
-      {species:"Dragonair", level:37, ability:"—", held:"—", moves:["Twister","Dragon Rage","Slam","Safeguard"]},
-      {species:"Dragonair", level:37, ability:"—", held:"—", moves:["Twister","Dragon Rage","Slam","Safeguard"]},
-      {species:"Dragonair", level:37, ability:"—", held:"—", moves:["Twister","Dragon Rage","Slam","Safeguard"]},
-      {species:"Kingdra",   level:40, ability:"—", held:"—", moves:["Hydro Pump","Twister","SmokeScreen","Hyper Beam"]},
+    teams:[
+      {team:[
+        {species:"Dragonair",   level:37, moves:["Thunder Wave","Surf","Slam","Dragon Breath"]},
+        {species:"Dragonair",   level:37, moves:["Thunder Wave","Thunderbolt","Slam","Dragon Breath"]},
+        {species:"Dragonair",   level:37, moves:["Thunder Wave","Ice Beam","Slam","Dragon Breath"]},
+        {species:"Kingdra",     level:40, moves:["Smokescreen","Surf","Hyper Beam","Dragon Breath"]},
+      ]},
     ]},
-  { name:"Will",      title:"Elite Four 1", badge:"—", location:"Victory Road", type:"Psychic",
+  { name:"Will", title:"Elite Four 1", badge:"—", location:"Pokémon League", type:"Psychic",
     recommend:["Bug","Ghost","Dark"],
-    team:[
-      {species:"Xatu",      level:40, ability:"—", held:"—", moves:["Psychic","Night Shade","Confuse Ray","Reflect"]},
-      {species:"Jynx",      level:41, ability:"—", held:"—", moves:["Psychic","Ice Punch","Lovely Kiss","Mean Look"]},
-      {species:"Exeggutor", level:41, ability:"—", held:"—", moves:["Psychic","Egg Bomb","Hypnosis","Leech Seed"]},
-      {species:"Slowbro",   level:41, ability:"—", held:"—", moves:["Psychic","Surf","Amnesia","Blizzard"]},
-      {species:"Xatu",      level:42, ability:"—", held:"—", moves:["Psychic","Night Shade","Confuse Ray","Reflect"]},
+    teams:[
+      {team:[
+        {species:"Xatu",        level:40, moves:["Quick Attack","Future Sight","Confuse Ray","Psychic"]},
+        {species:"Jynx",        level:41, moves:["Doubleslap","Lovely Kiss","Ice Punch","Psychic"]},
+        {species:"Exeggutor",   level:41, moves:["Reflect","Leech Seed","Egg Bomb","Psychic"]},
+        {species:"Slowbro",     level:41, moves:["Curse","Amnesia","Body Slam","Psychic"]},
+        {species:"Xatu",        level:42, moves:["Quick Attack","Future Sight","Confuse Ray","Psychic"]},
+      ]},
     ]},
-  { name:"Koga",      title:"Elite Four 2", badge:"—", location:"Victory Road", type:"Poison",
+  { name:"Koga", title:"Elite Four 2", badge:"—", location:"Pokémon League", type:"Poison",
     recommend:["Ground","Psychic"],
-    team:[
-      {species:"Ariados",  level:40, ability:"—", held:"—", moves:["Night Shade","Spider Web","Scary Face","Giga Drain"]},
-      {species:"Venomoth", level:41, ability:"—", held:"—", moves:["Psychic","Sleep Powder","Disable","Supersonic"]},
-      {species:"Forretress",level:43,ability:"—", held:"—", moves:["Protect","Explosion","Rapid Spin","Reflect"]},
-      {species:"Muk",      level:42, ability:"—", held:"—", moves:["Minimize","Sludge Bomb","Screech","Toxic"]},
-      {species:"Crobat",   level:44, ability:"—", held:"—", moves:["Mean Look","Confuse Ray","Zap Cannon","Cross Poison"]},
+    teams:[
+      {team:[
+        {species:"Ariados",     level:40, moves:["Double Team","Spider Web","Baton Pass","Giga Drain"]},
+        {species:"Venomoth",    level:41, moves:["Supersonic","Gust","Psychic","Toxic"]},
+        {species:"Forretress",  level:43, moves:["Protect","Swift","Explosion","Spikes"]},
+        {species:"Muk",         level:42, moves:["Minimize","Acid Armor","Sludge Bomb","Toxic"]},
+        {species:"Crobat",      level:44, moves:["Double Team","Quick Attack","Wing Attack","Toxic"]},
+      ]},
     ]},
-  { name:"Bruno",     title:"Elite Four 3", badge:"—", location:"Victory Road", type:"Fighting",
+  { name:"Bruno", title:"Elite Four 3", badge:"—", location:"Pokémon League", type:"Fighting",
     recommend:["Psychic","Flying","Fairy"],
-    team:[
-      {species:"Hitmontop",level:42, ability:"—", held:"—", moves:["Detect","Rapid Spin","Triple Kick","Counter"]},
-      {species:"Hitmonlee",level:42, ability:"—", held:"—", moves:["Hi Jump Kick","Mega Kick","Blaze Kick","Endure"]},
-      {species:"Hitmonchan",level:42,ability:"—", held:"—", moves:["Sky Uppercut","Ice Punch","Fire Punch","Mega Punch"]},
-      {species:"Onix",     level:43, ability:"—", held:"—", moves:["Earthquake","Rock Blast","Iron Tail","Sandstorm"]},
-      {species:"Machamp",  level:46, ability:"—", held:"—", moves:["Cross Chop","Rock Slide","Foresight","Scary Face"]},
+    teams:[
+      {team:[
+        {species:"Hitmontop",   level:42, moves:["Pursuit","Quick Attack","Dig","Detect"]},
+        {species:"Hitmonlee",   level:42, moves:["Swagger","Double Kick","Hi Jump Kick","Foresight"]},
+        {species:"Hitmonchan",  level:42, moves:["Thunder Punch","Ice Punch","Fire Punch","Mach Punch"]},
+        {species:"Onix",        level:43, moves:["Bind","Earthquake","Sandstorm","Rock Slide"]},
+        {species:"Machamp",     level:46, moves:["Rock Slide","Foresight","Vital Throw","Cross Chop"]},
+      ]},
     ]},
-  { name:"Karen",     title:"Elite Four 4", badge:"—", location:"Victory Road", type:"Dark",
+  { name:"Karen", title:"Elite Four 4", badge:"—", location:"Pokémon League", type:"Dark",
     recommend:["Fighting","Bug","Fairy"],
-    team:[
-      {species:"Umbreon",   level:42, ability:"—", held:"—", moves:["Confuse Ray","Faint Attack","Mean Look","Sand Attack"]},
-      {species:"Vileplume", level:42, ability:"—", held:"—", moves:["Moonlight","Petal Dance","Stun Spore","Acid"]},
-      {species:"Gengar",    level:45, ability:"—", held:"—", moves:["Shadow Ball","Hypnosis","Dream Eater","Perish Song"]},
-      {species:"Murkrow",   level:44, ability:"—", held:"—", moves:["Night Shade","Mean Look","Fly","Pursuit"]},
-      {species:"Houndoom",  level:47, ability:"—", held:"—", moves:["Crunch","Flamethrower","Pursuit","Fire Blast"]},
+    teams:[
+      {team:[
+        {species:"Umbreon",     level:42, moves:["Sand Attack","Confuse Ray","Faint Attack","Mean Look"]},
+        {species:"Vileplume",   level:42, moves:["Stun Spore","Acid","Moonlight","Petal Dance"]},
+        {species:"Gengar",      level:45, moves:["Lick","Spite","Curse","Destiny Bond"]},
+        {species:"Murkrow",     level:44, moves:["Quick Attack","Whirlwind","Pursuit","Faint Attack"]},
+        {species:"Houndoom",    level:47, moves:["Roar","Pursuit","Flamethrower","Crunch"]},
+      ]},
     ]},
-  { name:"Lance",     title:"Champion",     badge:"—", location:"Victory Road", type:"Dragon",
+  { name:"Lance", title:"Champion", badge:"—", location:"Pokémon League", type:"Dragon",
     recommend:["Ice","Dragon","Fairy"],
-    team:[
-      {species:"Gyarados",  level:46, ability:"—", held:"—", moves:["Hydro Pump","Dragon Rage","Bite","Hyper Beam"]},
-      {species:"Dragonite", level:49, ability:"—", held:"—", moves:["Hyper Beam","Blizzard","Thunder","Fire Blast"]},
-      {species:"Dragonite", level:49, ability:"—", held:"—", moves:["Hyper Beam","Blizzard","Thunder","Fire Blast"]},
-      {species:"Aerodactyl",level:48, ability:"—", held:"—", moves:["Rock Slide","Hyper Beam","Wing Attack","Bite"]},
-      {species:"Dragonite", level:50, ability:"—", held:"—", moves:["Outrage","Hyper Beam","Blizzard","Thunder"]},
+    teams:[
+      {team:[
+        {species:"Gyarados",    level:44, moves:["Flail","Rain Dance","Surf","Hyper Beam"]},
+        {species:"Dragonite",   level:47, moves:["Thunder Wave","Twister","Thunder","Hyper Beam"]},
+        {species:"Dragonite",   level:47, moves:["Thunder Wave","Twister","Blizzard","Hyper Beam"]},
+        {species:"Aerodactyl",  level:46, moves:["Wing Attack","AncientPower","Rock Slide","Hyper Beam"]},
+        {species:"Charizard",   level:46, moves:["Flamethrower","Wing Attack","Slash","Hyper Beam"]},
+        {species:"Dragonite",   level:50, moves:["Fire Blast","Safeguard","Outrage","Hyper Beam"]},
+      ]},
     ]},
-],
-
-"Pokémon HeartGold": [
-  { name:"Falkner",   title:"Gym Leader 1",  badge:"Zephyr Badge",  location:"Violet City",    type:"Flying",
-    recommend:["Electric","Rock","Ice"],
-    team:[
-      {species:"Pidgey",    level:9,  ability:"Keen Eye",    held:"—",            moves:["Tackle","Sand Attack","Gust","Roost"]},
-      {species:"Pidgeotto", level:13, ability:"Keen Eye",    held:"Sitrus Berry", moves:["Tackle","Sand Attack","Gust","Roost"]},
+  { name:"Brock", title:"Gym Leader 9", badge:"Boulder Badge", location:"Pewter City", type:"Rock",
+    recommend:["Water","Grass"],
+    teams:[
+      {team:[
+        {species:"Graveler",    level:41, moves:["Defense Curl","Rock Slide","Rollout","Earthquake"]},
+        {species:"Rhyhorn",     level:41, moves:["Fury Attack","Scary Face","Earthquake","Horn Drill"]},
+        {species:"Omastar",     level:42, moves:["Bite","Surf","Protect","Spike Cannon"]},
+        {species:"Onix",        level:44, moves:["Bind","Rock Slide","Bide","Sandstorm"]},
+        {species:"Kabutops",    level:42, moves:["Slash","Surf","Endure","Giga Drain"]},
+      ]},
     ]},
-  { name:"Bugsy",     title:"Gym Leader 2",  badge:"Hive Badge",    location:"Azalea Town",    type:"Bug",
-    recommend:["Fire","Flying","Rock"],
-    team:[
-      {species:"Scyther",  level:17, ability:"Technician",  held:"Sitrus Berry", moves:["Fury Cutter","Quick Attack","U-turn","Leer"]},
-      {species:"Metapod",  level:15, ability:"Shed Skin",   held:"—",            moves:["Tackle","String Shot","Harden"]},
-      {species:"Kakuna",   level:15, ability:"Shed Skin",   held:"—",            moves:["Tackle","String Shot","Harden","Poison Sting"]},
+  { name:"Misty", title:"Gym Leader 10", badge:"Cascade Badge", location:"Cerulean City", type:"Water",
+    recommend:["Electric","Grass"],
+    teams:[
+      {team:[
+        {species:"Golduck",     level:42, moves:["Surf","Disable","Psych Up","Psychic"]},
+        {species:"Quagsire",    level:42, moves:["Surf","Amnesia","Earthquake","Rain Dance"]},
+        {species:"Lapras",      level:44, moves:["Surf","Perish Song","Blizzard","Rain Dance"]},
+        {species:"Starmie",     level:47, moves:["Surf","Confuse Ray","Recover","Ice Beam"]},
+      ]},
     ]},
-  { name:"Whitney",   title:"Gym Leader 3",  badge:"Plain Badge",   location:"Goldenrod City", type:"Normal",
-    recommend:["Fighting"],
-    team:[
-      {species:"Clefairy",  level:17, ability:"Cute Charm",  held:"—",            moves:["Pound","Encore","Metronome","Sing"]},
-      {species:"Miltank",   level:19, ability:"Scrappy",     held:"Lum Berry",    moves:["Stomp","Attract","Rollout","Milk Drink"]},
+  { name:"Lt. Surge", title:"Gym Leader 11", badge:"Thunder Badge", location:"Vermilion City", type:"Electric",
+    recommend:["Ground"],
+    teams:[
+      {team:[
+        {species:"Raichu",      level:44, moves:["Thunder Wave","Quick Attack","Thunderbolt","Thunder"]},
+        {species:"Electrode",   level:40, moves:["Screech","Double Team","Swift","Explosion"]},
+        {species:"Magneton",    level:40, moves:["Lock On","Double Team","Swift","Zap Cannon"]},
+        {species:"Electrode",   level:40, moves:["Screech","Double Team","Swift","Explosion"]},
+        {species:"Electabuzz",  level:46, moves:["Quick Attack","Thunder Punch","Light Screen","Thunder"]},
+      ]},
     ]},
-  { name:"Morty",     title:"Gym Leader 4",  badge:"Fog Badge",     location:"Ecruteak City",  type:"Ghost",
-    recommend:["Dark","Ghost"],
-    team:[
-      {species:"Gastly",   level:21, ability:"Levitate",    held:"—",            moves:["Hypnosis","Lick","Spite","Mean Look"]},
-      {species:"Haunter",  level:21, ability:"Levitate",    held:"—",            moves:["Hypnosis","Shadow Punch","Spite","Mean Look"]},
-      {species:"Haunter",  level:23, ability:"Levitate",    held:"—",            moves:["Hypnosis","Shadow Punch","Confuse Ray","Mean Look"]},
-      {species:"Gengar",   level:25, ability:"Levitate",    held:"Sitrus Berry", moves:["Hypnosis","Shadow Ball","Confuse Ray","Destiny Bond"]},
+  { name:"Erika", title:"Gym Leader 12", badge:"Rainbow Badge", location:"Celadon City", type:"Grass",
+    recommend:["Fire","Flying","Ice","Poison"],
+    teams:[
+      {team:[
+        {species:"Tangela",     level:42, moves:["Vine Whip","Bind","Giga Drain","Sleep Powder"]},
+        {species:"Jumpluff",    level:41, moves:["Mega Drain","Leech Seed","Cotton Spore","Giga Drain"]},
+        {species:"Victreebel",  level:46, moves:["Sunny Day","Synthesis","Acid","Razor Leaf"]},
+        {species:"Bellossom",   level:46, moves:["Sunny Day","Synthesis","Petal Dance","Solarbeam"]},
+      ]},
     ]},
-  { name:"Chuck",     title:"Gym Leader 5",  badge:"Storm Badge",   location:"Cianwood City",  type:"Fighting",
-    recommend:["Psychic","Flying","Fairy"],
-    team:[
-      {species:"Primeape", level:29, ability:"Vital Spirit",held:"—",            moves:["Revenge","Leer","Focus Energy","Thrash"]},
-      {species:"Poliwrath",level:31, ability:"Water Absorb",held:"Sitrus Berry", moves:["Surf","DynamicPunch","Hypnosis","Focus Punch"]},
+  { name:"Janine", title:"Gym Leader 13", badge:"Soul Badge", location:"Fuchsia City", type:"Poison",
+    recommend:["Ground","Psychic"],
+    teams:[
+      {team:[
+        {species:"Crobat",      level:36, moves:["Screech","Supersonic","Confuse Ray","Wing Attack"]},
+        {species:"Weezing",     level:36, moves:["Smog","Sludge Bomb","Toxic","Explosion"]},
+        {species:"Weezing",     level:36, moves:["Smog","Sludge Bomb","Toxic","Explosion"]},
+        {species:"Ariados",     level:33, moves:["Scary Face","Giga Drain","String Shot","Night Shade"]},
+        {species:"Venomoth",    level:39, moves:["Foresight","Double Team","Gust","Psychic"]},
+      ]},
     ]},
-  { name:"Jasmine",   title:"Gym Leader 6",  badge:"Mineral Badge", location:"Olivine City",   type:"Steel",
-    recommend:["Fire","Fighting","Ground"],
-    team:[
-      {species:"Magnemite", level:30, ability:"Magnet Pull",  held:"—",           moves:["Thunderwave","Thundershock","Sonicboom","Metal Sound"]},
-      {species:"Steelix",   level:35, ability:"Sturdy",       held:"Sitrus Berry",moves:["Iron Tail","Screech","Earthquake","Sandstorm"]},
-      {species:"Magnemite", level:30, ability:"Magnet Pull",  held:"—",           moves:["Thunderwave","Thundershock","Sonicboom","Metal Sound"]},
-    ]},
-  { name:"Pryce",     title:"Gym Leader 7",  badge:"Glacier Badge", location:"Mahogany Town",  type:"Ice",
-    recommend:["Fire","Fighting","Rock","Steel"],
-    team:[
-      {species:"Seel",      level:27, ability:"Thick Fat",    held:"—",           moves:["Aurora Beam","Icy Wind","Headbutt","Rest"]},
-      {species:"Dewgong",   level:29, ability:"Thick Fat",    held:"—",           moves:["Aurora Beam","Icy Wind","Rest","Aqua Jet"]},
-      {species:"Piloswine", level:31, ability:"Oblivious",    held:"Sitrus Berry",moves:["Blizzard","Hail","Earthquake","Icy Wind"]},
-    ]},
-  { name:"Clair",     title:"Gym Leader 8",  badge:"Rising Badge",  location:"Blackthorn City",type:"Dragon",
-    recommend:["Ice","Dragon","Fairy"],
-    team:[
-      {species:"Dragonair", level:38, ability:"Shed Skin",    held:"—",           moves:["Dragon Rage","Slam","Thunder Wave","Safeguard"]},
-      {species:"Dragonair", level:38, ability:"Shed Skin",    held:"—",           moves:["Dragon Rage","Slam","Thunder Wave","Safeguard"]},
-      {species:"Gyarados",  level:38, ability:"Intimidate",   held:"—",           moves:["Dragon Rage","Surf","Ice Fang","Bite"]},
-      {species:"Kingdra",   level:41, ability:"Sniper",       held:"Sitrus Berry",moves:["Hydro Pump","Dragon Pulse","Smokescreen","Hyper Beam"]},
-    ]},
-  { name:"Will",      title:"Elite Four 1", badge:"—", location:"Victory Road", type:"Psychic",
+  { name:"Sabrina", title:"Gym Leader 14", badge:"Marsh Badge", location:"Saffron City", type:"Psychic",
     recommend:["Bug","Ghost","Dark"],
-    team:[
-      {species:"Xatu",      level:40, ability:"Synchronize",  held:"—",           moves:["Psychic","Night Shade","Confuse Ray","Reflect"]},
-      {species:"Jynx",      level:41, ability:"Oblivious",    held:"—",           moves:["Psychic","Ice Punch","Lovely Kiss","Perish Song"]},
-      {species:"Slowbro",   level:41, ability:"Oblivious",    held:"—",           moves:["Psychic","Surf","Amnesia","Swagger"]},
-      {species:"Exeggutor", level:41, ability:"Chlorophyll",  held:"—",           moves:["Psychic","Solar Beam","Hypnosis","Egg Bomb"]},
-      {species:"Xatu",      level:42, ability:"Synchronize",  held:"Sitrus Berry",moves:["Psychic","Night Shade","Confuse Ray","Signal Beam"]},
+    teams:[
+      {team:[
+        {species:"Espeon",      level:46, moves:["Sand Attack","Quick Attack","Swift","Psychic"]},
+        {species:"Mr. Mime",    level:46, moves:["Barrier","Reflect","Baton Pass","Psychic"]},
+        {species:"Alakazam",    level:48, moves:["Recover","Future Sight","Psychic","Reflect"]},
+      ]},
     ]},
-  { name:"Koga",      title:"Elite Four 2", badge:"—", location:"Victory Road", type:"Poison",
-    recommend:["Ground","Psychic"],
-    team:[
-      {species:"Ariados",    level:40, ability:"Insomnia",     held:"—",           moves:["Spider Web","Night Shade","Giga Drain","Scary Face"]},
-      {species:"Forretress", level:43, ability:"Sturdy",       held:"—",           moves:["Explosion","Rapid Spin","Protect","Toxic"]},
-      {species:"Muk",        level:42, ability:"Sticky Hold",  held:"—",           moves:["Sludge Bomb","Minimize","Toxic","Screech"]},
-      {species:"Venomoth",   level:41, ability:"Shield Dust",  held:"—",           moves:["Psychic","Sleep Powder","Toxic","Signal Beam"]},
-      {species:"Crobat",     level:44, ability:"Inner Focus",  held:"Sitrus Berry",moves:["Cross Poison","Confuse Ray","Air Slash","Mean Look"]},
+  { name:"Blaine", title:"Gym Leader 15", badge:"Volcano Badge", location:"Seafoam Islands", type:"Fire",
+    recommend:["Water","Ground","Rock"],
+    teams:[
+      {team:[
+        {species:"Magcargo",    level:45, moves:["Curse","Smog","Flamethrower","Rock Slide"]},
+        {species:"Magmar",      level:45, moves:["Thunder Punch","Fire Punch","Sunny Day","Confuse Ray"]},
+        {species:"Rapidash",    level:50, moves:["Quick Attack","Fire Spin","Fury Attack","Fire Blast"]},
+      ]},
     ]},
-  { name:"Bruno",     title:"Elite Four 3", badge:"—", location:"Victory Road", type:"Fighting",
-    recommend:["Psychic","Flying","Fairy"],
-    team:[
-      {species:"Hitmontop",  level:42, ability:"Intimidate",   held:"—",           moves:["Triple Kick","Rapid Spin","Counter","Detect"]},
-      {species:"Hitmonlee",  level:42, ability:"Reckless",     held:"—",           moves:["Hi Jump Kick","Blaze Kick","Endure","Mega Kick"]},
-      {species:"Hitmonchan", level:42, ability:"Iron Fist",    held:"—",           moves:["Sky Uppercut","Thunder Punch","Ice Punch","Fire Punch"]},
-      {species:"Onix",       level:43, ability:"Sturdy",       held:"—",           moves:["Earthquake","Rock Slide","Iron Tail","Sandstorm"]},
-      {species:"Machamp",    level:46, ability:"No Guard",     held:"Sitrus Berry",moves:["DynamicPunch","Rock Slide","Bullet Punch","Scary Face"]},
+  { name:"Blue", title:"Gym Leader 16", badge:"Earth Badge", location:"Viridian City", type:"Mixed",
+    recommend:["varies — bring balanced coverage"],
+    teams:[
+      {team:[
+        {species:"Pidgeot",     level:56, moves:["Quick Attack","Whirlwind","Wing Attack","Mirror Move"]},
+        {species:"Alakazam",    level:54, moves:["Disable","Recover","Psychic","Reflect"]},
+        {species:"Rhydon",      level:56, moves:["Fury Attack","Sandstorm","Rock Slide","Earthquake"]},
+        {species:"Gyarados",    level:58, moves:["Twister","Hydro Pump","Rain Dance","Hyper Beam"]},
+        {species:"Exeggutor",   level:58, moves:["Sunny Day","Leech Seed","Egg Bomb","Solarbeam"]},
+        {species:"Arcanine",    level:58, moves:["Roar","Swift","Flamethrower","Extremespeed"]},
+      ]},
     ]},
-  { name:"Karen",     title:"Elite Four 4", badge:"—", location:"Victory Road", type:"Dark",
-    recommend:["Fighting","Bug","Fairy"],
-    team:[
-      {species:"Umbreon",   level:42, ability:"Synchronize",  held:"—",           moves:["Confuse Ray","Faint Attack","Moonlight","Toxic"]},
-      {species:"Vileplume", level:42, ability:"Chlorophyll",  held:"—",           moves:["Moonlight","Petal Dance","Stun Spore","Energy Ball"]},
-      {species:"Gengar",    level:45, ability:"Levitate",     held:"—",           moves:["Shadow Ball","Hypnosis","Dream Eater","Destiny Bond"]},
-      {species:"Murkrow",   level:44, ability:"Super Luck",   held:"—",           moves:["Night Shade","Foul Play","Fly","Confuse Ray"]},
-      {species:"Houndoom",  level:47, ability:"Flash Fire",   held:"Sitrus Berry",moves:["Crunch","Flamethrower","Nasty Plot","Dark Pulse"]},
-    ]},
-  { name:"Lance",     title:"Champion",     badge:"—", location:"Victory Road", type:"Dragon",
-    recommend:["Ice","Dragon","Fairy"],
-    team:[
-      {species:"Gyarados",  level:46, ability:"Intimidate",   held:"—",           moves:["Hydro Pump","Ice Fang","Dragon Dance","Bite"]},
-      {species:"Dragonite", level:49, ability:"Multiscale",   held:"—",           moves:["Outrage","Thunder","Blizzard","Fire Blast"]},
-      {species:"Dragonite", level:49, ability:"Multiscale",   held:"—",           moves:["Outrage","Aqua Tail","Extremespeed","Dragon Dance"]},
-      {species:"Aerodactyl",level:48, ability:"Pressure",     held:"—",           moves:["Rock Slide","Hyper Beam","Ice Fang","Crunch"]},
-      {species:"Dragonite", level:50, ability:"Multiscale",   held:"Sitrus Berry",moves:["Outrage","Dragon Dance","Extremespeed","Fire Blast"]},
+  { name:"Red", title:"Final battle", badge:"—", location:"Mt. Silver", type:"Mixed", major:true,
+    recommend:["varies — bring balanced coverage"],
+    teams:[
+      {team:[
+        {species:"Pikachu",     level:81, moves:["Charm","Quick Attack","Thunderbolt","Thunder"]},
+        {species:"Espeon",      level:73, moves:["Mud-Slap","Reflect","Swift","Psychic"]},
+        {species:"Snorlax",     level:75, moves:["Amnesia","Snore","Rest","Body Slam"]},
+        {species:"Venusaur",    level:77, moves:["Sunny Day","Giga Drain","Synthesis","Solarbeam"]},
+        {species:"Charizard",   level:77, moves:["Flamethrower","Wing Attack","Slash","Fire Spin"]},
+        {species:"Blastoise",   level:77, moves:["Rain Dance","Surf","Blizzard","Whirlpool"]},
+      ]},
     ]},
 ],
 
 });
 
-// Silver shares Gold's data — Crystal has some differences
+// Silver has Gold's teams, and Crystal's are the same
 GYM_DATA["Pokémon Silver"]  = GYM_DATA["Pokémon Gold"];
-
-// Crystal differences: Bugsy's Scyther is lv.16 (not 14), Whitney's Clefairy lv.18,
-// Morty's order differs (Gastly first), Pryce adds Delibird, Clair's Dragonairs lv.38
-GYM_DATA["Pokémon Crystal"] = [
-  { name:"Falkner",  title:"Gym Leader 1", badge:"Zephyr Badge",  location:"Violet City",    type:"Flying",
-    recommend:["Electric","Rock","Ice"],
-    team:[
-      {species:"Pidgey",    level:7,  ability:"—", held:"—", moves:["Tackle","Sand Attack","Gust","Mud Slap"]},
-      {species:"Pidgeotto", level:9,  ability:"—", held:"—", moves:["Tackle","Sand Attack","Gust","Mud Slap"]},
-    ]},
-  { name:"Bugsy",    title:"Gym Leader 2", badge:"Hive Badge",    location:"Azalea Town",    type:"Bug",
-    recommend:["Fire","Flying","Rock"],
-    notes:"Crystal difference: Scyther is lv.16 (lv.14 in Gold/Silver), knows Fury Cutter.",
-    team:[
-      {species:"Metapod",   level:14, ability:"—", held:"—", moves:["Tackle","String Shot","Harden"]},
-      {species:"Kakuna",    level:14, ability:"—", held:"—", moves:["Tackle","String Shot","Harden","Poison Sting"]},
-      {species:"Scyther",   level:16, ability:"—", held:"—", moves:["Quick Attack","Leer","Focus Energy","Fury Cutter"]},
-    ]},
-  { name:"Whitney",  title:"Gym Leader 3", badge:"Plain Badge",   location:"Goldenrod City",  type:"Normal",
-    recommend:["Fighting","Ghost"],
-    notes:"Crystal difference: Clefairy lv.18 (same), Miltank lv.20 (same). Attract + Rollout combo — bring a male Pokémon or Ghost type.",
-    team:[
-      {species:"Clefairy",  level:18, ability:"—", held:"—", moves:["Pound","Growl","Encore","Metronome"]},
-      {species:"Miltank",   level:20, ability:"—", held:"—", moves:["Stomp","Attract","Rollout","Milk Drink"]},
-    ]},
-  { name:"Morty",    title:"Gym Leader 4", badge:"Fog Badge",     location:"Ecruteak City",   type:"Ghost",
-    recommend:["Dark","Ghost"],
-    notes:"Crystal difference: Gastly leads (not Haunter), Gengar lv.25. In Crystal you must visit Burned Tower first before Morty is available.",
-    team:[
-      {species:"Gastly",    level:21, ability:"—", held:"—", moves:["Hypnosis","Mean Look","Curse","Night Shade"]},
-      {species:"Haunter",   level:21, ability:"—", held:"—", moves:["Hypnosis","Mean Look","Curse","Night Shade"]},
-      {species:"Haunter",   level:23, ability:"—", held:"—", moves:["Hypnosis","Mean Look","Curse","Night Shade"]},
-      {species:"Gengar",    level:25, ability:"—", held:"—", moves:["Hypnosis","Mean Look","Curse","Shadow Ball"]},
-    ]},
-  { name:"Chuck",    title:"Gym Leader 5", badge:"Storm Badge",   location:"Cianwood City",   type:"Fighting",
-    recommend:["Psychic","Flying","Fairy"],
-    team:[
-      {species:"Primeape",  level:27, ability:"—", held:"—", moves:["Leer","Focus Energy","Karate Chop","Thrash"]},
-      {species:"Poliwrath", level:30, ability:"—", held:"—", moves:["Surf","Focus Energy","Hypnosis","DynamicPunch"]},
-    ]},
-  { name:"Jasmine",  title:"Gym Leader 6", badge:"Mineral Badge", location:"Olivine City",    type:"Steel",
-    recommend:["Fire","Fighting","Ground"],
-    team:[
-      {species:"Magnemite", level:30, ability:"—", held:"—", moves:["Thundershock","Supersonic","Sonicboom","Thunderwave"]},
-      {species:"Magnemite", level:30, ability:"—", held:"—", moves:["Thundershock","Supersonic","Sonicboom","Thunderwave"]},
-      {species:"Steelix",   level:35, ability:"—", held:"—", moves:["Iron Tail","Screech","Earthquake","Sandstorm"]},
-    ]},
-  { name:"Pryce",    title:"Gym Leader 7", badge:"Glacier Badge", location:"Mahogany Town",   type:"Ice",
-    recommend:["Fire","Fighting","Rock","Steel"],
-    notes:"Crystal difference: Pryce adds Delibird (not in Gold/Silver). Seel/Dewgong same levels.",
-    team:[
-      {species:"Seel",      level:27, ability:"—", held:"—", moves:["Aurora Beam","Rest","Icy Wind","Headbutt"]},
-      {species:"Dewgong",   level:29, ability:"—", held:"—", moves:["Aurora Beam","Rest","Icy Wind","Headbutt"]},
-      {species:"Piloswine", level:31, ability:"—", held:"—", moves:["Blizzard","Hail","Earthquake","Mist"]},
-      {species:"Delibird",  level:28, ability:"—", held:"—", moves:["Present","Blizzard","Ice Shard","Quick Attack"]},
-    ]},
-  { name:"Clair",    title:"Gym Leader 8", badge:"Rising Badge",  location:"Blackthorn City", type:"Dragon",
-    recommend:["Ice","Dragon","Fairy"],
-    notes:"Crystal difference: Dragonairs are lv.38 (lv.37 in Gold). Kingdra same. You must also pass the Dragon's Den quiz before receiving the badge.",
-    team:[
-      {species:"Dragonair", level:38, ability:"—", held:"—", moves:["Twister","Dragon Rage","Slam","Safeguard"]},
-      {species:"Dragonair", level:38, ability:"—", held:"—", moves:["Twister","Dragon Rage","Slam","Safeguard"]},
-      {species:"Dragonair", level:38, ability:"—", held:"—", moves:["Twister","Dragon Rage","Slam","Safeguard"]},
-      {species:"Kingdra",   level:40, ability:"—", held:"—", moves:["Hydro Pump","Twister","SmokeScreen","Hyper Beam"]},
-    ]},
-  { name:"Will",     title:"Elite Four 1", badge:"—", location:"Victory Road", type:"Psychic",
-    recommend:["Bug","Ghost","Dark"],
-    team:[
-      {species:"Xatu",      level:40, ability:"—", held:"—", moves:["Psychic","Night Shade","Confuse Ray","Reflect"]},
-      {species:"Jynx",      level:41, ability:"—", held:"—", moves:["Psychic","Ice Punch","Lovely Kiss","Mean Look"]},
-      {species:"Exeggutor", level:41, ability:"—", held:"—", moves:["Psychic","Egg Bomb","Hypnosis","Leech Seed"]},
-      {species:"Slowbro",   level:41, ability:"—", held:"—", moves:["Psychic","Surf","Amnesia","Blizzard"]},
-      {species:"Xatu",      level:42, ability:"—", held:"—", moves:["Psychic","Night Shade","Confuse Ray","Reflect"]},
-    ]},
-  { name:"Koga",     title:"Elite Four 2", badge:"—", location:"Victory Road", type:"Poison",
-    recommend:["Ground","Psychic"],
-    team:[
-      {species:"Ariados",    level:40, ability:"—", held:"—", moves:["Night Shade","Spider Web","Scary Face","Giga Drain"]},
-      {species:"Venomoth",   level:41, ability:"—", held:"—", moves:["Psychic","Sleep Powder","Disable","Supersonic"]},
-      {species:"Forretress", level:43, ability:"—", held:"—", moves:["Protect","Explosion","Rapid Spin","Reflect"]},
-      {species:"Muk",        level:42, ability:"—", held:"—", moves:["Minimize","Sludge Bomb","Screech","Toxic"]},
-      {species:"Crobat",     level:44, ability:"—", held:"—", moves:["Mean Look","Confuse Ray","Zap Cannon","Cross Poison"]},
-    ]},
-  { name:"Bruno",    title:"Elite Four 3", badge:"—", location:"Victory Road", type:"Fighting",
-    recommend:["Psychic","Flying","Fairy"],
-    team:[
-      {species:"Hitmontop",  level:42, ability:"—", held:"—", moves:["Detect","Rapid Spin","Triple Kick","Counter"]},
-      {species:"Hitmonlee",  level:42, ability:"—", held:"—", moves:["Hi Jump Kick","Mega Kick","Blaze Kick","Endure"]},
-      {species:"Hitmonchan", level:42, ability:"—", held:"—", moves:["Sky Uppercut","Ice Punch","Fire Punch","Mega Punch"]},
-      {species:"Onix",       level:43, ability:"—", held:"—", moves:["Earthquake","Rock Blast","Iron Tail","Sandstorm"]},
-      {species:"Machamp",    level:46, ability:"—", held:"—", moves:["Cross Chop","Rock Slide","Foresight","Scary Face"]},
-    ]},
-  { name:"Karen",    title:"Elite Four 4", badge:"—", location:"Victory Road", type:"Dark",
-    recommend:["Fighting","Bug","Fairy"],
-    team:[
-      {species:"Umbreon",    level:42, ability:"—", held:"—", moves:["Confuse Ray","Faint Attack","Mean Look","Sand Attack"]},
-      {species:"Vileplume",  level:42, ability:"—", held:"—", moves:["Moonlight","Petal Dance","Stun Spore","Acid"]},
-      {species:"Gengar",     level:45, ability:"—", held:"—", moves:["Shadow Ball","Hypnosis","Dream Eater","Perish Song"]},
-      {species:"Murkrow",    level:44, ability:"—", held:"—", moves:["Night Shade","Mean Look","Fly","Pursuit"]},
-      {species:"Houndoom",   level:47, ability:"—", held:"—", moves:["Crunch","Flamethrower","Pursuit","Fire Blast"]},
-    ]},
-  { name:"Lance",    title:"Champion",     badge:"—", location:"Victory Road", type:"Dragon",
-    recommend:["Ice","Dragon","Fairy"],
-    team:[
-      {species:"Gyarados",   level:46, ability:"—", held:"—", moves:["Hydro Pump","Dragon Rage","Bite","Hyper Beam"]},
-      {species:"Dragonite",  level:49, ability:"—", held:"—", moves:["Hyper Beam","Blizzard","Thunder","Fire Blast"]},
-      {species:"Dragonite",  level:49, ability:"—", held:"—", moves:["Hyper Beam","Blizzard","Thunder","Fire Blast"]},
-      {species:"Aerodactyl", level:48, ability:"—", held:"—", moves:["Rock Slide","Hyper Beam","Wing Attack","Bite"]},
-      {species:"Dragonite",  level:50, ability:"—", held:"—", moves:["Outrage","Hyper Beam","Blizzard","Thunder"]},
-    ]},
-];
-GYM_DATA["Pokémon SoulSilver"]  = GYM_DATA["Pokémon HeartGold"];
+GYM_DATA["Pokémon Crystal"] = GYM_DATA["Pokémon Gold"];

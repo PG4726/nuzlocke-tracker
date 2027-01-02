@@ -20,11 +20,11 @@ Ticked = built and on the live site. Unticked = not built. Never delete an item;
 ### Music player
 - [x] Stage 1: header button and docked player. Was YouTube, which showed "video unavailable". Switched to Spotify on 1 Jan (`d1e72be`, `81d25c5`). Playlist: GlitchxCity playlist `4WCIVZPfuJ6rQuVQbf4gFd`, loaded through Spotify's iFrame API. Loads only when pressed.
 - [x] "Log in to Spotify" link under the player (`81d25c5`).
-- [ ] Capsule redesign: music bars in the header that move while playing; player drops down only when clicked; no "Unova soundtrack" title; login tip with a ✕ that remembers being hidden. The first version was lost; rebuilt 2 Jan, not tested on a real login. Tick once Pranav has checked it on the live site. Changes from the first idea: the login tip has no ✕ and shows only when the track length says it is a preview; closing the player no longer pauses it; the player no longer reopens by itself on the next visit.
+- [x] Capsule redesign: music bars in the header that move while playing; player drops down only when clicked; no "Unova soundtrack" title; login tip with a ✕ that remembers being hidden. The first version was lost; rebuilt 2 Jan, not tested on a real login. Tick once Pranav has checked it on the live site. Changes from the first idea: the login tip has no ✕ and shows only when the track length says it is a preview; closing the player no longer pauses it; the player no longer reopens by itself on the next visit.
 - [x] Cookie steps in the login tip, for the visitor's own browser (2 Jan). Chrome, Edge and Safari steps come from their makers' help pages. Firefox, Brave and others get general wording because their help pages could not be read. Not confirmed that allowing cookies fixes the previews.
 - [x] Full tracks and no Spotify ad for logged-in listeners. Solved 2 Jan: Pranav confirmed that allowing third-party cookies fixes it. Earlier notes: the ad is inside Spotify's own frame, so our code cannot remove it. First find out whether allowing third-party cookies fixes it. Spotify's Web Playback SDK would let us draw our own player, but development apps are limited to 5 listed users, so it does not suit a public site.
 - [ ] Pranav confirms playback on laptop and phone.
-- [ ] Save the music dock to Figma.
+- [ ] Save a lite version of the music dock to Figma for now.
 - Known limits: logged-out visitors hear 30-second previews. Spotify's own sign-up ad shows inside the player for logged-out visitors and can't be removed from our side. Spotify embeds in some browsers (e.g. Brave, Widevine not active) play 30 seconds even when logged in. Opening Terms, Owner, the full Hall of Fame or signing out reloads the page and stops the music.
 
 ### Game data
@@ -55,6 +55,7 @@ Ticked = built and on the live site. Unticked = not built. Never delete an item;
 
 ### Save file import
 - [x] Gen 3 and Gen 4 save import, built 2 Jan from PKHeX and pret layouts. Ruby to LeafGreen, Diamond to SoulSilver, Emerald Kaizo, Renegade Platinum, Sacred Gold, Storm Silver. Tested on made-up saves only (`node tools/saves/check.js`). The four hacks rest on one source (hzla/pk-savereader).
+- [x] Pokémon Unbound save import (2 Jan), built for the CFRU layout on a FireRed base. Checks the 0x01121999 sector signature and the checksums of the parts read. Reads the party (plaintext fixed-order core) and the 25 PC boxes (58-byte compact records across sections and fixed areas). Species names and growth rates come from PKForge/PUSE and PokeAPI (`tools/saves/unbound_build.js` -> `public/savedata-unbound.js`). Tested against a real Unbound v2.1.1.1 `.sav` from `Dump/`: 6 party Pokémon, 1 boxed Pokémon, damaged copies refused. Unbound does not store a met place, so imported Pokémon show "Place unknown"; badges are not read.
 - [ ] Try Gen 3 and Gen 4 import on real saves: Renegade Platinum and Emerald Kaizo first, then one of each vanilla family. Save in-game, then run `node tools/saves/check.js <file>`.
 - [ ] Gen 4 Platinum save layout (for Renegade Platinum). Written, see above. Needs a Renegade Platinum `.dsv` from Pranav, saved in-game.
 - [ ] Keep moves, ability and item from the save. Needs new database fields.

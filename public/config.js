@@ -6,3 +6,6 @@ const CLOUD = ['localhost', '127.0.0.1'].includes(location.hostname) ? null : {
   url: 'https://bnidoeeqkhqdjrbmjlno.supabase.co',
   key: 'sb_publishable_zFWaUUE9W6C0pIkfSTFqBQ_pJqsVSeQ',
 };
+
+// The owner's Buy Me a Coffee page, such as https://buymeacoffee.com/name. Empty: no link is shown.
+const COFFEE_URL = '';

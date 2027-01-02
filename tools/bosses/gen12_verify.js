@@ -65,13 +65,17 @@ function placeName(location, gen) {
     'Mt. Silver Cave': 'Mt. Silver', 'Silver Cave': 'Mt. Silver', 'Bell Tower': 'Tin Tower', 'Lighthouse': 'Olivine Lighthouse' }[n] || n;
 }
 
-// In the game's tables but not in PokeAPI
+// In the game's tables but not in PokeAPI. Olivine City covers Olivine Port ("ocean" fish group; Serebii lists it too).
+// Route 14 can be fished from (17,33) to (17,35), walking in from Route 15; Serebii lists no fishing there.
+const SHORE_RODS = ['Magikarp', 'Krabby', 'Corsola', 'Staryu', 'Kingler'], PORT_RODS = ['Chinchou', 'Shellder', 'Lanturn'];
+const EVERY2 = { 'Viridian City': ['Magikarp'], 'Olivine City': PORT_RODS, 'Route 14 (Kanto)': SHORE_RODS };
+// The Cerulean Gym pool fishes with the "shore" group (data/maps/maps.asm, data/wild/fish.asm)
+const GS_CERULEAN = { 'Cerulean City': ['Corsola', 'Kingler', 'Krabby', 'Staryu'] };
 const EXTRA = {
-  // The Cerulean Gym pool fishes with the "shore" group (data/maps/maps.asm, data/wild/fish.asm)
-  'Pokémon Gold': { 'Cerulean City': ['Corsola', 'Kingler', 'Krabby', 'Staryu'], 'Viridian City': ['Magikarp'] },
-  'Pokémon Silver': { 'Cerulean City': ['Corsola', 'Kingler', 'Krabby', 'Staryu'], 'Viridian City': ['Magikarp'] },
-  'Pokémon Crystal': { 'Fuchsia City': [], 'Viridian City': ['Magikarp'], 'Ice Path': ['Zubat'], 'Route 3 (Kanto)': ['Sandshrew'],
-    'Route 4 (Kanto)': ['Sandshrew'], 'Route 37': ['Ledian'], 'Route 43': ['Noctowl'] },
+  'Pokémon Gold': { ...EVERY2, ...GS_CERULEAN },
+  'Pokémon Silver': { ...EVERY2, ...GS_CERULEAN },
+  'Pokémon Crystal': { ...EVERY2, 'Ice Path': ['Zubat'], 'Route 3 (Kanto)': ['Sandshrew'], 'Route 4 (Kanto)': ['Sandshrew'],
+    'Route 37': ['Ledian'], 'Route 43': ['Noctowl'] },
 };
 // In PokeAPI but not in the game: nothing in the wild tables, no Headbutt trees on Routes 45 and 46,
 // and Crystal's Cerulean City has fish group NONE
@@ -147,13 +151,16 @@ for (const [game, [repo, ver, version]] of Object.entries(GAMES)) {
       if (/^Unused/m.test(text)) all(text.replace(/^Unused[\s\S]*?^end$/gm, ''), /^(?:loadwildmon|givepoke) (\w+), (\d+)/gm).forEach(([s, l]) => give(s, l));
       all(text, /^trade (NPC_TRADE_\w+)/gm).forEach(([id]) => used.add(id));
     }
-    give('TOGEPI', code(repo, 'constants/battle_constants.asm', ver).match(/EGG_LEVEL EQU (\d+)/)?.[1] ?? 5);
+    give('TOGEPI', code(repo, 'constants/battle_constants.asm', ver).match(/EGG_LEVEL EQU (\d+)/)[1]);
     give('SHUCKLE', code(repo, 'engine/events/shuckle.asm', ver).match(/ld a, (\d+)\s*\n\s*ld \[wCurPartyLevel\]/)[1]);
     const roam = code(repo, 'engine/overworld/wildmons.asm', ver).match(/^InitRoamMons:[\s\S]*?^ret$/m)[0];
     const level = roam.match(/ld a, (\d+)/)[1];
     all(roam, /ld a, (RAIKOU|ENTEI|SUICUNE)\b/g).forEach(([s]) => give(s, level));
-    if (repo === 'pokecrystal') all(code(repo, 'data/events/odd_eggs.asm', ver), /^db (PICHU|CLEFFA|IGGLYBUFF|SMOOCHUM|MAGBY|ELEKID|TYROGUE)\n[\s\S]*?db (\d+) ?$/gm)
-      .forEach(() => {}), ['PICHU', 'CLEFFA', 'IGGLYBUFF', 'SMOOCHUM', 'MAGBY', 'ELEKID', 'TYROGUE'].forEach(s => give(s, 5));
+    if (repo === 'pokecrystal') {
+      const eggs = all(code(repo, 'data/events/odd_eggs.asm', ver), /^db (\w+)\ndb NO_ITEM\n[\s\S]*?^db 0, 0, 0\ndb (\d+)$/gm);
+      check(eggs.length === 14, game, `read ${eggs.length} Odd Eggs, expected 14`);
+      eggs.forEach(([s, l]) => give(s, l));
+    }
     // Gold and Silver share the map scripts and pick a branch with checkver
     if (repo === 'pokegold') {
       const pick = (file, label) => code(repo, 'maps/' + file, ver).split(new RegExp(`^${label}`, 'm'));
@@ -243,8 +250,8 @@ const KANTO_FIGHTS = ['Brock|Gym Leader 1', 'Misty|Gym Leader 2', 'Lt. Surge|Gym
   'Blaine|Gym Leader 7', 'Giovanni|Gym Leader 8', 'Lorelei|Elite Four 1', 'Bruno|Elite Four 2', 'Agatha|Elite Four 3', 'Lance|Elite Four 4', 'Blue|Champion'];
 const JOHTO_FIGHTS = ['Falkner|Gym Leader 1', 'Bugsy|Gym Leader 2', 'Whitney|Gym Leader 3', 'Morty|Gym Leader 4', 'Chuck|Gym Leader 5', 'Jasmine|Gym Leader 6',
   'Pryce|Gym Leader 7', 'Clair|Gym Leader 8', 'Will|Elite Four 1', 'Koga|Elite Four 2', 'Bruno|Elite Four 3', 'Karen|Elite Four 4', 'Lance|Champion',
-  'Lt. Surge|Gym Leader 9', 'Sabrina|Gym Leader 10', 'Erika|Gym Leader 11', 'Janine|Gym Leader 12', 'Misty|Gym Leader 13', 'Brock|Gym Leader 14',
-  'Blaine|Gym Leader 15', 'Blue|Gym Leader 16', 'Red|Pokémon Trainer'];
+  'Brock|Gym Leader 9', 'Misty|Gym Leader 10', 'Lt. Surge|Gym Leader 11', 'Erika|Gym Leader 12', 'Janine|Gym Leader 13', 'Sabrina|Gym Leader 14',
+  'Blaine|Gym Leader 15', 'Blue|Gym Leader 16', 'Red|Final battle'];
 
 for (const [game, [repo, ver, version]] of Object.entries(GAMES)) {
   const gen1 = Number(version) <= 3, bosses = page.GYM_DATA[game];

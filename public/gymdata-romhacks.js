@@ -5,6 +5,18 @@
 // GENERATED. Teams from the game's trainer data (hzla bb.js), checked against Drayano's "Important Trainer Rosters".
 // Full (Complete) version.
 Object.assign(GYM_DATA, {
+
+  // >>> FireRed Omega (tools/bosses/)
+  //  ROM hack of FireRed by Drayano. Placeholder skeleton only; not audited.
+  "FireRed Omega": [
+    { "name": "Rival", "title": "Rival", "badge": "—", "location": "Pewter City", "type": "Mixed", "optional": true, "notes": ["Placeholder only. Boss teams not audited."], "teams": [
+      { "team": [
+        { "species": "Pidgey", "level": 5, "moves": ["Tackle", "Quick Attack"] },
+        { "species": "Rattata", "level": 5, "moves": ["Tackle", "Tail Whip"] }
+      ] }
+    ] }
+  ],
+
 "Blaze Black": [
   { "name": "Bianca", "title": "Rival", "badge": "—", "location": "Nuvema Town", "type": "Mixed", "teams": [
     { "starter": "Snivy", "team": [

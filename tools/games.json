@@ -1,260 +1,272 @@
 {
- "Pokémon Red": {
-  "areas": 53,
-  "encounters": 185,
-  "bosses": 13,
-  "bossMons": 53
- },
- "Pokémon Blue": {
-  "areas": 52,
-  "encounters": 181,
-  "bosses": 13,
-  "bossMons": 53
- },
- "Pokémon Yellow": {
-  "areas": 53,
-  "encounters": 193,
-  "bosses": 13,
-  "bossMons": 53
- },
- "Pokémon Gold": {
-  "areas": 87,
-  "encounters": 337,
-  "bosses": 13,
-  "bossMons": 48
- },
- "Pokémon Silver": {
-  "areas": 87,
-  "encounters": 336,
-  "bosses": 13,
-  "bossMons": 48
- },
- "Pokémon Crystal": {
-  "areas": 91,
-  "encounters": 356,
-  "bosses": 13,
-  "bossMons": 49
- },
- "Pokémon Ruby": {
-  "areas": 80,
-  "encounters": 413,
-  "bosses": 13,
-  "bossMons": 50
- },
- "Pokémon Sapphire": {
-  "areas": 80,
-  "encounters": 414,
-  "bosses": 13,
-  "bossMons": 50
- },
- "Pokémon Emerald": {
-  "areas": 92,
-  "encounters": 448,
-  "bosses": 13,
-  "bossMons": 58
- },
- "Pokémon FireRed": {
-  "areas": 114,
-  "encounters": 624,
-  "bosses": 13,
-  "bossMons": 65
- },
- "Pokémon LeafGreen": {
-  "areas": 114,
-  "encounters": 625,
-  "bosses": 13,
-  "bossMons": 65
- },
- "Pokémon Diamond": {
-  "areas": 66,
-  "encounters": 203,
-  "bosses": 13,
-  "bossMons": 52
- },
- "Pokémon Pearl": {
-  "areas": 66,
-  "encounters": 202,
-  "bosses": 13,
-  "bossMons": 52
- },
- "Pokémon Platinum": {
-  "areas": 69,
-  "encounters": 217,
-  "bosses": 13,
-  "bossMons": 52
- },
- "Pokémon HeartGold": {
-  "areas": 91,
-  "encounters": 337,
-  "bosses": 13,
-  "bossMons": 48
- },
- "Pokémon SoulSilver": {
-  "areas": 91,
-  "encounters": 337,
-  "bosses": 13,
-  "bossMons": 48
- },
- "Pokémon Black": {
-  "areas": 82,
-  "encounters": 516,
-  "bosses": 15,
-  "bossMons": 60
- },
- "Pokémon White": {
-  "areas": 83,
-  "encounters": 549,
-  "bosses": 15,
-  "bossMons": 60
- },
- "Pokémon Black 2": {
-  "areas": 107,
-  "encounters": 771,
-  "bosses": 13,
-  "bossMons": 100
- },
- "Pokémon White 2": {
-  "areas": 107,
-  "encounters": 771,
-  "bosses": 13,
-  "bossMons": 100
- },
- "Pokémon X": {
-  "areas": 34,
-  "encounters": 88,
-  "bosses": 13,
-  "bossMons": 44
- },
- "Pokémon Y": {
-  "areas": 34,
-  "encounters": 88,
-  "bosses": 13,
-  "bossMons": 44
- },
- "Pokémon Omega Ruby": {
-  "areas": 37,
-  "encounters": 102,
-  "bosses": 13,
-  "bossMons": 50
- },
- "Pokémon Alpha Sapphire": {
-  "areas": 37,
-  "encounters": 102,
-  "bosses": 13,
-  "bossMons": 50
- },
- "Pokémon Sun": {
-  "areas": 41,
-  "encounters": 112,
-  "bosses": 16,
-  "bossMons": 43
- },
- "Pokémon Moon": {
-  "areas": 41,
-  "encounters": 112,
-  "bosses": 16,
-  "bossMons": 43
- },
- "Pokémon Ultra Sun": {
-  "areas": 42,
-  "encounters": 116,
-  "bosses": 16,
-  "bossMons": 43
- },
- "Pokémon Ultra Moon": {
-  "areas": 42,
-  "encounters": 116,
-  "bosses": 16,
-  "bossMons": 43
- },
- "Pokémon Sword": {
-  "areas": 38,
-  "encounters": 105,
-  "bosses": 13,
-  "bossMons": 54
- },
- "Pokémon Shield": {
-  "areas": 38,
-  "encounters": 105,
-  "bosses": 13,
-  "bossMons": 54
- },
- "Pokémon Scarlet": {
-  "areas": 34,
-  "encounters": 99,
-  "bosses": 18,
-  "bossMons": 60
- },
- "Pokémon Violet": {
-  "areas": 34,
-  "encounters": 99,
-  "bosses": 18,
-  "bossMons": 60
- },
- "Sacred Gold": {
-  "areas": 144,
-  "encounters": 1393,
-  "bosses": 77,
-  "bossMons": 510
- },
- "Storm Silver": {
-  "areas": 144,
-  "encounters": 1393,
-  "bosses": 77,
-  "bossMons": 510
- },
- "Blaze Black 2 Redux": {
-  "areas": 147,
-  "encounters": 1462,
-  "bosses": 52,
-  "bossMons": 444
- },
- "Volt White 2 Redux": {
-  "areas": 147,
-  "encounters": 1462,
-  "bosses": 52,
-  "bossMons": 444
- },
- "Blaze Black": {
-  "areas": 80,
-  "encounters": 1048,
-  "bosses": 50,
-  "bossMons": 401
- },
- "Volt White": {
-  "areas": 81,
-  "encounters": 1081,
-  "bosses": 50,
-  "bossMons": 401
- },
- "Renegade Platinum": {
-  "areas": 118,
-  "encounters": 947,
-  "bosses": 82,
-  "bossMons": 744
- },
- "Emerald Kaizo": {
-  "areas": 77,
-  "encounters": 1302,
-  "bosses": 35,
-  "bossMons": 318
- },
- "Radical Red": {
-  "areas": 109,
-  "encounters": 1213,
-  "bosses": 40,
-  "bossMons": 622
- },
- "Pokémon Unbound": {
-  "areas": 183,
-  "encounters": 1040,
-  "bosses": 30,
-  "bossMons": 530
- },
- "Pokémon Insurgence": {
-  "areas": 323,
-  "encounters": 2037,
-  "bosses": 42,
-  "bossMons": 920
- }
+  "Pokémon Red": {
+    "areas": 77,
+    "encounters": 334,
+    "bosses": 13,
+    "bossMons": 65
+  },
+  "Pokémon Blue": {
+    "areas": 77,
+    "encounters": 336,
+    "bosses": 13,
+    "bossMons": 65
+  },
+  "Pokémon Yellow": {
+    "areas": 76,
+    "encounters": 345,
+    "bosses": 13,
+    "bossMons": 61
+  },
+  "Pokémon Gold": {
+    "areas": 111,
+    "encounters": 673,
+    "bosses": 22,
+    "bossMons": 90
+  },
+  "Pokémon Silver": {
+    "areas": 111,
+    "encounters": 678,
+    "bosses": 22,
+    "bossMons": 90
+  },
+  "Pokémon Crystal": {
+    "areas": 115,
+    "encounters": 762,
+    "bosses": 22,
+    "bossMons": 90
+  },
+  "Pokémon Ruby": {
+    "areas": 80,
+    "encounters": 413,
+    "bosses": 13,
+    "bossMons": 50
+  },
+  "Pokémon Sapphire": {
+    "areas": 80,
+    "encounters": 414,
+    "bosses": 13,
+    "bossMons": 50
+  },
+  "Pokémon Emerald": {
+    "areas": 92,
+    "encounters": 448,
+    "bosses": 13,
+    "bossMons": 58
+  },
+  "Pokémon FireRed": {
+    "areas": 114,
+    "encounters": 624,
+    "bosses": 13,
+    "bossMons": 65
+  },
+  "Pokémon LeafGreen": {
+    "areas": 114,
+    "encounters": 625,
+    "bosses": 13,
+    "bossMons": 65
+  },
+  "FireRed Omega": {
+    "areas": 8,
+    "encounters": 29,
+    "bosses": 1,
+    "bossMons": 2
+  },
+  "Pokémon Diamond": {
+    "areas": 91,
+    "encounters": 957,
+    "bosses": 13,
+    "bossMons": 52
+  },
+  "Pokémon Pearl": {
+    "areas": 91,
+    "encounters": 956,
+    "bosses": 13,
+    "bossMons": 52
+  },
+  "Pokémon Platinum": {
+    "areas": 100,
+    "encounters": 915,
+    "bosses": 13,
+    "bossMons": 52
+  },
+  "Pokémon HeartGold": {
+    "areas": 147,
+    "encounters": 1313,
+    "bosses": 22,
+    "bossMons": 90
+  },
+  "Pokémon SoulSilver": {
+    "areas": 147,
+    "encounters": 1318,
+    "bosses": 22,
+    "bossMons": 90
+  },
+  "Platinum Kaizo": {
+    "areas": 33,
+    "encounters": 541,
+    "bosses": 3,
+    "bossMons": 18
+  },
+  "Pokémon Black": {
+    "areas": 82,
+    "encounters": 516,
+    "bosses": 15,
+    "bossMons": 60
+  },
+  "Pokémon White": {
+    "areas": 83,
+    "encounters": 549,
+    "bosses": 15,
+    "bossMons": 60
+  },
+  "Pokémon Black 2": {
+    "areas": 107,
+    "encounters": 771,
+    "bosses": 13,
+    "bossMons": 100
+  },
+  "Pokémon White 2": {
+    "areas": 107,
+    "encounters": 771,
+    "bosses": 13,
+    "bossMons": 100
+  },
+  "Pokémon X": {
+    "areas": 70,
+    "encounters": 421,
+    "bosses": 13,
+    "bossMons": 44
+  },
+  "Pokémon Y": {
+    "areas": 70,
+    "encounters": 421,
+    "bosses": 13,
+    "bossMons": 44
+  },
+  "Pokémon Omega Ruby": {
+    "areas": 131,
+    "encounters": 681,
+    "bosses": 13,
+    "bossMons": 50
+  },
+  "Pokémon Alpha Sapphire": {
+    "areas": 131,
+    "encounters": 681,
+    "bosses": 13,
+    "bossMons": 50
+  },
+  "Pokémon Sun": {
+    "areas": 41,
+    "encounters": 112,
+    "bosses": 16,
+    "bossMons": 0
+  },
+  "Pokémon Moon": {
+    "areas": 41,
+    "encounters": 112,
+    "bosses": 16,
+    "bossMons": 0
+  },
+  "Pokémon Ultra Sun": {
+    "areas": 42,
+    "encounters": 116,
+    "bosses": 16,
+    "bossMons": 0
+  },
+  "Pokémon Ultra Moon": {
+    "areas": 42,
+    "encounters": 116,
+    "bosses": 16,
+    "bossMons": 0
+  },
+  "Pokémon Sword": {
+    "areas": 38,
+    "encounters": 105,
+    "bosses": 13,
+    "bossMons": 0
+  },
+  "Pokémon Shield": {
+    "areas": 38,
+    "encounters": 105,
+    "bosses": 13,
+    "bossMons": 0
+  },
+  "Pokémon Scarlet": {
+    "areas": 34,
+    "encounters": 99,
+    "bosses": 18,
+    "bossMons": 0
+  },
+  "Pokémon Violet": {
+    "areas": 34,
+    "encounters": 99,
+    "bosses": 18,
+    "bossMons": 0
+  },
+  "Emerald Kaizo": {
+    "areas": 77,
+    "encounters": 1302,
+    "bosses": 35,
+    "bossMons": 318
+  },
+  "Radical Red": {
+    "areas": 109,
+    "encounters": 1213,
+    "bosses": 40,
+    "bossMons": 622
+  },
+  "Pokémon Unbound": {
+    "areas": 183,
+    "encounters": 1040,
+    "bosses": 30,
+    "bossMons": 530
+  },
+  "Renegade Platinum": {
+    "areas": 118,
+    "encounters": 947,
+    "bosses": 82,
+    "bossMons": 744
+  },
+  "Sacred Gold": {
+    "areas": 144,
+    "encounters": 1393,
+    "bosses": 77,
+    "bossMons": 510
+  },
+  "Storm Silver": {
+    "areas": 144,
+    "encounters": 1393,
+    "bosses": 77,
+    "bossMons": 510
+  },
+  "Blaze Black": {
+    "areas": 80,
+    "encounters": 1048,
+    "bosses": 50,
+    "bossMons": 401
+  },
+  "Volt White": {
+    "areas": 81,
+    "encounters": 1081,
+    "bosses": 50,
+    "bossMons": 401
+  },
+  "Blaze Black 2 Redux": {
+    "areas": 147,
+    "encounters": 1462,
+    "bosses": 52,
+    "bossMons": 444
+  },
+  "Volt White 2 Redux": {
+    "areas": 147,
+    "encounters": 1462,
+    "bosses": 52,
+    "bossMons": 444
+  },
+  "Pokémon Insurgence": {
+    "areas": 323,
+    "encounters": 2037,
+    "bosses": 42,
+    "bossMons": 920
+  }
 }

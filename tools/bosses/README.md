@@ -69,11 +69,27 @@ Sources:
 
     node tools/bosses/b2w2_verify.js <folder of PokeAPI CSVs> <bw2.js>
 
+## Gen 1 and 2
+
+    node tools/bosses/gen12_verify.js <folder of PokeAPI CSVs> <folder holding pokered, pokeyellow, pokegold, pokecrystal>
+
 ## Gen 3
 
 `gen3_verify.js` checks Ruby, Sapphire, Emerald, FireRed and LeafGreen against the pret decompilations and PokeAPI.
 
     node tools/bosses/gen3_verify.js <folder of PokeAPI CSVs> <folder holding pokeruby, pokeemerald, pokefirered>
+
+## Gen 4
+
+`gen4_verify.js` does the same for Diamond to SoulSilver.
+
+    node tools/bosses/gen4_verify.js <folder holding pokediamond, pokeplatinum, pokeheartgold>
+
+## Gen 6
+
+The script's header says how to get its three folders.
+
+    node tools/bosses/gen6_verify.js <folder of PokeAPI CSVs> <nuzlocke.data files> <saved Serebii pages>
 
 ## Blaze Black, Volt White, Sacred Gold and Storm Silver
 

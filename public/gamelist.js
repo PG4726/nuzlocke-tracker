@@ -5,8 +5,8 @@ const GAME_TREE = {
   vanilla: {
     1: ['Pokémon Red', 'Pokémon Blue', 'Pokémon Yellow'],
     2: ['Pokémon Gold', 'Pokémon Silver', 'Pokémon Crystal'],
-    3: ['Pokémon Ruby', 'Pokémon Sapphire', 'Pokémon Emerald', 'Pokémon FireRed', 'Pokémon LeafGreen'],
-    4: ['Pokémon Diamond', 'Pokémon Pearl', 'Pokémon Platinum', 'Pokémon HeartGold', 'Pokémon SoulSilver'],
+    3: ['Pokémon Ruby', 'Pokémon Sapphire', 'Pokémon Emerald', 'Pokémon FireRed', 'Pokémon LeafGreen', 'FireRed Omega'],
+    4: ['Pokémon Diamond', 'Pokémon Pearl', 'Pokémon Platinum', 'Pokémon HeartGold', 'Pokémon SoulSilver', 'Platinum Kaizo'],
     5: ['Pokémon Black', 'Pokémon White', 'Pokémon Black 2', 'Pokémon White 2'],
     6: ['Pokémon X', 'Pokémon Y', 'Pokémon Omega Ruby', 'Pokémon Alpha Sapphire'],
     7: ['Pokémon Sun', 'Pokémon Moon', 'Pokémon Ultra Sun', 'Pokémon Ultra Moon'],
@@ -16,8 +16,9 @@ const GAME_TREE = {
   // [game, the game it is built on]
   hack: {
     3: [['Emerald Kaizo', 'Emerald'], ['Radical Red', 'FireRed'], ['Pokémon Unbound', 'FireRed']],
-    4: [['Renegade Platinum', 'Platinum'], ['Sacred Gold', 'HeartGold'], ['Storm Silver', 'SoulSilver']],
+    4: [['Renegade Platinum', 'Platinum'], ['Sacred Gold', 'HeartGold'], ['Storm Silver', 'SoulSilver'], ['Platinum Kaizo', 'Platinum']],
     5: [['Blaze Black', 'Black'], ['Volt White', 'White'], ['Blaze Black 2 Redux', 'Black 2'], ['Volt White 2 Redux', 'White 2']],
+
   },
   // Made from scratch for PC, so there is no generation to pick
   fan: { pc: ['Pokémon Insurgence'] },
@@ -76,7 +77,8 @@ function startNewRun() {
   drawPicker([]);
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+/* exported setupPicker */
+function setupPicker() {
   const box = document.getElementById('pick'), error = box.querySelector('#pick-error');
   let saving = false;
   box.addEventListener('click', async e => {
@@ -86,7 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const row = e.target.closest('.pick-row');
     if (!row) return;
     if (row.dataset.go) { drawPicker([...pickerPath, row.dataset.go]); return; }
-    saving = true;                                    // a second tap must not start a second run
+    saving = true;
     error.hidden = true;
     row.setAttribute('aria-busy', 'true');
     row.querySelector('small').textContent = 'Starting…';
@@ -99,4 +101,4 @@ document.addEventListener('DOMContentLoaded', () => {
     } finally { saving = false; }
   });
   box.addEventListener('cancel', e => { if (saving) e.preventDefault(); });
-});
+}

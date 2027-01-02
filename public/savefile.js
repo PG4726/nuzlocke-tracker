@@ -35,9 +35,11 @@ const SAVE_KINDS3 = {
   FRLG: { party: 0x34,  flags: 0x0EE0, badge: 0x820, versions: { 4: ['Pokémon FireRed'], 5: ['Pokémon LeafGreen'] } },
 };
 
+const UNBOUND_GAMES = ['Pokémon Unbound'];
 const SAVE_GAMES = [
   ...SAVE_KINDS.flatMap(k => Object.values(k.games)),
   ...[...Object.values(SAVE_KINDS3), ...SAVE_KINDS4].flatMap(k => Object.values(k.versions)),
+  ...UNBOUND_GAMES,
 ].flat();
 const canReadSave = game => SAVE_GAMES.includes(game);
 
@@ -254,6 +256,106 @@ function readGen3(bytes) {
 }
 
 // ─────────────────────────────────────────────
+//  POKÉMON UNBOUND (CFRU on Gen 3)
+// ─────────────────────────────────────────────
+// Unbound keeps FireRed's 128 KB sector envelope but stamps 0x01121999 as the sector signature.
+// Party: section 1, count at 0x34, 100-byte mons from 0x38, plaintext fixed-order core.
+// PC: 58-byte compact records across sections 5-12, then boxes in fixed places.
+// Layout from PKForge's UnboundFormat/UnboundMon/UnboundEngineSession (MIT), from PUSE's maps.
+const UNBOUND_SIG = 0x01121999, UNBOUND_SECTORS = 14;
+const unboundChecksum = (view, start, length) => {
+  let total = 0;
+  for (let at = 0; at < length; at += 4) total = (total + view.getUint32(start + at, true)) >>> 0;
+  return (total + (total >>> 16)) & 0xFFFF;
+};
+const isUnboundSave = bytes => {
+  const view = new DataView(bytes.buffer, bytes.byteOffset);
+  let stamps = 0;
+  for (let s = 0; s < 32; s++) if (view.getUint32(s * 0x1000 + 0xFF8, true) === UNBOUND_SIG) stamps++;
+  return stamps >= 8;
+};
+
+function readUnbound(bytes) {
+  const view = new DataView(bytes.buffer, bytes.byteOffset);
+  const at = new Array(UNBOUND_SECTORS).fill(-1), counts = new Array(UNBOUND_SECTORS).fill(-1);
+  for (let s = 0; s < 32; s++) {
+    const off = s * 0x1000;
+    if (view.getUint32(off + 0xFF8, true) !== UNBOUND_SIG) continue;
+    const id = view.getUint16(off + 0xFF4, true);
+    if (id >= UNBOUND_SECTORS) continue;
+    const count = view.getUint32(off + 0xFFC, true);
+    if (at[id] < 0 || count >= counts[id]) { at[id] = off; counts[id] = count; }
+  }
+  if (at.some(o => o < 0)) throw saveProblem(NO_SAVE);
+  const damaged = () => saveProblem('Part of this Unbound save does not match its checksum, so the file is damaged. Nothing was read from it.');
+  const check = (id, length) => {
+    if (unboundChecksum(view, at[id], length) !== view.getUint16(at[id] + 0xFF6, true)) throw damaged();
+  };
+  check(1, 0xFF4);
+  if (![0xF24, 0xADC].some(len => unboundChecksum(view, at[0], len) === view.getUint16(at[0] + 0xFF6, true))) throw damaged();
+  for (let id = 2; id <= 3; id++) check(id, 0xFF0);
+  for (let id = 5; id <= 12; id++) check(id, 0xFF0);
+
+  const found = [];
+  const plain = text => text.toUpperCase().replace(/’/g, "'");
+  const addMon = (source, offset, where, status, party) => {
+    const dv = new DataView(source.buffer, source.byteOffset);
+    const speciesId = dv.getUint16(offset + (party ? 0x20 : 0x1C), true);
+    if (!speciesId) return;
+    const info = UNBOUND_SPECIES[speciesId];
+    if (!info) throw saveProblem(`${where} holds a Pokémon this site does not know (Unbound number ${speciesId}). Nothing was read from the file.`);
+    const [species, growth] = info;
+    const exp = dv.getUint32(offset + (party ? 0x24 : 0x20), true);
+    const expLevel = SAVE_EXP[growth].filter(n => n <= exp).length;
+    const level = party ? source[offset + 0x54] : expLevel;
+    if (level < 1 || level > 100) throw saveProblem(`The Pokémon in ${where} has an impossible level. Nothing was read from the file.`);
+    const ivWord = dv.getUint32(offset + (party ? 0x48 : 0x36), true);
+    const rawName = decodeName(source.subarray(offset + 8, offset + 18), SAVE_CHARS3, 0xFF);
+    found.push({
+      species, level, expLevel, egg: !!(ivWord & 0x40000000),
+      nickname: plain(rawName) === plain(species) ? '' : rawName.trim(),
+      placeId: 0, place: '', where, status,
+    });
+  };
+
+  const partyCount = view.getUint32(at[1] + 0x34, true);
+  if (partyCount > 6) throw saveProblem('The party in this save makes no sense. Nothing was read from it.');
+  for (let i = 0; i < partyCount; i++) addMon(bytes, at[1] + 0x38 + i * 100, 'Party', 'party', true);
+
+  const stream = new Uint8Array(8 * 0xFF0);
+  for (let id = 5; id <= 12; id++) stream.set(bytes.subarray(at[id], at[id] + 0xFF0), (id - 5) * 0xFF0);
+  const scan = (source, base, slots, label, firstBox) => {
+    for (let slot = 0; slot < slots; slot++) {
+      const offset = base + slot * 58;
+      if (offset + 58 > source.length) break;
+      addMon(source, offset, `Box ${firstBox + 1}`, 'box', false);
+    }
+  };
+  for (let box = 0; box < 19; box++) {
+    for (let slot = 0; slot < 30; slot++) {
+      const offset = 4 + (box * 30 + slot) * 58;
+      if (offset + 58 > stream.length) break;
+      addMon(stream, offset, `Box ${box + 1}`, 'box', false);
+    }
+  }
+  [0x1EB0C, 0x1F1E8, 0x1F8B4].forEach((base, i) => scan(bytes, base, 30, '', 19 + i));
+  const block = new Uint8Array(2 * 30 * 58);
+  for (let done = 0; done < block.length;) {
+    const blockOffset = 0x1F08 + done;
+    const section = 1 + Math.floor(blockOffset / 0xFF0);
+    const sectionOffset = blockOffset % 0xFF0;
+    const length = Math.min(block.length - done, 0xFF0 - sectionOffset);
+    block.set(bytes.subarray(at[section] + sectionOffset, at[section] + sectionOffset + length), done);
+    done += length;
+  }
+  for (let box = 0; box < 2; box++) {
+    for (let slot = 0; slot < 30; slot++) addMon(block, (box * 30 + slot) * 58, `Box ${23 + box}`, 'box', false);
+  }
+  scan(bytes, at[0] + 0xB0, 30, '', 24);
+  return saveResult(found, UNBOUND_GAMES, 0);
+}
+
+// ─────────────────────────────────────────────
 //  GEN 4
 // ─────────────────────────────────────────────
 // A block of a Gen 4 save, read from its footer. null if there is no such block there.
@@ -325,7 +427,11 @@ function readSave(buffer) {
   let bytes = new Uint8Array(buffer);
   // A GBA save, which some emulators follow with the clock. Trailer sizes from PKHeX's SaveHandlerFooterRTC.
   const clock = bytes.length - GBA_SIZE;
-  if (clock === 0 || clock === 7 || (clock >= 12 && clock <= 48 && clock % 2 === 0)) return readGen3(bytes.slice(0, GBA_SIZE));
+  if (clock === 0 || clock === 7 || (clock >= 12 && clock <= 48 && clock % 2 === 0)) {
+    const gba = bytes.slice(0, GBA_SIZE);
+    if (isUnboundSave(gba)) return readUnbound(gba);
+    return readGen3(gba);
+  }
   if (bytes.length === SAVE_SIZE + FOOTER_SIZE && String.fromCharCode(...bytes.slice(-FOOTER_END.length)) === FOOTER_END) bytes = bytes.slice(0, SAVE_SIZE);
   if (bytes.length !== SAVE_SIZE) throw saveProblem('This is not a save this site can read. Pick the .sav or .dsv file from your emulator, not a save state and not the game itself.');
   const gen4 = findGen4(bytes);

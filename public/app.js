@@ -1956,6 +1956,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     this.dataset.userEdited = this.value ? '1' : '';
   });
 
+  // Optional tips for the owner (config.js)
+  if (COFFEE_URL) Object.assign(document.getElementById('coffee-link'), { href: COFFEE_URL, hidden: false });
+
   // Fainted
   document.getElementById('faint-undo').addEventListener('click', whileBusy(undoFaint));
   document.getElementById('faint-done').addEventListener('click', whileBusy(() => closeFaintBar()));

@@ -184,6 +184,8 @@ b, strong { font-weight: 700; }
 .run-item-name { font-weight: 700; color: #fff; line-height: 1.75rem; }
 .run-item-meta { font-size: var(--t-small); line-height: 1.5rem; }
 .run-number { font-weight: 400; color: var(--text-dim); }
+#coffee-link { margin-top: var(--s2); }
+#coffee-link[hidden] { display: none; }
 .credits { margin-top: var(--s3); font-size: var(--t-small); line-height: 1.5rem; color: #7E98A8; }
 .credits a { color: inherit; }
 .pixel-heart { width: 0.875rem; height: 0.75rem; fill: #4A9CFF; vertical-align: baseline; }

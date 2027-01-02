@@ -114,6 +114,7 @@ const MOVES_BY_TYPE = {
   "Heavy Slam",
   "Iron Head",
   "Iron Tail",
+  "Magnet Bomb",
   "Make It Rain",
   "Metal Bash",
   "Metal Claw",
@@ -135,7 +136,6 @@ const MOVES_BY_TYPE = {
   "Brine",
   "Bubble",
   "Bubble Beam",
-  "Bubblebeam",
   "Clamp",
   "Crabhammer",
   "Dive",
@@ -177,7 +177,7 @@ const MOVES_BY_TYPE = {
   "Double Kick",
   "Drain Punch",
   "Dynamic Punch",
-  "DynamicPunch",
+  "Flying Press",
   "Focus Blast",
   "Focus Punch",
   "Force Palm",
@@ -398,6 +398,7 @@ const MOVES_BY_TYPE = {
   "Thousand Arrows"
  ],
  "Normal": [
+  "Barrage",
   "Bind",
   "Blood Moon",
   "Body Slam",
@@ -436,7 +437,6 @@ const MOVES_BY_TYPE = {
   "Mega Kick",
   "Mega Punch",
   "Pound",
-  "Present",
   "Quick Attack",
   "Rage",
   "Rapid Spin",
@@ -463,7 +463,6 @@ const MOVES_BY_TYPE = {
   "Thrash",
   "Tri Attack",
   "Uproar",
-  "Vicegrip",
   "Vise Grip",
   "Wrap",
   "Wring Out"
