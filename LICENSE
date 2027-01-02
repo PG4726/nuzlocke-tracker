@@ -16,11 +16,15 @@ Not covered by the above, because it belongs to other people:
   (MIT license, Honko and contributors).
 - Unbound data (public/*-ub.js): the Unbound community's trainer and location guide sheets,
   github.com/ydarissep/Unbound-Pokedex and github.com/hzla/Dynamic-Calc-decomps.
+- Ruby, Sapphire, Emerald, FireRed and LeafGreen data: pret's decompilations (github.com/pret), PokéAPI (the license below) and serebii.net.
+- Sacred Gold, Storm Silver, Blaze Black and Volt White data: Drayano's documents, through github.com/zhenga8533-archive,
+  and github.com/hzla/Dynamic-Calc-decomps. Part of the Sacred Gold trainer list is player-made (@JD48096761).
+- Insurgence data (public/*-insurgence.js): the Pokémon Insurgence wiki, CC BY-NC-SA 3.0, and the game's own files.
 - Font: "Pokemon B/W" by metax, CC BY 3.0, extended. See public/fonts/README.md.
 - Sprites: loaded from Pokémon Showdown and the Smogon Sprite Project, not stored here.
 - supabase-js (public/vendor): MIT license, Supabase.
 - Evolution families and move types (public/dexdata.js): from Pokémon Showdown through @pkmn/dex, MIT license.
-- Black and White data (public/gamedata-gen5.js, public/gymdata-gen5.js): PokéAPI (the license below),
+- Black, White, Black 2 and White 2 data (public/gamedata-gen5.js, public/gymdata-gen5.js): PokéAPI (the license below),
   github.com/hzla/Dynamic-Calc-decomps and serebii.net.
 - Data generated from PokéAPI (public/savedata.js): the license below.
 

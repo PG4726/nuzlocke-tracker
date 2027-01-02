@@ -9,8 +9,8 @@ Code: https://github.com/PG4726/nuzlocke-tracker (branch `main`)
 
 ## Start here
 
-1. Music: the capsule player was rebuilt on 2 Jan. Next: Pranav checks it on the live site, logged in to Spotify, on laptop and phone. The earlier local version was never found. On his laptop the old player gave 30-second previews and Spotify's ad even though he was logged in with Premium; the cause is not confirmed (blocked third-party cookies suspected).
-2. Vanilla data audit: Black and White done 2 Jan. Black 2 and White 2 should be next, see Game data. The earlier "wait for the music player" rule was lifted by Pranav on 2 Jan. Vanilla games first, then Emerald Kaizo and the other hacks.
+1. Music: done on laptop (2 Jan). Allowing third-party cookies gave full tracks. Phone not confirmed yet. The earlier local version was never found. On his laptop the old player gave 30-second previews and Spotify's ad even though he was logged in with Premium; the cause was blocked third-party cookies.
+2. Vanilla data audit: Gen 3 and Gen 5 done 2 Jan; the rest is under "Overnight queue" in Game data. The PC restarted at 04:39 on 2 Jan; no files were lost.
 3. Save import for Gen 4 and Gen 3: built from documented layouts, to be corrected when Pranav supplies real saves.
 
 ## Checklist
@@ -22,7 +22,7 @@ Ticked = built and on the live site. Unticked = not built. Never delete an item;
 - [x] "Log in to Spotify" link under the player (`81d25c5`).
 - [ ] Capsule redesign: music bars in the header that move while playing; player drops down only when clicked; no "Unova soundtrack" title; login tip with a ✕ that remembers being hidden. The first version was lost; rebuilt 2 Jan, not tested on a real login. Tick once Pranav has checked it on the live site. Changes from the first idea: the login tip has no ✕ and shows only when the track length says it is a preview; closing the player no longer pauses it; the player no longer reopens by itself on the next visit.
 - [x] Cookie steps in the login tip, for the visitor's own browser (2 Jan). Chrome, Edge and Safari steps come from their makers' help pages. Firefox, Brave and others get general wording because their help pages could not be read. Not confirmed that allowing cookies fixes the previews.
-- [ ] Full tracks and no Spotify ad for logged-in listeners. The ad is inside Spotify's own frame, so our code cannot remove it. First find out whether allowing third-party cookies fixes it. Spotify's Web Playback SDK would let us draw our own player, but development apps are limited to 5 listed users, so it does not suit a public site.
+- [x] Full tracks and no Spotify ad for logged-in listeners. Solved 2 Jan: Pranav confirmed that allowing third-party cookies fixes it. Earlier notes: the ad is inside Spotify's own frame, so our code cannot remove it. First find out whether allowing third-party cookies fixes it. Spotify's Web Playback SDK would let us draw our own player, but development apps are limited to 5 listed users, so it does not suit a public site.
 - [ ] Pranav confirms playback on laptop and phone.
 - [ ] Save the music dock to Figma.
 - Known limits: logged-out visitors hear 30-second previews. Spotify's own sign-up ad shows inside the player for logged-out visitors and can't be removed from our side. Spotify embeds in some browsers (e.g. Brave, Widevine not active) play 30 seconds even when logged in. Opening Terms, Owner, the full Hall of Fame or signing out reloads the page and stops the music.
@@ -30,11 +30,28 @@ Ticked = built and on the live site. Unticked = not built. Never delete an item;
 ### Game data
 - [ ] Audit vanilla routes and bosses, one game pair per chat, starting with Black and White. Check every area and boss team against data read from the game (hzla/Dynamic-Calc backups) plus a second source. Only Black 2 and White 2 bosses were checked before.
 - [x] Black and White audited, 2 Jan: wild areas, gifts, statics, trades and bosses, against PokeAPI, hzla's `bw.js` and Serebii (`tools/bosses/bw_verify.js`). Much was wrong, including Alder's levels (54 to 56, now 75 to 77). Monkey gifts are in the Dreamyard: Snivy gets Panpour, Tepig gets Pansage, Oshawott gets Pansear. "Castelia Sewers" and "Reversal Mountain" were removed: neither source has wild Pokémon there in these games. Older runs keep renamed places as text, but the new area is not marked as used.
-- [ ] Black 2 and White 2 wild areas: they look copied from Black and White. Against PokeAPI about 410 species entries per version and 24 areas are missing. Also check Kyurem, Reshiram, Zekrom and the Swords of Justice levels and places.
+- [x] Black 2 and White 2 audited, 2 Jan, against PokeAPI, Serebii and hzla's `bw2.js` (`tools/bosses/b2w2_verify.js`). The wild areas had been copied from Black and White; now 107 areas and 771 encounters each. Black 2 has Zekrom and White 2 Reshiram (they were swapped). Left out: N's Pokémon and the Yancy and Curtis trades. Easy Mode levels were not rechecked.
 - [ ] Black and White abilities where the sources disagree (Krokorok, Swanna, Drayden's Haxorus, Accelgor, Escavalier, Lillipup, Whirlipede, Dwebble, Excadrill, Swoobat). The site's value was kept. Clay's Palpitoad, N's Klinklang and Ghetsis's Seismitoad and Bisharp show none.
-- [ ] Verify Blaze Black / Volt White routes and gyms against Drayano's documents. They came from partial snippets.
-- [ ] Storm Silver and Sacred Gold: boss teams and accuracy check. Today they have areas only.
+- [x] Blaze Black and Volt White (Complete), 2 Jan: 50 fights, 80 and 81 areas, from Drayano's documents and the game file (`bb_verify.js`). Wild levels were never published. Icirrus City has no source. Repel tips in `app.js` have no source for their levels.
+- [x] Sacred Gold and Storm Silver, 2 Jan: 77 fights, 144 areas each (`sg_verify.js`). Not sourced: trades, Game Corner, Headbutt, Lugia and Ho-Oh levels, most gift levels. Some late fights show "Place not documented". The fight list is player-made, backed by the game file.
 - [ ] Unbound Vanilla difficulty, swarms and special encounters. No Vanilla source was found. Safari Zone has no levels; two early rival fights come from trainer sheets only.
+
+#### Overnight queue, asked for by Pranav on 2 Jan (tick only when audited and checked)
+- [x] 1. Black 2 and White 2
+- [x] 2. Renegade Platinum (every boss Pokémon now has full details), Blaze Black and Volt White, Sacred Gold and Storm Silver
+- [ ] 3. Other vanilla games: Gen 3 done 2 Jan. Gen 4, Gen 6 and Gen 1 with 2 are running. Gen 7, 8 and 9 to do
+- [ ] 4. Hacks already listed: both Redux games, Emerald Kaizo, Radical Red, Unbound
+- [ ] 5. Missing Drayano hacks, then missing Kaizo hacks
+- [x] 6. New: Pokémon Insurgence (2 Jan). 108 areas, 215 gifts, trades and statics, 42 fights on Easy, Normal and Hard. Built by `tools/bosses/insurgence_build.js` from the game's files and the wiki. Its own "Fan game" row in the New run box.
+  - [ ] Left out: League rematches, Damian in Erebus City, Tobias and Graham, Suzerain, Gail, Memory Chamber, Home of the Timeless. Some areas may miss a few Pokémon (Mt. Rose Base, Mountainous Cave, Infernal Dungeon, Deep Mantle).
+  - [ ] Unsure: Delta Ditto is Normal in the game file but Water on the wiki. Jaern's Hard Rayquaza (51) is above the cap the wiki gives (49).
+  - [ ] Levels above 100 cannot be logged. The site and the database both stop at 100, and Insurgence goes to 120.
+
+- [x] Importing a backup reset Hardcore, Difficult, Expert and Insane runs to Normal. Fixed 2 Jan (`public/shape.js`).
+- [x] Gen 3 audited, 2 Jan, against the pret decompilations, PokeAPI and Serebii (`gen3_verify.js`). Ruby and Sapphire had Emerald's boss teams, so they lost 6 boss Pokémon on purpose. Emerald now has Juan as gym 8 and Wallace as champion. Rival fights and event-only Pokémon left out.
+- [x] Changed types in Sacred Gold, Storm Silver, Blaze Black and Volt White (`tools/bosses/drayano_types.js`), 2 Jan.
+- [x] "Beaten" marks from before these corrections still count (`beatenIndex` in `runtools.js`). All 759 old marks tried.
+- [ ] Renamed areas: an older run keeps the old name as text, so the corrected area shows as unused. Mostly Sacred Gold, Storm Silver, Blaze Black, Volt White and Gen 3.
 
 ### Save file import
 - [x] Gen 3 and Gen 4 save import, built 2 Jan from PKHeX and pret layouts. Ruby to LeafGreen, Diamond to SoulSilver, Emerald Kaizo, Renegade Platinum, Sacred Gold, Storm Silver. Tested on made-up saves only (`node tools/saves/check.js`). The four hacks rest on one source (hzla/pk-savereader).
@@ -58,9 +75,12 @@ Ticked = built and on the live site. Unticked = not built. Never delete an item;
 - [ ] Test with real accounts: sign-up, sign-in (email and Google) and import on the live site were only tested against a stand-in.
 
 ### Done: runs
+- [x] New run box (2 Jan): vanilla or ROM hack, then generation, then game, in place of one long list. Hacks sit under the generation of the game they are built on. A new game needs a line in `GAME_TREE` in `gamelist.js`.
 - [x] Make runs for any supported game, grouped by game and marked Active, Won or Lost.
 - [x] Home screen leads with the last opened run and its party.
-- [x] Delete one run, or every run of a game.
+- [x] Delete one run. Its question names the game, start date and number of Pokémon.
+- Dropped 2 Jan, at Pranav's request: the ✕ that deleted every run of a game. Too easy to lose everything.
+- [x] Notes save themselves a second after typing stops, and before switching runs (2 Jan).
 - [x] Win screen and Hall of Fame, with its own page (`halloffame.html`).
 
 ### Done: Pokémon
@@ -69,6 +89,8 @@ Ticked = built and on the live site. Unticked = not built. Never delete an item;
 - [x] Four views: party, PC box, graveyard, caught log.
 - [x] Save import, Gen 5 (`91ed935`): `.dsv` or `.sav` for Black, White, Black 2, White 2, Blaze Black, Volt White and both Redux games. Read in the browser, never uploaded; wrong game or bad checksum is refused.
 - [x] Drag and drop (`06570fe`).
+- [x] Fainted button on party and box cards, with an optional cause and Undo (2 Jan).
+- [x] Games with no route data: type the location and species. A removed or moved catch frees its route at once (2 Jan).
 
 ### Done: routes, rules and bosses
 - [x] Area status: every area marked caught, skipped or open.

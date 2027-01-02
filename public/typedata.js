@@ -1109,7 +1109,7 @@ const TYPE_GENS = [
   [3, /^(Pokémon (Ruby|Sapphire|Emerald|FireRed|LeafGreen)|Emerald Kaizo)$/],
   [4, /^(Pokémon (Diamond|Pearl|Platinum|HeartGold|SoulSilver)|Storm Silver|Sacred Gold)$/],
   [5, /^(Pokémon (Black|White)( 2)?|Blaze Black|Volt White)$/],
-  [6, /^Pokémon (X|Y|Omega Ruby|Alpha Sapphire)$/],
+  [6, /^Pokémon (X|Y|Omega Ruby|Alpha Sapphire|Insurgence)$/],
   [7, /^Pokémon (Ultra )?(Sun|Moon)$/],
   [8, /^Pokémon (Sword|Shield)$/],
 ];

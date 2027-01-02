@@ -55,9 +55,6 @@
         <div class="runs-drawer" id="runs-drawer">
           <!-- New run form -->
           <div class="new-run-form">
-            <select id="new-run-input" class="input">
-              <option value="">Select a game</option>
-            </select>
             <button class="btn btn-primary" id="create-run-btn">New run</button>
           </div>
           <!-- Run list renders here -->
@@ -223,6 +220,14 @@
           <div id="team-builder-panel"></div>
         </div>
 
+        <!-- ── FAINTED ── what killed it, and Undo -->
+        <div id="faint-bar" class="hidden" role="region" aria-label="Fainted">
+          <b id="faint-text" role="status"></b>
+          <input class="input" id="faint-cause" placeholder="Cause of death (optional)" aria-label="Cause of death" maxlength="200" />
+          <button class="btn" id="faint-done">Done</button>
+          <button class="btn" id="faint-undo">Undo</button>
+        </div>
+
         <!-- ── BOX PICKER OVERLAY (floating) ── -->
         <div id="box-picker-overlay" class="hidden">
           <div class="bp-modal">
@@ -374,6 +379,18 @@
   <!-- ── QUESTIONS AND THE WIN SCREEN (feedback.js) ── -->
   <div class="modal-overlay hidden" id="ask-modal"></div>
 
+  <!-- ── NEW RUN ── vanilla or ROM hack, generation, game (gamelist.js) -->
+  <dialog class="modal pick" id="pick" aria-labelledby="pick-title">
+    <h2 class="modal-title" id="pick-title">New run</h2>
+    <p id="pick-error" role="alert" hidden></p>
+    <div id="pick-list"></div>
+    <p id="pick-note" hidden></p>
+    <div class="pick-foot">
+      <button type="button" class="btn" id="pick-back" hidden>Back</button>
+      <button type="button" class="btn" id="pick-cancel">Cancel</button>
+    </div>
+  </dialog>
+
   <script src="config.js"></script>
   <script src="vendor/supabase-2.121.0.js"></script>
   <script src="shape.js"></script>
@@ -405,21 +422,26 @@
   <script src="gymdata-ek.js"></script>
   <script src="gymdata-rr.js"></script>
   <script src="gymdata-ub.js"></script>
+  <script src="gymdata-insurgence.js"></script>
   <script src="gamedata-romhacks.js"></script>
   <script src="gamedata-renplat.js"></script>
   <script src="gamedata-ek.js"></script>
   <script src="gamedata-rr.js"></script>
   <script src="gamedata-ub.js"></script>
+  <script src="gamedata-insurgence.js"></script>
   <script src="typedata.js"></script>
   <script src="typechanges.js"></script>
+  <script src="typechanges-drayano.js"></script>
   <script src="typedata-rr.js"></script>
   <script src="typedata-ub.js"></script>
+  <script src="typedata-insurgence.js"></script>
   <script src="dexdata.js"></script>
   <script src="feedback.js"></script>
   <script src="runtools.js"></script>
   <script src="savedata.js"></script>
   <script src="savefile.js"></script>
   <script src="app.js"></script>
+  <script src="gamelist.js"></script>
   <script src="intro.js"></script>
 
 

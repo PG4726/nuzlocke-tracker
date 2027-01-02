@@ -29,6 +29,11 @@ if (process.argv.includes('--update')) {
     if (!now[name]) { lost.push(`${name}: the whole game is gone`); continue; }
     for (const key of Object.keys(was)) if (now[name][key] < was[key]) lost.push(`${name}: ${key} ${was[key]} -> ${now[name][key]}`);
   }
+  // every built-in game has a place in the New run box
+  const tree = vm.runInNewContext(fs.readFileSync(path.join(pub, 'gamelist.js'), 'utf8').match(/const GAME_TREE = (\{[\s\S]*?\n\});/)[0].replace('const GAME_TREE =', 'GAME_TREE ='));
+  const listed = Object.values(tree).flatMap(gens => Object.values(gens).flat().map(e => Array.isArray(e) ? e[0] : e));
+  for (const name of Object.keys(now)) if (!listed.includes(name)) lost.push(`${name}: not in GAME_TREE in gamelist.js`);
+  for (const name of listed) if (!now[name]) lost.push(`${name}: in GAME_TREE but has no data`);
   if (lost.length) { console.error('Game data was lost:\n  ' + lost.join('\n  ')); process.exit(1); }
   console.log('OK:', Object.keys(now).length, 'games, nothing lost');
 }

@@ -5,14 +5,16 @@ A tracker for Pokémon Nuzlocke runs. Live at https://lockebook.vercel.app
 This list describes what the app does today. It is updated in the same commit as any feature change.
 
 ## Runs
-- Make a run for any supported game. Runs are grouped by game and marked Active, Won or Lost
+- Make a run for any supported game. New run asks for vanilla or ROM hack, then the generation, then the game.
+  Hacks are sorted by the game they are built on. Runs are grouped by game and marked Active, Won or Lost
 - The home screen leads with the run you opened last and its party
-- Delete one run, or every run of a game
+- Delete one run. The question names the game, its start date and how many Pokémon go with it
 - Marking a run Won plays a short win screen and adds it to the Hall of Fame (also a full page of its own)
 
 ## Pokémon
 - Add by route: the species and level choices follow the area picked
 - Nickname, level, place caught, party or box
+- Fainted button on every party and box card: one press sends it to the graveyard, with an optional cause and Undo
 - Edit, move or delete. Deaths keep a cause and the badge count at the time
 - Party, PC box, graveyard and a caught log
 - Add party and boxes from a save: Ruby, Sapphire, Emerald, FireRed, LeafGreen, Diamond, Pearl, Platinum,
@@ -36,7 +38,7 @@ This list describes what the app does today. It is updated in the same commit as
 ## Team building and stats
 - Six-slot team builder with type weaknesses and coverage, using the chart and types of the game's generation
 - Survival rate, totals, deaths by badge count and the fallen
-- Run notes
+- Run notes, saved a moment after you stop typing and before you switch runs
 
 ## Tools
 - Damage calculator (KinglerCalc) and Showdown Pokédex, opened inside the page
@@ -77,12 +79,14 @@ This list describes what the app does today. It is updated in the same commit as
 | Renegade Platinum, Emerald Kaizo | yes | one |
 | Radical Red 4.1 | yes | Normal, Hardcore |
 | Unbound 2.1.1.1 | yes | Difficult, Expert, Insane |
-| Storm Silver, Sacred Gold | areas only | |
+| Storm Silver, Sacred Gold | yes | one |
+| Insurgence (a PC fan game) | yes | Easy, Normal, Hard |
 
 In Unbound, the two early rival fights come from the trainer sheets alone, and the Safari Zone list has no levels.
 Unbound's Vanilla difficulty, swarms and special encounters are not included.
+In Insurgence, Delta Pokémon borrow the ordinary sprite and count as the same line for the dupes clause. League rematches and a few late optional fights are not included, and levels stop at 100 here, though the game goes to 120.
 
-Vanilla game data (other than Black 2 and White 2) has not been checked against its sources yet.
+Gen 3 and Gen 5 games are checked against their sources. The other vanilla games are being checked now.
 
 ## Running it yourself
 `npm install`, then `node server.js`, and open http://localhost:3000. Runs are kept in one local file, with no account.

@@ -17,6 +17,7 @@ app.use((req, res, next) => {
 
 app.use('/api/import', express.json({ limit: '10mb' }));   // a full backup can be large
 app.use(express.json({ limit: '1mb' }));                    // 24 full boxes from a save fit in this
+app.get('/admin', (req, res) => res.redirect('/admin.html'));
 app.use(express.static(path.join(__dirname, 'public')));
 
 // ─────────────────────────────────────────────

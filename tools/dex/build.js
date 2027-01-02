@@ -14,7 +14,10 @@ const suffix = { Alolan: 'Alola', Galarian: 'Galar', Hisuian: 'Hisui', Paldean: 
 const family = {};
 for (const name of [...names].sort()) {
   // Radical Red's own forms belong to the ordinary Pokémon's line
-  const plain = /^Sevii |^Dialga-Primal$|^Toxtricity-Mega$/.test(name) ? name.replace(/^Sevii |-(Primal|Mega)$/g, '') : name;
+  if (name === 'UFI') continue;   // Insurgence's own, with no line
+  // Insurgence's Delta Pokémon belong to the ordinary line too
+  const delta = name.replace(/^Delta (.+?)( \((Ruin|Spider|Berry|Cake|Fairy|Water)\))?$|^Shadow (?=Mewtwo)/, '$1');
+  const plain = delta !== name ? delta : /^Sevii |^Dialga-Primal$|^Toxtricity-Mega$/.test(name) ? name.replace(/^Sevii |-(Primal|Mega)$/g, '') : name;
   let s = Dex.species.get(plain.replace(/^(Alolan|Galarian|Hisuian|Paldean) (.+)$/, (_, a, b) => `${b}-${suffix[a]}`));
   if (!s.exists) throw new Error('unknown species ' + name);
   while (s.prevo) s = Dex.species.get(s.prevo);
@@ -25,13 +28,15 @@ for (const name of [...names].sort()) {
 // Moves whose damage ignores type strength, or whose type changes from user to user
 const SKIP = new Set(['Seismic Toss', 'Night Shade', 'Sonic Boom', 'Dragon Rage', 'Super Fang', 'Nature\'s Madness', 'Ruination', 'Endeavor', 'Final Gambit',
   'Counter', 'Mirror Coat', 'Metal Burst', 'Comeuppance', 'Bide', 'Psywave', 'Guillotine', 'Horn Drill', 'Fissure', 'Sheer Cold', 'Struggle', 'Beat Up',
-  'Hidden Power', 'Natural Gift', 'Judgment', 'Techno Blast', 'Multi-Attack', 'Weather Ball', 'Revelation Dance', 'Tera Blast', 'Terrain Pulse', 'Raging Bull', 'Ivy Cudgel']);
+  'Hidden Power', 'Natural Gift', 'Judgment', 'Techno Blast', 'Multi-Attack', 'Weather Ball', 'Revelation Dance', 'Tera Blast', 'Terrain Pulse', 'Raging Bull', 'Ivy Cudgel',
+  'Livewire', 'Dragonify', 'New Moon', 'Wildfire']);   // the last four are Insurgence's own status moves
 const byType = {};
 const used = new Set(Object.values(S.GYM_DATA).flat().flatMap(b => (b.teams || [b]).flatMap(t => (t.team || []).flatMap(m => m.moves || []))));
 for (const move of [...used].sort()) {
-  // moves that only Radical Red or Unbound have, with the types their calculators give them.
+  // moves that only Radical Red, Unbound or Insurgence have, with the types their calculators give them.
   // Bad Tantrum is Stomping Tantrum under the engine's shorter name (Complete-Fire-Red-Upgrade's name table).
-  const own = { 'Dark Hole': 'Dark', 'Draco Barrage': 'Dragon', 'Soul Robbery': 'Psychic', 'Metal Bash': 'Steel', 'Leech Fang': 'Bug', 'Bad Tantrum': 'Ground' }[move];
+  const own = { 'Dark Hole': 'Dark', 'Draco Barrage': 'Dragon', 'Soul Robbery': 'Psychic', 'Metal Bash': 'Steel', 'Leech Fang': 'Bug', 'Bad Tantrum': 'Ground',
+    'Dark Matter': 'Dark', 'Dark Nova': 'Dark', 'Lunar Cannon': 'Dark', 'Draco Jet': 'Dragon', 'Drakon Voice': 'Dragon', 'Ancient Roar': 'Rock', 'Crystal Rush': 'Crystal' }[move];
   const m = own ? { exists: true, type: own, category: 'Special' } : Dex.moves.get(move);
   if (move === '—' || SKIP.has(move)) continue;
   if (!m.exists) throw new Error('unknown move ' + move);
@@ -43,6 +48,7 @@ const siteMove = Object.fromEntries(Object.entries(byType).flatMap(([t, l]) => l
 for (let gen = 1; gen <= 9; gen++) {
   const D = Dex.forGen(gen), types = genTypes[gen] = {}, moves = genMoves[gen] = {};
   for (const [name, now] of Object.entries(S.POKEMON_TYPES)) {
+    if (name === 'MissingNo.') continue;
     const s = D.species.get(name.replace(/^(Alolan|Galarian|Hisuian|Paldean) (.+)$/, (_, a, b) => `${b}-${suffix[a]}`));
     if (s.exists && s.gen <= gen && [...s.types].sort().join() !== [...now].sort().join()) types[name] = s.types;
   }
@@ -65,9 +71,13 @@ const MOVES_BY_TYPE = ${JSON.stringify(byType, null, 1)};
 const GEN_TYPES = ${JSON.stringify(genTypes)};
 const GEN_MOVE_TYPES = ${JSON.stringify(genMoves)};
 
-// Damaging moves whose type a hack changes. Drayano's from his "Move Changes" documents, Emerald Kaizo's from the game file
+// Damaging moves whose type a hack changes. Drayano's from his own documents, Emerald Kaizo's from the game file
 const MOVE_TYPE_CHANGES = {
   "Renegade Platinum": { "Cut": "Grass", "Rock Climb": "Rock" },
+  "Sacred Gold": { "Cut": "Grass", "Strength": "Rock" },
+  "Storm Silver": { "Cut": "Grass", "Strength": "Rock" },
+  "Blaze Black": { "Cut": "Grass", "Strength": "Rock" },
+  "Volt White": { "Cut": "Grass", "Strength": "Rock" },
   "Blaze Black 2 Redux": { "Covet": "Fairy", "Cut": "Grass", "Rock Climb": "Rock" },
   "Emerald Kaizo": { "Egg Bomb": "Grass" },
   "Volt White 2 Redux": { "Covet": "Fairy", "Cut": "Grass", "Rock Climb": "Rock" },

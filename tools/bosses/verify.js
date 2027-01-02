@@ -1,8 +1,9 @@
 // Third check: load the finished site files exactly as the browser does, turn every entry back
 // into the line it came from, and look that line up in Drayano's documents. Shares no code with build.py.
-//   node verify.js <redux documentation folder> <renegade platinum documentation folder>
+//   node verify.js <redux documentation folder> <renegade platinum documentation folder> <rp.js>
+// rp.js (backups/ in github.com/hzla/Dynamic-Calc-decomps) is needed for the fights whose moves come from the game.
 const fs = require('fs'), path = require('path');
-const [rx, rp] = process.argv.slice(2), pub = path.join(__dirname, '../../public');
+const [rx, rp, calc] = process.argv.slice(2), pub = path.join(__dirname, '../../public');
 const load = files => new Function(files.map(f => fs.readFileSync(path.join(pub, f), 'utf8')).join('\n') +
   '\nreturn { GYM_DATA, GAME_DATA, POKEMON_TYPES, TYPE_CHANGES };')();
 const S = load(['gamedata.js', 'gymdata.js', 'gymdata-redux.js', 'gymdata-renplat.js', 'gamedata-romhacks.js', 'gamedata-renplat.js', 'typedata.js', 'typechanges.js']);
@@ -51,10 +52,24 @@ list.forEach(([, lv, who]) => {
 // Renegade Platinum bosses: "Species (Lv. N) @ Item / Nature / Ability / moves"
 const tidy = l => l.replace(/\s*\(!\)/g, '').replace(/, 0 IV\)/, ')').replace(/\s*\/\s*/g, ' / ').replace(/\s+/g, ' ').trim();
 const td = read(rp, 'Trainer Pokemon.txt'), det = new Set(td.filter(l => / @ /.test(l)).map(tidy)), rows = td.map(l => l.replace(/\s+/g, ' '));
-const seen = new Set(); let r = 0, short = 0;
+const seen = new Set(); let r = 0, short = 0, fromGame = 0;
+// The game's trainers, each as a list of "Species level | ability | item | nature | moves"
+const plain = s => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+const monKey = (species, m, item) => [plain(species.replace(/^Rotom-.*/, 'Rotom')), m.level, plain(m.ability), plain(item === 'None' ? '' : item),
+  m.nature, (m.moves || []).filter(x => x.replace(/-/g, '')).map(plain).sort()].join('|');
+const text = fs.readFileSync(calc, 'utf8'), trainers = {};
+for (const [species, named] of Object.entries(JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1)).formatted_sets))
+  for (const s of Object.values(named)) (trainers[s.tr_id] ||= []).push(monKey(species, s, s.item));
+const teamsInGame = new Set(Object.values(trainers).map(t => t.sort().join(';')));
 S.GYM_DATA['Renegade Platinum'].forEach(b => b.teams.forEach(t => {
   const row = t.team.map(m => `${m.species} Lv. ${m.level}`).join(', ');
   if (!rows.some(l => l.endsWith(' ' + row))) fail(`${b.name}, ${b.location}: no summary row "${row}"`);
+  if ((t.notes || []).some(x => /from the game file/.test(x))) {
+    fromGame += t.team.length;
+    const key = t.team.map(m => monKey(m.species, m, m.held || '')).sort().join(';');
+    if (!teamsInGame.has(key)) fail(`${b.name}, ${b.location}: the game file has no trainer with this team "${row}"`);
+    return;
+  }
   t.team.forEach(m => {
     if (!m.moves) { short++; return; }
     r++;
@@ -63,7 +78,7 @@ S.GYM_DATA['Renegade Platinum'].forEach(b => b.teams.forEach(t => {
   });
 }));
 det.forEach(l => { if (!seen.has(l)) fail('missing from site: ' + l); });
-console.log(`Renegade Platinum bosses: ${r} Pokémon with full details, ${short} with species and level only; all ${det.size} detail lines used`);
+console.log(`Renegade Platinum bosses: ${r} Pokémon with full details, ${fromGame} with details from the game file, ${short} with species and level only; all ${det.size} detail lines used`);
 
 // Renegade Platinum areas: every "Name (N%)" in the document, area by area.
 const wd = read(rp, 'Wild Pokemon.txt'); const want2 = {}; let area = null;

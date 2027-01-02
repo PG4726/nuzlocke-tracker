@@ -169,8 +169,6 @@ b, strong { font-weight: 700; }
 .runs-drawer { display: none; }
 .runs-drawer.open { display: block; }
 .new-run-form { display: flex; flex-direction: column; gap: var(--s2); margin-bottom: var(--s4); }
-/* "New run" only becomes the filled button once a game is chosen */
-.new-run-form:has(option[value=""]:checked) .btn-primary { color: var(--text-dim); background: transparent; border-color: var(--steel-line); box-shadow: none; }
 .run-list { display: flex; flex-direction: column; gap: var(--s1); }
 .run-group-header { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); padding: var(--s2) var(--s3); cursor: pointer; user-select: none; background: var(--steel); border-left: var(--s1) solid transparent; }
 .run-group-header:hover { background: var(--steel-2); }
@@ -178,9 +176,6 @@ b, strong { font-weight: 700; }
 .run-group-name { font-weight: 700; color: #fff; }
 .run-group-right { display: flex; align-items: center; gap: var(--s2); flex: none; }
 .run-group-count { font-size: var(--t-small); color: var(--text-dim); }
-.btn-delete-game { width: 1.5rem; height: 1.5rem; font-size: var(--t-small); line-height: 1; color: var(--text-dim); background: none; border: 0; opacity: 0; }
-.run-group-header:hover .btn-delete-game, .btn-delete-game:focus-visible { opacity: 1; }
-.btn-delete-game:hover { color: #fff; background: var(--danger); }
 .run-group-body { display: none; }
 .run-group-body.open { display: block; padding-left: var(--s4); }
 .run-item { margin-top: var(--s1); padding: var(--s2) var(--s3); cursor: pointer; background: #12222E; border-left: var(--s1) solid transparent; }
@@ -387,6 +382,11 @@ select.input { cursor: pointer; }
 .pokemon-card.dead .sprite { filter: grayscale(1); opacity: 0.6; }
 .pokemon-card.dead .card-level { color: #fff; background: var(--danger); }
 /* The copy that stays behind for a moment when a card leaves its list (watchCardLeave in app.js) */
+.btn-faint { width: 100%; min-height: 2.75rem; color: var(--red); background: none; border: 0; border-top: var(--line) solid var(--w-line); }
+.btn-faint:hover { color: #fff; background: var(--danger); }
+.btn-faint:focus-visible { outline-offset: calc(-1 * var(--s1)); }
+#faint-bar { position: fixed; left: 50%; bottom: var(--s4); z-index: 90; width: min(46rem, calc(100vw - 2 * var(--s4))); transform: translateX(-50%); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); padding: var(--s3) var(--s4); color: #fff; background: var(--night-2); border: var(--line) solid var(--steel-line); border-radius: var(--r); box-shadow: var(--edge); }
+#faint-bar .input { flex: 1 1 12rem; min-width: 0; }
 .pokemon-card.leaving { position: absolute; z-index: 1; pointer-events: none; transform-origin: top; }
 .leaving.deleted { background: color-mix(in srgb, var(--danger) 22%, var(--w-raise)); animation: fold 0.2s 0.15s var(--go) forwards; }
 .leaving.fell { animation: fold 0.25s 0.45s var(--go) forwards; }
@@ -552,6 +552,32 @@ summary.guide-boss-header:focus-visible { outline-offset: calc(-1 * var(--s1)); 
 .intro-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); padding: var(--s3) var(--s6) var(--s4); border-top: var(--line) solid var(--w-line); }
 .intro-foot span { font-size: var(--t-small); line-height: 1.5rem; color: var(--text-dim); }
 .sidebar-foot > .btn { width: 100%; }
+
+/* New run: one list at a time. The height holds still while the lists change. */
+.pick { margin: auto; padding: 0; color: var(--text); overflow: hidden; height: min(36rem, calc(100dvh - 2 * var(--s4))); max-height: none; }
+.pick[open] { display: flex; flex-direction: column; }
+.pick [hidden] { display: none; }
+.pick::backdrop { background: rgba(5, 13, 19, 0.84); }
+#pick-list { flex: 1; min-height: 0; overflow-y: auto; padding: var(--s3); }
+.pick-row { width: 100%; min-height: 4rem; padding: var(--s2) var(--s3); display: flex; align-items: center; justify-content: space-between; gap: var(--s3); text-align: left; background: none; border: 0; border-bottom: var(--line) solid var(--w-line); }
+.pick-row:last-child { border-bottom: 0; }
+.pick-row:hover, .pick-row[aria-busy] { background: var(--w-sink); }
+.pick-row:focus-visible { outline-offset: calc(-1 * var(--s1)); }
+.pick-row b, .pick-row small { display: block; }
+.pick-row b { color: var(--strong); }
+.pick-row small { font-size: var(--t-small); line-height: 1.5rem; color: var(--text-dim); }
+.pick-kinds { display: flex; flex-direction: column; }
+.pick-kinds .pick-row { flex: 1 0 auto; padding: var(--s2) var(--s4); }
+.pick-kinds .pick-row b { font-size: var(--t-head); line-height: 2rem; }
+.pick-cover { width: 6rem; height: 6rem; object-fit: contain; image-rendering: pixelated; }
+@media (max-width: 400px) { .pick-cover { width: 4rem; height: 4rem; } }
+.pick-art { flex: none; display: flex; gap: var(--s1); }
+.pick-sprite { width: 3rem; height: 3rem; object-fit: contain; image-rendering: pixelated; }
+#pick-note, #pick-error { margin: 0; padding: var(--s3) var(--s6); font-size: var(--t-small); line-height: 1.5rem; }
+#pick-note { color: var(--text-dim); border-top: var(--line) solid var(--w-line); }
+#pick-error { color: var(--red); }
+.pick-foot { display: flex; gap: var(--s2); padding: var(--s3) var(--s6) var(--s4); border-top: var(--line) solid var(--w-line); }
+#pick-cancel { margin-left: auto; }
 .ask-body { padding: var(--s6); }
 #ask-modal { z-index: 1010; }
 #ask-modal .btn-danger { order: 1; }
@@ -671,8 +697,7 @@ body.gated .layout, body.gated .admin-page, body.gated .hof-page { visibility: h
 
 /* ───────── Fingers: 44px targets, and nothing that only shows on hover ───────── */
 @media (pointer: coarse) {
-  .bp-close, .dex-close-btn, .tb-clear, .btn-delete-game, .enc-remove { min-width: 2.75rem; min-height: 2.75rem; }
-  .btn-delete-game { opacity: 1; }
+  .bp-close, .dex-close-btn, .tb-clear, .enc-remove { min-width: 2.75rem; min-height: 2.75rem; }
   .btn-skip, .btn-unskip, .fact-filter-btn, .dex-btn, .guide-tabs button, .dex-link, .runs-drawer-toggle, .theme-switch, .zoom-btn, #zoom-reset-btn, #sidebar-toggle.collapsed { min-height: 2.75rem; }
   .theme-switch span { line-height: 2.25rem; } .zoom-btn { min-width: 2.75rem; }
 }
@@ -779,6 +804,12 @@ body.gated .layout, body.gated .admin-page, body.gated .hof-page { visibility: h
 @media (max-width: 400px) {
   .header-right .dex-btn, .theme-switch span { padding: 0 var(--s2); }
   #sidebar-toggle.collapsed { padding: 0 var(--s3); }
+}
+
+/* The smallest phones: the theme switch shows only the theme in use, so Runs and Calc fit beside each other */
+@media (max-width: 359px) {
+  :root:not([data-theme="dark"]) .theme-switch span:last-child, :root[data-theme="dark"] .theme-switch span:first-child { display: none; }
+  .theme-switch { margin-left: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }

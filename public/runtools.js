@@ -40,7 +40,17 @@ function bossKey(bosses, index) {
   const n  = bosses.slice(0, index).filter(b => id(b) === id(bosses[index])).length;
   return id(bosses[index]) + (n ? `|${n + 1}` : '');
 }
-const beatenIndex = bosses => (currentRun && currentRun.beaten ? bosses.findIndex((b, i) => bossKey(bosses, i) === currentRun.beaten) : -1);
+function beatenIndex(bosses) {
+  const mark = currentRun && currentRun.beaten;
+  if (!mark) return -1;
+  const exact = bosses.findIndex((b, i) => bossKey(bosses, i) === mark);
+  if (exact >= 0) return exact;
+  // Older marks: the fight's place, or who holds the post, has since been corrected in the game data
+  const [name, title] = mark.split('|');
+  const same = bosses.findIndex(b => b.name === name && b.title === title);
+  if (same >= 0 || !/^(Gym Leader \d+|Elite Four \d+|Champion)$/.test(title)) return same;
+  return bosses.findIndex(b => b.title === title && !b.postgame);
+}
 const gymNo    = b => { const m = /^Gym Leader (\d+)$/.exec(b.title); return m && !b.postgame ? Number(m[1]) : 0; };
 // Elite Four members also turn up elsewhere in Renegade Platinum (Aaron and Flint), so the place has to match too
 const isLeague = b => /^(Elite Four( \d+)?|Champion)$/.test(b.title) && !b.postgame && (!b.teams || b.location.startsWith('Pokémon League'));

@@ -64,3 +64,32 @@ Sources:
 `bw_verify.js` checks the hand-written Black and White entries. Its header says where the two sources come from.
 
     node tools/bosses/bw_verify.js <folder of PokeAPI CSVs> <bw.js>
+
+`b2w2_verify.js` does the same for Black 2 and White 2, with `bw2.js` from the same place:
+
+    node tools/bosses/b2w2_verify.js <folder of PokeAPI CSVs> <bw2.js>
+
+## Gen 3
+
+`gen3_verify.js` checks Ruby, Sapphire, Emerald, FireRed and LeafGreen against the pret decompilations and PokeAPI.
+
+    node tools/bosses/gen3_verify.js <folder of PokeAPI CSVs> <folder holding pokeruby, pokeemerald, pokefirered>
+
+## Blaze Black, Volt White, Sacred Gold and Storm Silver
+
+Drayano's documents come from the wikis in github.com/zhenga8533-archive, the game files (`bb.js`, `sgss.js`) from
+`backups/` in github.com/hzla/Dynamic-Calc-decomps. The Sacred Gold trainer list is player-made, not Drayano's.
+
+    python -X utf8 -I tools/bosses/bb_build.py <bbvw wiki> bb.js
+    node tools/bosses/bb_verify.js <bbvw wiki> bb.js
+    python -X utf8 -I tools/bosses/sg_build.py <sgss wiki> sgss.js
+    node tools/bosses/sg_verify.js <sgss wiki> sgss.js
+    node tools/bosses/drayano_types.js <sgss wiki> <bbvw wiki>    # changed types
+
+## Insurgence
+
+`insurgence_build.js` writes the three `public/*-insurgence.js` files. Its header lists the sources and how to fetch them.
+
+    node tools/bosses/insurgence_build.js <folder>
+    node tools/bosses/insurgence_verify.js <folder>
+    node tools/dex/build.js

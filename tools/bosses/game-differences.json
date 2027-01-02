@@ -91,5 +91,3291 @@
   "1344": "ability Adaptability",
   "1424": "ability Sand Veil",
   "1425": "ability Solid Rock"
+ },
+ "renplat_rows": {
+  "24": [
+   {
+    "species": "Chimchar",
+    "level": 5,
+    "ability": "Iron Fist",
+    "nature": "Timid",
+    "held": null,
+    "moves": [
+     "Scratch",
+     "Leer"
+    ],
+    "form": null
+   }
+  ],
+  "25": [
+   {
+    "species": "Piplup",
+    "level": 5,
+    "ability": "Torrent",
+    "nature": "Naive",
+    "held": null,
+    "moves": [
+     "Pound",
+     "Growl"
+    ],
+    "form": null
+   }
+  ],
+  "26": [
+   {
+    "species": "Turtwig",
+    "level": 5,
+    "ability": "Overgrow",
+    "nature": "Serious",
+    "held": null,
+    "moves": [
+     "Tackle",
+     "Withdraw"
+    ],
+    "form": null
+   }
+  ],
+  "30": [
+   {
+    "species": "Piplup",
+    "level": 9,
+    "ability": "Torrent",
+    "nature": "Lax",
+    "held": null,
+    "moves": [
+     "Pound",
+     "Growl",
+     "Bubble",
+     "Water Sport"
+    ],
+    "form": null
+   }
+  ],
+  "31": [
+   {
+    "species": "Turtwig",
+    "level": 9,
+    "ability": "Overgrow",
+    "nature": "Careful",
+    "held": null,
+    "moves": [
+     "Tackle",
+     "Withdraw",
+     "Absorb",
+     "Razor Leaf"
+    ],
+    "form": null
+   }
+  ],
+  "32": [
+   {
+    "species": "Chimchar",
+    "level": 9,
+    "ability": "Iron Fist",
+    "nature": "Docile",
+    "held": null,
+    "moves": [
+     "Scratch",
+     "Leer",
+     "Ember",
+     "Taunt"
+    ],
+    "form": null
+   }
+  ],
+  "33": [
+   {
+    "species": "Piplup",
+    "level": 9,
+    "ability": "Torrent",
+    "nature": "Lax",
+    "held": null,
+    "moves": [
+     "Pound",
+     "Growl",
+     "Bubble",
+     "Water Sport"
+    ],
+    "form": null
+   }
+  ],
+  "34": [
+   {
+    "species": "Turtwig",
+    "level": 9,
+    "ability": "Overgrow",
+    "nature": "Naughty",
+    "held": null,
+    "moves": [
+     "Tackle",
+     "Withdraw",
+     "Absorb",
+     "Razor Leaf"
+    ],
+    "form": null
+   }
+  ],
+  "35": [
+   {
+    "species": "Chimchar",
+    "level": 9,
+    "ability": "Iron Fist",
+    "nature": "Adamant",
+    "held": null,
+    "moves": [
+     "Scratch",
+     "Leer",
+     "Ember",
+     "Taunt"
+    ],
+    "form": null
+   }
+  ],
+  "63": [
+   {
+    "species": "Starly",
+    "level": 10,
+    "ability": "Reckless",
+    "nature": "Gentle",
+    "held": null,
+    "moves": [
+     "Wing Attack",
+     "Quick Attack",
+     "Growl"
+    ],
+    "form": null
+   },
+   {
+    "species": "Munchlax",
+    "level": 10,
+    "ability": "Thick Fat",
+    "nature": "Docile",
+    "held": null,
+    "moves": [
+     "Metronome",
+     "Tackle",
+     "Amnesia",
+     "Rock Tomb"
+    ],
+    "form": null
+   },
+   {
+    "species": "Turtwig",
+    "level": 11,
+    "ability": "Overgrow",
+    "nature": "Rash",
+    "held": "Oran Berry",
+    "moves": [
+     "Razor Leaf",
+     "Curse",
+     "Tackle"
+    ],
+    "form": null
+   }
+  ],
+  "64": [
+   {
+    "species": "Starly",
+    "level": 10,
+    "ability": "Reckless",
+    "nature": "Docile",
+    "held": null,
+    "moves": [
+     "Wing Attack",
+     "Quick Attack",
+     "Growl"
+    ],
+    "form": null
+   },
+   {
+    "species": "Munchlax",
+    "level": 10,
+    "ability": "Thick Fat",
+    "nature": "Mild",
+    "held": null,
+    "moves": [
+     "Metronome",
+     "Tackle",
+     "Amnesia",
+     "Rock Tomb"
+    ],
+    "form": null
+   },
+   {
+    "species": "Chimchar",
+    "level": 11,
+    "ability": "Iron Fist",
+    "nature": "Quiet",
+    "held": "Oran Berry",
+    "moves": [
+     "Fury Swipes",
+     "Ember",
+     "Taunt"
+    ],
+    "form": null
+   }
+  ],
+  "65": [
+   {
+    "species": "Starly",
+    "level": 10,
+    "ability": "Reckless",
+    "nature": "Hardy",
+    "held": null,
+    "moves": [
+     "Wing Attack",
+     "Quick Attack",
+     "Growl"
+    ],
+    "form": null
+   },
+   {
+    "species": "Munchlax",
+    "level": 10,
+    "ability": "Thick Fat",
+    "nature": "Mild",
+    "held": null,
+    "moves": [
+     "Metronome",
+     "Tackle",
+     "Amnesia",
+     "Rock Tomb"
+    ],
+    "form": null
+   },
+   {
+    "species": "Piplup",
+    "level": 11,
+    "ability": "Torrent",
+    "nature": "Gentle",
+    "held": "Oran Berry",
+    "moves": [
+     "Water Pulse",
+     "Peck",
+     "Pound"
+    ],
+    "form": null
+   }
+  ],
+  "123": [
+   {
+    "species": "Clefairy",
+    "level": 13,
+    "ability": "Cute Charm",
+    "nature": "Modest",
+    "held": null,
+    "moves": [
+     "Disarming Voice",
+     "Magical Leaf",
+     "Sing",
+     "Sweet Kiss"
+    ],
+    "form": null
+   },
+   {
+    "species": "Piplup",
+    "level": 14,
+    "ability": "Torrent",
+    "nature": "Calm",
+    "held": null,
+    "moves": [
+     "Bubble Beam",
+     "Water Sport",
+     "Growl",
+     "Peck"
+    ],
+    "form": null
+   }
+  ],
+  "124": [
+   {
+    "species": "Clefairy",
+    "level": 13,
+    "ability": "Cute Charm",
+    "nature": "Adamant",
+    "held": null,
+    "moves": [
+     "Disarming Voice",
+     "Magical Leaf",
+     "Sing",
+     "Sweet Kiss"
+    ],
+    "form": null
+   },
+   {
+    "species": "Turtwig",
+    "level": 14,
+    "ability": "Overgrow",
+    "nature": "Sassy",
+    "held": null,
+    "moves": [
+     "Bullet Seed",
+     "Curse",
+     "Withdraw",
+     "Tackle"
+    ],
+    "form": null
+   }
+  ],
+  "125": [
+   {
+    "species": "Clefairy",
+    "level": 13,
+    "ability": "Cute Charm",
+    "nature": "Lax",
+    "held": null,
+    "moves": [
+     "Disarming Voice",
+     "Magical Leaf",
+     "Sing",
+     "Sweet Kiss"
+    ],
+    "form": null
+   },
+   {
+    "species": "Chimchar",
+    "level": 14,
+    "ability": "Iron Fist",
+    "nature": "Gentle",
+    "held": null,
+    "moves": [
+     "Flame Wheel",
+     "Taunt",
+     "Leer",
+     "Scratch"
+    ],
+    "form": null
+   }
+  ],
+  "126": [
+   {
+    "species": "Snubbull",
+    "level": 13,
+    "ability": "Intimidate",
+    "nature": "Mild",
+    "held": null,
+    "moves": [
+     "Bite",
+     "Fire Fang",
+     "Thunder Fang",
+     "Ice Fang"
+    ],
+    "form": null
+   },
+   {
+    "species": "Piplup",
+    "level": 14,
+    "ability": "Torrent",
+    "nature": "Rash",
+    "held": null,
+    "moves": [
+     "Bubble Beam",
+     "Water Sport",
+     "Growl",
+     "Peck"
+    ],
+    "form": null
+   }
+  ],
+  "127": [
+   {
+    "species": "Snubbull",
+    "level": 13,
+    "ability": "Intimidate",
+    "nature": "Bold",
+    "held": null,
+    "moves": [
+     "Bite",
+     "Fire Fang",
+     "Thunder Fang",
+     "Ice Fang"
+    ],
+    "form": null
+   },
+   {
+    "species": "Turtwig",
+    "level": 14,
+    "ability": "Overgrow",
+    "nature": "Quiet",
+    "held": null,
+    "moves": [
+     "Bullet Seed",
+     "Curse",
+     "Withdraw",
+     "Tackle"
+    ],
+    "form": null
+   }
+  ],
+  "128": [
+   {
+    "species": "Snubbull",
+    "level": 13,
+    "ability": "Intimidate",
+    "nature": "Careful",
+    "held": null,
+    "moves": [
+     "Bite",
+     "Fire Fang",
+     "Thunder Fang",
+     "Ice Fang"
+    ],
+    "form": null
+   },
+   {
+    "species": "Chimchar",
+    "level": 14,
+    "ability": "Iron Fist",
+    "nature": "Timid",
+    "held": null,
+    "moves": [
+     "Flame Wheel",
+     "Taunt",
+     "Leer",
+     "Scratch"
+    ],
+    "form": null
+   }
+  ],
+  "1000": [
+   {
+    "species": "Staraptor",
+    "level": 58,
+    "ability": "Reckless",
+    "nature": "Lonely",
+    "held": "Sharp Beak",
+    "moves": [
+     "Double-Edge",
+     "Brave Bird",
+     "Close Combat",
+     "U-turn"
+    ],
+    "form": null
+   },
+   {
+    "species": "Heracross",
+    "level": 58,
+    "ability": "Guts",
+    "nature": "Rash",
+    "held": "Muscle Band",
+    "moves": [
+     "Megahorn",
+     "Close Combat",
+     "Rock Blast",
+     "Bullet Seed"
+    ],
+    "form": null
+   },
+   {
+    "species": "Snorlax",
+    "level": 58,
+    "ability": "Thick Fat",
+    "nature": "Jolly",
+    "held": "Leftovers",
+    "moves": [
+     "Body Slam",
+     "Crunch",
+     "Zen Headbutt",
+     "Slack Off"
+    ],
+    "form": null
+   },
+   {
+    "species": "Azumarill",
+    "level": 58,
+    "ability": "Huge Power",
+    "nature": "Hasty",
+    "held": "Life Orb",
+    "moves": [
+     "Aqua Tail",
+     "Play Rough",
+     "Superpower",
+     "Aqua Ring"
+    ],
+    "form": null
+   },
+   {
+    "species": "Arcanine",
+    "level": 58,
+    "ability": "Intimidate",
+    "nature": "Mild",
+    "held": "Expert Belt",
+    "moves": [
+     "Flare Blitz",
+     "Wild Charge",
+     "Close Combat",
+     "Crunch"
+    ],
+    "form": null
+   },
+   {
+    "species": "Torterra",
+    "level": 59,
+    "ability": "Overgrow",
+    "nature": "Quirky",
+    "held": "Sitrus Berry",
+    "moves": [
+     "Wood Hammer",
+     "Earthquake",
+     "Crunch",
+     "Stone Edge"
+    ],
+    "form": null
+   }
+  ],
+  "1001": [
+   {
+    "species": "Staraptor",
+    "level": 58,
+    "ability": "Reckless",
+    "nature": "Lonely",
+    "held": "Sharp Beak",
+    "moves": [
+     "Double-Edge",
+     "Brave Bird",
+     "Close Combat",
+     "U-turn"
+    ],
+    "form": null
+   },
+   {
+    "species": "Heracross",
+    "level": 58,
+    "ability": "Guts",
+    "nature": "Hardy",
+    "held": "Muscle Band",
+    "moves": [
+     "Megahorn",
+     "Close Combat",
+     "Rock Blast",
+     "Bullet Seed"
+    ],
+    "form": null
+   },
+   {
+    "species": "Snorlax",
+    "level": 58,
+    "ability": "Thick Fat",
+    "nature": "Jolly",
+    "held": "Leftovers",
+    "moves": [
+     "Body Slam",
+     "Crunch",
+     "Zen Headbutt",
+     "Slack Off"
+    ],
+    "form": null
+   },
+   {
+    "species": "Azumarill",
+    "level": 58,
+    "ability": "Huge Power",
+    "nature": "Hasty",
+    "held": "Life Orb",
+    "moves": [
+     "Aqua Tail",
+     "Play Rough",
+     "Superpower",
+     "Aqua Ring"
+    ],
+    "form": null
+   },
+   {
+    "species": "Breloom",
+    "level": 58,
+    "ability": "Technician",
+    "nature": "Hardy",
+    "held": "Focus Sash",
+    "moves": [
+     "Bullet Seed",
+     "Force Palm",
+     "Rock Tomb",
+     "Spore"
+    ],
+    "form": null
+   },
+   {
+    "species": "Infernape",
+    "level": 59,
+    "ability": "Iron Fist",
+    "nature": "Adamant",
+    "held": "Sitrus Berry",
+    "moves": [
+     "Flare Blitz",
+     "Close Combat",
+     "Thunder Punch",
+     "Stone Edge"
+    ],
+    "form": null
+   }
+  ],
+  "1002": [
+   {
+    "species": "Staraptor",
+    "level": 58,
+    "ability": "Reckless",
+    "nature": "Calm",
+    "held": "Sharp Beak",
+    "moves": [
+     "Double-Edge",
+     "Brave Bird",
+     "Close Combat",
+     "U-turn"
+    ],
+    "form": null
+   },
+   {
+    "species": "Heracross",
+    "level": 58,
+    "ability": "Guts",
+    "nature": "Rash",
+    "held": "Muscle Band",
+    "moves": [
+     "Megahorn",
+     "Close Combat",
+     "Rock Blast",
+     "Bullet Seed"
+    ],
+    "form": null
+   },
+   {
+    "species": "Snorlax",
+    "level": 58,
+    "ability": "Thick Fat",
+    "nature": "Relaxed",
+    "held": "Leftovers",
+    "moves": [
+     "Body Slam",
+     "Crunch",
+     "Zen Headbutt",
+     "Slack Off"
+    ],
+    "form": null
+   },
+   {
+    "species": "Breloom",
+    "level": 58,
+    "ability": "Technician",
+    "nature": "Mild",
+    "held": "Focus Sash",
+    "moves": [
+     "Bullet Seed",
+     "Force Palm",
+     "Rock Tomb",
+     "Spore"
+    ],
+    "form": null
+   },
+   {
+    "species": "Arcanine",
+    "level": 58,
+    "ability": "Intimidate",
+    "nature": "Timid",
+    "held": "Expert Belt",
+    "moves": [
+     "Flare Blitz",
+     "Wild Charge",
+     "Close Combat",
+     "Crunch"
+    ],
+    "form": null
+   },
+   {
+    "species": "Empoleon",
+    "level": 59,
+    "ability": "Torrent",
+    "nature": "Relaxed",
+    "held": "Sitrus Berry",
+    "moves": [
+     "Hydro Pump",
+     "Flash Cannon",
+     "Ice Beam",
+     "Grass Knot"
+    ],
+    "form": null
+   }
+  ],
+  "1453": [
+   {
+    "species": "Raichu",
+    "level": 74,
+    "ability": "Static",
+    "nature": "Quirky",
+    "held": "Wide Lens",
+    "moves": [
+     "Thunder",
+     "Focus Blast",
+     "Grass Knot",
+     "Protect"
+    ],
+    "form": null
+   },
+   {
+    "species": "Jolteon",
+    "level": 74,
+    "ability": "Volt Absorb",
+    "nature": "Mild",
+    "held": "Wise Glasses",
+    "moves": [
+     "Thunderbolt",
+     "Extrasensory",
+     "Grass Knot",
+     "Protect"
+    ],
+    "form": null
+   },
+   {
+    "species": "Electivire",
+    "level": 75,
+    "ability": "Motor Drive",
+    "nature": "Quiet",
+    "held": "Sitrus Berry",
+    "moves": [
+     "Wild Charge",
+     "Ice Punch",
+     "Close Combat",
+     "Protect"
+    ],
+    "form": null
+   }
+  ],
+  "1454": [
+   {
+    "species": "Arcanine",
+    "level": 74,
+    "ability": "Intimidate",
+    "nature": "Mild",
+    "held": "Shell Bell",
+    "moves": [
+     "Flare Blitz",
+     "Close Combat",
+     "Wild Charge",
+     "Protect"
+    ],
+    "form": null
+   },
+   {
+    "species": "Flareon",
+    "level": 74,
+    "ability": "Flash Fire",
+    "nature": "Relaxed",
+    "held": "Muscle Band",
+    "moves": [
+     "Flare Blitz",
+     "Close Combat",
+     "Play Rough",
+     "Protect"
+    ],
+    "form": null
+   },
+   {
+    "species": "Magmortar",
+    "level": 75,
+    "ability": "Flame Body",
+    "nature": "Rash",
+    "held": "Sitrus Berry",
+    "moves": [
+     "Fire Blast",
+     "Thunderbolt",
+     "Aura Sphere",
+     "Protect"
+    ],
+    "form": null
+   }
+  ],
+  "1455": [
+   {
+    "species": "Staraptor",
+    "level": 74,
+    "ability": "Reckless",
+    "nature": "Lax",
+    "held": null,
+    "moves": [
+     "Double-Edge",
+     "Brave Bird",
+     "Close Combat",
+     "U-turn"
+    ],
+    "form": null
+   },
+   {
+    "species": "Heracross",
+    "level": 74,
+    "ability": "Guts",
+    "nature": "Brave",
+    "held": null,
+    "moves": [
+     "Megahorn",
+     "Close Combat",
+     "Stone Edge",
+     "Protect"
+    ],
+    "form": null
+   },
+   {
+    "species": "Snorlax",
+    "level": 74,
+    "ability": "Thick Fat",
+    "nature": "Gentle",
+    "held": null,
+    "moves": [
+     "Body Slam",
+     "Earthquake",
+     "Curse",
+     "Slack Off"
+    ],
+    "form": null
+   },
+   {
+    "species": "Azumarill",
+    "level": 74,
+    "ability": "Huge Power",
+    "nature": "Rash",
+    "held": null,
+    "moves": [
+     "Aqua Tail",
+     "Play Rough",
+     "Ice Punch",
+     "Aqua Jet"
+    ],
+    "form": null
+   },
+   {
+    "species": "Arcanine",
+    "level": 74,
+    "ability": "Intimidate",
+    "nature": "Quirky",
+    "held": null,
+    "moves": [
+     "Flare Blitz",
+     "Close Combat",
+     "Wild Charge",
+     "Crunch"
+    ],
+    "form": null
+   },
+   {
+    "species": "Torterra",
+    "level": 75,
+    "ability": "Overgrow",
+    "nature": "Relaxed",
+    "held": null,
+    "moves": [
+     "Wood Hammer",
+     "Earthquake",
+     "Stone Edge",
+     "Crunch"
+    ],
+    "form": null
+   }
+  ],
+  "1456": [
+   {
+    "species": "Staraptor",
+    "level": 74,
+    "ability": "Reckless",
+    "nature": "Rash",
+    "held": null,
+    "moves": [
+     "Double-Edge",
+     "Brave Bird",
+     "Close Combat",
+     "U-turn"
+    ],
+    "form": null
+   },
+   {
+    "species": "Heracross",
+    "level": 74,
+    "ability": "Guts",
+    "nature": "Gentle",
+    "held": null,
+    "moves": [
+     "Megahorn",
+     "Close Combat",
+     "Stone Edge",
+     "Protect"
+    ],
+    "form": null
+   },
+   {
+    "species": "Snorlax",
+    "level": 74,
+    "ability": "Thick Fat",
+    "nature": "Modest",
+    "held": null,
+    "moves": [
+     "Body Slam",
+     "Earthquake",
+     "Curse",
+     "Slack Off"
+    ],
+    "form": null
+   },
+   {
+    "species": "Azumarill",
+    "level": 74,
+    "ability": "Huge Power",
+    "nature": "Naughty",
+    "held": null,
+    "moves": [
+     "Aqua Tail",
+     "Play Rough",
+     "Ice Punch",
+     "Aqua Jet"
+    ],
+    "form": null
+   },
+   {
+    "species": "Breloom",
+    "level": 74,
+    "ability": "Technician",
+    "nature": "Bashful",
+    "held": null,
+    "moves": [
+     "Bullet Seed",
+     "Force Palm",
+     "Stone Edge",
+     "Spore"
+    ],
+    "form": null
+   },
+   {
+    "species": "Infernape",
+    "level": 75,
+    "ability": "Iron Fist",
+    "nature": "Bold",
+    "held": null,
+    "moves": [
+     "Flare Blitz",
+     "Close Combat",
+     "Stone Edge",
+     "Grass Knot"
+    ],
+    "form": null
+   }
+  ],
+  "1457": [
+   {
+    "species": "Staraptor",
+    "level": 74,
+    "ability": "Reckless",
+    "nature": "Jolly",
+    "held": null,
+    "moves": [
+     "Double-Edge",
+     "Brave Bird",
+     "Close Combat",
+     "U-turn"
+    ],
+    "form": null
+   },
+   {
+    "species": "Heracross",
+    "level": 74,
+    "ability": "Guts",
+    "nature": "Serious",
+    "held": null,
+    "moves": [
+     "Megahorn",
+     "Close Combat",
+     "Stone Edge",
+     "Protect"
+    ],
+    "form": null
+   },
+   {
+    "species": "Snorlax",
+    "level": 74,
+    "ability": "Thick Fat",
+    "nature": "Lax",
+    "held": null,
+    "moves": [
+     "Body Slam",
+     "Earthquake",
+     "Curse",
+     "Slack Off"
+    ],
+    "form": null
+   },
+   {
+    "species": "Breloom",
+    "level": 74,
+    "ability": "Technician",
+    "nature": "Bashful",
+    "held": null,
+    "moves": [
+     "Bullet Seed",
+     "Force Palm",
+     "Stone Edge",
+     "Spore"
+    ],
+    "form": null
+   },
+   {
+    "species": "Arcanine",
+    "level": 74,
+    "ability": "Intimidate",
+    "nature": "Adamant",
+    "held": null,
+    "moves": [
+     "Flare Blitz",
+     "Wild Charge",
+     "Close Combat",
+     "Crunch"
+    ],
+    "form": null
+   },
+   {
+    "species": "Empoleon",
+    "level": 75,
+    "ability": "Torrent",
+    "nature": "Lax",
+    "held": null,
+    "moves": [
+     "Hydro Pump",
+     "Flash Cannon",
+     "Grass Knot",
+     "Blizzard"
+    ],
+    "form": null
+   }
+  ],
+  "1642": [
+   {
+    "species": "Sudowoodo",
+    "level": 81,
+    "ability": "Rock Head",
+    "nature": "Serious",
+    "held": "Sitrus Berry",
+    "moves": [
+     "Stone Edge",
+     "Hammer Arm",
+     "Wood Hammer",
+     "Sucker Punch"
+    ],
+    "form": null
+   },
+   {
+    "species": "Probopass",
+    "level": 81,
+    "ability": "Sturdy",
+    "nature": "Naughty",
+    "held": "Leftovers",
+    "moves": [
+     "Earth Power",
+     "Power Gem",
+     "Thunderbolt",
+     "Thunder Wave"
+    ],
+    "form": null
+   },
+   {
+    "species": "Golem",
+    "level": 81,
+    "ability": "Rock Head",
+    "nature": "Quiet",
+    "held": "Focus Sash",
+    "moves": [
+     "Earthquake",
+     "Stone Edge",
+     "Fire Punch",
+     "Thunder Punch"
+    ],
+    "form": null
+   },
+   {
+    "species": "Aerodactyl",
+    "level": 81,
+    "ability": "Rock Head",
+    "nature": "Docile",
+    "held": "Life Orb",
+    "moves": [
+     "Brave Bird",
+     "Earthquake",
+     "Stone Edge",
+     "Crunch"
+    ],
+    "form": null
+   },
+   {
+    "species": "Tyranitar",
+    "level": 81,
+    "ability": "Sand Stream",
+    "nature": "Docile",
+    "held": "Life Orb",
+    "moves": [
+     "Crunch",
+     "Stone Edge",
+     "Fire Punch",
+     "Dragon Dance"
+    ],
+    "form": null
+   },
+   {
+    "species": "Rampardos",
+    "level": 82,
+    "ability": "Rock Head",
+    "nature": "Modest",
+    "held": "Choice Scarf",
+    "moves": [
+     "Head Smash",
+     "Zen Headbutt",
+     "Superpower",
+     "Fire Punch"
+    ],
+    "form": null
+   }
+  ],
+  "1643": [
+   {
+    "species": "Cherrim",
+    "level": 81,
+    "ability": "Flower Gift",
+    "nature": "Quirky",
+    "held": "Heat Rock",
+    "moves": [
+     "Sunny Day",
+     "Solar Beam",
+     "Weather Ball",
+     "Morning Sun"
+    ],
+    "form": null
+   },
+   {
+    "species": "Tangrowth",
+    "level": 81,
+    "ability": "Chlorophyll",
+    "nature": "Careful",
+    "held": "Leftovers",
+    "moves": [
+     "Sleep Powder",
+     "Power Whip",
+     "Earthquake",
+     "Poison Jab"
+    ],
+    "form": null
+   },
+   {
+    "species": "Bellossom",
+    "level": 81,
+    "ability": "Chlorophyll",
+    "nature": "Docile",
+    "held": "Wise Glasses",
+    "moves": [
+     "Petal Dance",
+     "Earth Power",
+     "Moonblast",
+     "Sleep Powder"
+    ],
+    "form": null
+   },
+   {
+    "species": "Torterra",
+    "level": 81,
+    "ability": "Overgrow",
+    "nature": "Lonely",
+    "held": "Choice Band",
+    "moves": [
+     "Wood Hammer",
+     "Earthquake",
+     "Stone Edge",
+     "Iron Head"
+    ],
+    "form": null
+   },
+   {
+    "species": "Breloom",
+    "level": 81,
+    "ability": "Technician",
+    "nature": "Hasty",
+    "held": "Focus Sash",
+    "moves": [
+     "Mach Punch",
+     "Seed Bomb",
+     "Spore",
+     "Thunder Punch"
+    ],
+    "form": null
+   },
+   {
+    "species": "Roserade",
+    "level": 82,
+    "ability": "Technician",
+    "nature": "Naughty",
+    "held": "Life Orb",
+    "moves": [
+     "Giga Drain",
+     "Sludge Bomb",
+     "Sleep Powder",
+     "Dazzling Gleam"
+    ],
+    "form": null
+   }
+  ],
+  "1644": [
+   {
+    "species": "Drifblim",
+    "level": 81,
+    "ability": "Unburden",
+    "nature": "Hardy",
+    "held": "Petaya Berry",
+    "moves": [
+     "Shadow Ball",
+     "Air Slash",
+     "Thunderbolt",
+     "Substitute"
+    ],
+    "form": null
+   },
+   {
+    "species": "Dusknoir",
+    "level": 81,
+    "ability": "Iron Fist",
+    "nature": "Gentle",
+    "held": "Muscle Band",
+    "moves": [
+     "Shadow Punch",
+     "Thunder Punch",
+     "Fire Punch",
+     "Ice Punch"
+    ],
+    "form": null
+   },
+   {
+    "species": "Banette",
+    "level": 81,
+    "ability": "Insomnia",
+    "nature": "Rash",
+    "held": "Bright Powder",
+    "moves": [
+     "Shadow Claw",
+     "Sucker Punch",
+     "Gunk Shot",
+     "Destiny Bond"
+    ],
+    "form": null
+   },
+   {
+    "species": "Spiritomb",
+    "level": 81,
+    "ability": "Pressure",
+    "nature": "Sassy",
+    "held": "Leftovers",
+    "moves": [
+     "Will-O-Wisp",
+     "Protect",
+     "Dark Pulse",
+     "Rest"
+    ],
+    "form": null
+   },
+   {
+    "species": "Gengar",
+    "level": 81,
+    "ability": "Levitate",
+    "nature": "Naive",
+    "held": "Wise Glasses",
+    "moves": [
+     "Shadow Ball",
+     "Giga Drain",
+     "Focus Blast",
+     "Thunderbolt"
+    ],
+    "form": null
+   },
+   {
+    "species": "Mismagius",
+    "level": 82,
+    "ability": "Levitate",
+    "nature": "Brave",
+    "held": "Focus Sash",
+    "moves": [
+     "Moonblast",
+     "Shadow Ball",
+     "Thunderbolt",
+     "Nasty Plot"
+    ],
+    "form": null
+   }
+  ],
+  "1645": [
+   {
+    "species": "Medicham",
+    "level": 82,
+    "ability": "Pure Power",
+    "nature": "Calm",
+    "held": "Expert Belt",
+    "moves": [
+     "Zen Headbutt",
+     "High Jump Kick",
+     "Ice Punch",
+     "Thunder Punch"
+    ],
+    "form": null
+   },
+   {
+    "species": "Machamp",
+    "level": 82,
+    "ability": "Guts",
+    "nature": "Rash",
+    "held": "Flame Orb",
+    "moves": [
+     "Protect",
+     "Cross Chop",
+     "Counter",
+     "Stone Edge"
+    ],
+    "form": null
+   },
+   {
+    "species": "Infernape",
+    "level": 82,
+    "ability": "Iron Fist",
+    "nature": "Naive",
+    "held": "White Herb",
+    "moves": [
+     "Overheat",
+     "Close Combat",
+     "Mach Punch",
+     "Thunder Punch"
+    ],
+    "form": null
+   },
+   {
+    "species": "Toxicroak",
+    "level": 82,
+    "ability": "Dry Skin",
+    "nature": "Careful",
+    "held": "Poison Barb",
+    "moves": [
+     "Gunk Shot",
+     "Drain Punch",
+     "Ice Punch",
+     "Sucker Punch"
+    ],
+    "form": null
+   },
+   {
+    "species": "Gallade",
+    "level": 82,
+    "ability": "Steadfast",
+    "nature": "Bold",
+    "held": "Scope Lens",
+    "moves": [
+     "Swords Dance",
+     "Close Combat",
+     "Psycho Cut",
+     "Leaf Blade"
+    ],
+    "form": null
+   },
+   {
+    "species": "Lucario",
+    "level": 83,
+    "ability": "Adaptability",
+    "nature": "Jolly",
+    "held": "Sitrus Berry",
+    "moves": [
+     "Close Combat",
+     "Meteor Mash",
+     "Bone Rush",
+     "Extreme Speed"
+    ],
+    "form": null
+   }
+  ],
+  "1646": [
+   {
+    "species": "Quagsire",
+    "level": 81,
+    "ability": "Water Absorb",
+    "nature": "Sassy",
+    "held": "Damp Rock",
+    "moves": [
+     "Rain Dance",
+     "Earthquake",
+     "Aqua Tail",
+     "Recover"
+    ],
+    "form": null
+   },
+   {
+    "species": "Gyarados",
+    "level": 81,
+    "ability": "Intimidate",
+    "nature": "Lax",
+    "held": "Focus Sash",
+    "moves": [
+     "Aqua Tail",
+     "Dragon Dance",
+     "Outrage",
+     "Earthquake"
+    ],
+    "form": null
+   },
+   {
+    "species": "Poliwrath",
+    "level": 81,
+    "ability": "Water Absorb",
+    "nature": "Quirky",
+    "held": "Leftovers",
+    "moves": [
+     "Substitute",
+     "Focus Punch",
+     "Waterfall",
+     "Ice Punch"
+    ],
+    "form": null
+   },
+   {
+    "species": "Ludicolo",
+    "level": 81,
+    "ability": "Swift Swim",
+    "nature": "Quiet",
+    "held": "Mystic Water",
+    "moves": [
+     "Hydro Pump",
+     "Ice Beam",
+     "Energy Ball",
+     "Rain Dance"
+    ],
+    "form": null
+   },
+   {
+    "species": "Sharpedo",
+    "level": 81,
+    "ability": "Speed Boost",
+    "nature": "Lonely",
+    "held": "Focus Sash",
+    "moves": [
+     "Waterfall",
+     "Crunch",
+     "Ice Fang",
+     "Zen Headbutt"
+    ],
+    "form": null
+   },
+   {
+    "species": "Floatzel",
+    "level": 82,
+    "ability": "Swift Swim",
+    "nature": "Relaxed",
+    "held": "Choice Band",
+    "moves": [
+     "Aqua Tail",
+     "Crunch",
+     "Ice Punch",
+     "Low Kick"
+    ],
+    "form": null
+   }
+  ],
+  "1647": [
+   {
+    "species": "Bronzong",
+    "level": 81,
+    "ability": "Levitate",
+    "nature": "Naive",
+    "held": "Leftovers",
+    "moves": [
+     "Toxic",
+     "Protect",
+     "Gyro Ball",
+     "Zen Headbutt"
+    ],
+    "form": null
+   },
+   {
+    "species": "Magnezone",
+    "level": 81,
+    "ability": "Magnet Pull",
+    "nature": "Relaxed",
+    "held": "Wise Glasses",
+    "moves": [
+     "Thunderbolt",
+     "Flash Cannon",
+     "Bug Buzz",
+     "Light Screen"
+    ],
+    "form": null
+   },
+   {
+    "species": "Steelix",
+    "level": 81,
+    "ability": "Rock Head",
+    "nature": "Jolly",
+    "held": "Sitrus Berry",
+    "moves": [
+     "Earthquake",
+     "Iron Tail",
+     "Stone Edge",
+     "Fire Fang"
+    ],
+    "form": null
+   },
+   {
+    "species": "Forretress",
+    "level": 81,
+    "ability": "Sturdy",
+    "nature": "Naive",
+    "held": "Muscle Band",
+    "moves": [
+     "Power Trick",
+     "Drill Run",
+     "Gyro Ball",
+     "Explosion"
+    ],
+    "form": null
+   },
+   {
+    "species": "Aggron",
+    "level": 81,
+    "ability": "Rock Head",
+    "nature": "Serious",
+    "held": "Hard Stone",
+    "moves": [
+     "Head Smash",
+     "Dragon Rush",
+     "Earthquake",
+     "Iron Tail"
+    ],
+    "form": null
+   },
+   {
+    "species": "Bastiodon",
+    "level": 82,
+    "ability": "Soundproof",
+    "nature": "Quirky",
+    "held": "Focus Sash",
+    "moves": [
+     "Metal Burst",
+     "Fissure",
+     "Stone Edge",
+     "Iron Tail"
+    ],
+    "form": null
+   }
+  ],
+  "1648": [
+   {
+    "species": "Abomasnow",
+    "level": 81,
+    "ability": "Snow Warning",
+    "nature": "Gentle",
+    "held": "Leftovers",
+    "moves": [
+     "Protect",
+     "Blizzard",
+     "Leech Seed",
+     "Swagger"
+    ],
+    "form": null
+   },
+   {
+    "species": "Weavile",
+    "level": 81,
+    "ability": "Technician",
+    "nature": "Docile",
+    "held": "Bright Powder",
+    "moves": [
+     "Night Slash",
+     "Icicle Crash",
+     "Low Kick",
+     "Aerial Ace"
+    ],
+    "form": null
+   },
+   {
+    "species": "Glaceon",
+    "level": 81,
+    "ability": "Snow Cloak",
+    "nature": "Serious",
+    "held": "Wise Glasses",
+    "moves": [
+     "Ice Beam",
+     "Earth Power",
+     "Shadow Ball",
+     "Water Pulse"
+    ],
+    "form": null
+   },
+   {
+    "species": "Walrein",
+    "level": 81,
+    "ability": "Thick Fat",
+    "nature": "Gentle",
+    "held": "Wacan Berry",
+    "moves": [
+     "Surf",
+     "Blizzard",
+     "Rest",
+     "Sleep Talk"
+    ],
+    "form": null
+   },
+   {
+    "species": "Mamoswine",
+    "level": 81,
+    "ability": "Thick Fat",
+    "nature": "Lonely",
+    "held": "Choice Scarf",
+    "moves": [
+     "Earthquake",
+     "Stone Edge",
+     "Ice Fang",
+     "Superpower"
+    ],
+    "form": null
+   },
+   {
+    "species": "Froslass",
+    "level": 82,
+    "ability": "Levitate",
+    "nature": "Hasty",
+    "held": "Life Orb",
+    "moves": [
+     "Blizzard",
+     "Thunderbolt",
+     "Shadow Ball",
+     "Destiny Bond"
+    ],
+    "form": null
+   }
+  ],
+  "1649": [
+   {
+    "species": "Jolteon",
+    "level": 81,
+    "ability": "Volt Absorb",
+    "nature": "Relaxed",
+    "held": "Petaya Berry",
+    "moves": [
+     "Thunderbolt",
+     "Grass Knot",
+     "Baton Pass",
+     "Agility"
+    ],
+    "form": null
+   },
+   {
+    "species": "Raichu",
+    "level": 81,
+    "ability": "Static",
+    "nature": "Modest",
+    "held": "Wise Glasses",
+    "moves": [
+     "Thunderbolt",
+     "Surf",
+     "Focus Blast",
+     "Fake Out"
+    ],
+    "form": null
+   },
+   {
+    "species": "Rotom",
+    "level": 81,
+    "ability": "Levitate",
+    "nature": "Jolly",
+    "held": "Leftovers",
+    "moves": [
+     "Thunderbolt",
+     "Overheat",
+     "Shadow Ball",
+     "Will-O-Wisp"
+    ],
+    "form": "Rotom-Heat"
+   },
+   {
+    "species": "Rotom",
+    "level": 81,
+    "ability": "Levitate",
+    "nature": "Jolly",
+    "held": "Sitrus Berry",
+    "moves": [
+     "Thunderbolt",
+     "Hydro Pump",
+     "Shadow Ball",
+     "Thunder Wave"
+    ],
+    "form": "Rotom-Wash"
+   },
+   {
+    "species": "Luxray",
+    "level": 81,
+    "ability": "Intimidate",
+    "nature": "Quiet",
+    "held": "Life Orb",
+    "moves": [
+     "Wild Charge",
+     "Swagger",
+     "Superpower",
+     "Sucker Punch"
+    ],
+    "form": null
+   },
+   {
+    "species": "Electivire",
+    "level": 82,
+    "ability": "Motor Drive",
+    "nature": "Impish",
+    "held": "Expert Belt",
+    "moves": [
+     "Close Combat",
+     "Wild Charge",
+     "Ice Punch",
+     "Earthquake"
+    ],
+    "form": null
+   }
+  ],
+  "1650": [
+   {
+    "species": "Wobbuffet",
+    "level": 81,
+    "ability": "Shadow Tag",
+    "nature": "Relaxed",
+    "held": "Leftovers",
+    "moves": [
+     "Counter",
+     "Mirror Coat",
+     "Safeguard",
+     "Encore"
+    ],
+    "form": null
+   },
+   {
+    "species": "Snorlax",
+    "level": 81,
+    "ability": "Thick Fat",
+    "nature": "Sassy",
+    "held": "Lum Berry",
+    "moves": [
+     "Rest",
+     "Sleep Talk",
+     "Body Slam",
+     "Earthquake"
+    ],
+    "form": null
+   },
+   {
+    "species": "Drifblim",
+    "level": 81,
+    "ability": "Unburden",
+    "nature": "Careful",
+    "held": "Wacan Berry",
+    "moves": [
+     "Toxic",
+     "Shadow Ball",
+     "Double Team",
+     "Protect"
+    ],
+    "form": null
+   },
+   {
+    "species": "Hariyama",
+    "level": 81,
+    "ability": "Thick Fat",
+    "nature": "Quirky",
+    "held": "Life Orb",
+    "moves": [
+     "Cross Chop",
+     "Counter",
+     "Knock Off",
+     "Bullet Punch"
+    ],
+    "form": null
+   },
+   {
+    "species": "Wailord",
+    "level": 81,
+    "ability": "Water Veil",
+    "nature": "Serious",
+    "held": "Choice Scarf",
+    "moves": [
+     "Water Spout",
+     "Blizzard",
+     "Fissure",
+     "Zen Headbutt"
+    ],
+    "form": null
+   },
+   {
+    "species": "Blissey",
+    "level": 82,
+    "ability": "Serene Grace",
+    "nature": "Quiet",
+    "held": "Sitrus Berry",
+    "moves": [
+     "Seismic Toss",
+     "Soft-Boiled",
+     "Toxic",
+     "Counter"
+    ],
+    "form": null
+   }
+  ],
+  "1651": [
+   {
+    "species": "Togekiss",
+    "level": 81,
+    "ability": "Serene Grace",
+    "nature": "Bashful",
+    "held": "Wise Glasses",
+    "moves": [
+     "Moonblast",
+     "Hurricane",
+     "Aura Sphere",
+     "Nasty Plot"
+    ],
+    "form": null
+   },
+   {
+    "species": "Gengar",
+    "level": 81,
+    "ability": "Levitate",
+    "nature": "Docile",
+    "held": "Poison Barb",
+    "moves": [
+     "Shadow Ball",
+     "Hypnosis",
+     "Sludge Bomb",
+     "Energy Ball"
+    ],
+    "form": null
+   },
+   {
+    "species": "Exeggutor",
+    "level": 81,
+    "ability": "Chlorophyll",
+    "nature": "Jolly",
+    "held": "White Herb",
+    "moves": [
+     "Leaf Storm",
+     "Psychic",
+     "Sleep Powder",
+     "Reflect"
+    ],
+    "form": null
+   },
+   {
+    "species": "Magnezone",
+    "level": 81,
+    "ability": "Magnet Pull",
+    "nature": "Bold",
+    "held": "Zoom Lens",
+    "moves": [
+     "Thunder",
+     "Flash Cannon",
+     "Bug Buzz",
+     "Hyper Beam"
+    ],
+    "form": null
+   },
+   {
+    "species": "Porygon-Z",
+    "level": 81,
+    "ability": "Adaptability",
+    "nature": "Hardy",
+    "held": "Silk Scarf",
+    "moves": [
+     "Hyper Beam",
+     "Thunderbolt",
+     "Ice Beam",
+     "Gravity"
+    ],
+    "form": null
+   },
+   {
+    "species": "Alakazam",
+    "level": 82,
+    "ability": "Magic Guard",
+    "nature": "Bashful",
+    "held": "Life Orb",
+    "moves": [
+     "Psychic",
+     "Focus Blast",
+     "Shadow Ball",
+     "Grass Knot"
+    ],
+    "form": null
+   }
+  ],
+  "1652": [
+   {
+    "species": "Absol",
+    "level": 81,
+    "ability": "Super Luck",
+    "nature": "Bold",
+    "held": "Scope Lens",
+    "moves": [
+     "Psycho Cut",
+     "Night Slash",
+     "Swords Dance",
+     "Megahorn"
+    ],
+    "form": null
+   },
+   {
+    "species": "Ursaring",
+    "level": 81,
+    "ability": "Guts",
+    "nature": "Quiet",
+    "held": "Toxic Orb",
+    "moves": [
+     "Protect",
+     "Thrash",
+     "Play Rough",
+     "Hammer Arm"
+    ],
+    "form": null
+   },
+   {
+    "species": "Metagross",
+    "level": 81,
+    "ability": "Iron Fist",
+    "nature": "Docile",
+    "held": "Muscle Band",
+    "moves": [
+     "Meteor Mash",
+     "Zen Headbutt",
+     "Hammer Arm",
+     "Bullet Punch"
+    ],
+    "form": null
+   },
+   {
+    "species": "Salamence",
+    "level": 81,
+    "ability": "Intimidate",
+    "nature": "Relaxed",
+    "held": "Power Herb",
+    "moves": [
+     "Dragon Dance",
+     "Outrage",
+     "Fire Blast",
+     "Fly"
+    ],
+    "form": null
+   },
+   {
+    "species": "Slaking",
+    "level": 81,
+    "ability": "Truant",
+    "nature": "Naughty",
+    "held": "Leftovers",
+    "moves": [
+     "Body Slam",
+     "Play Rough",
+     "Hammer Arm",
+     "Earthquake"
+    ],
+    "form": null
+   },
+   {
+    "species": "Lucario",
+    "level": 82,
+    "ability": "Adaptability",
+    "nature": "Gentle",
+    "held": "Expert Belt",
+    "moves": [
+     "High Jump Kick",
+     "Meteor Mash",
+     "Extreme Speed",
+     "Crunch"
+    ],
+    "form": null
+   }
+  ],
+  "1653": [
+   {
+    "species": "Starmie",
+    "level": 81,
+    "ability": "Illuminate",
+    "nature": "Quiet",
+    "held": "Wise Glasses",
+    "moves": [
+     "Hydro Pump",
+     "Psychic",
+     "Grass Knot",
+     "Dazzling Gleam"
+    ],
+    "form": null
+   },
+   {
+    "species": "Electrode",
+    "level": 81,
+    "ability": "Soundproof",
+    "nature": "Naive",
+    "held": "Focus Sash",
+    "moves": [
+     "Thunderbolt",
+     "Bug Buzz",
+     "Light Screen",
+     "Explosion"
+    ],
+    "form": null
+   },
+   {
+    "species": "Sceptile",
+    "level": 81,
+    "ability": "Unburden",
+    "nature": "Rash",
+    "held": "Petaya Berry",
+    "moves": [
+     "Substitute",
+     "Leech Seed",
+     "Energy Ball",
+     "Dragon Pulse"
+    ],
+    "form": null
+   },
+   {
+    "species": "Crobat",
+    "level": 81,
+    "ability": "Inner Focus",
+    "nature": "Bold",
+    "held": "Sharp Beak",
+    "moves": [
+     "Brave Bird",
+     "Confuse Ray",
+     "Double Team",
+     "U-turn"
+    ],
+    "form": null
+   },
+   {
+    "species": "Weavile",
+    "level": 81,
+    "ability": "Technician",
+    "nature": "Mild",
+    "held": "Scope Lens",
+    "moves": [
+     "Fake Out",
+     "Night Slash",
+     "Ice Shard",
+     "Ice Punch"
+    ],
+    "form": null
+   },
+   {
+    "species": "Arcanine",
+    "level": 82,
+    "ability": "Intimidate",
+    "nature": "Hasty",
+    "held": "White Herb",
+    "moves": [
+     "Overheat",
+     "Extreme Speed",
+     "Close Combat",
+     "Play Rough"
+    ],
+    "form": null
+   }
+  ],
+  "1654": [
+   {
+    "species": "Torkoal",
+    "level": 81,
+    "ability": "Drought",
+    "nature": "Naive",
+    "held": "Passho Berry",
+    "moves": [
+     "Will-O-Wisp",
+     "Fire Blast",
+     "Stealth Rock",
+     "Solar Beam"
+    ],
+    "form": null
+   },
+   {
+    "species": "Shuckle",
+    "level": 81,
+    "ability": "Sturdy",
+    "nature": "Timid",
+    "held": "Lum Berry",
+    "moves": [
+     "Toxic",
+     "Protect",
+     "Rock Slide",
+     "Rest"
+    ],
+    "form": null
+   },
+   {
+    "species": "Umbreon",
+    "level": 81,
+    "ability": "Synchronize",
+    "nature": "Adamant",
+    "held": "Leftovers",
+    "moves": [
+     "Curse",
+     "Crunch",
+     "Play Rough",
+     "Gunk Shot"
+    ],
+    "form": null
+   },
+   {
+    "species": "Dusknoir",
+    "level": 81,
+    "ability": "Iron Fist",
+    "nature": "Quiet",
+    "held": "Bright Powder",
+    "moves": [
+     "Shadow Punch",
+     "Will-O-Wisp",
+     "Confuse Ray",
+     "Mean Look"
+    ],
+    "form": null
+   },
+   {
+    "species": "Cloyster",
+    "level": 81,
+    "ability": "Skill Link",
+    "nature": "Quirky",
+    "held": "Wacan Berry",
+    "moves": [
+     "Icicle Spear",
+     "Clamp",
+     "Spikes",
+     "Rock Blast"
+    ],
+    "form": null
+   },
+   {
+    "species": "Claydol",
+    "level": 82,
+    "ability": "Levitate",
+    "nature": "Bashful",
+    "held": "Sitrus Berry",
+    "moves": [
+     "Calm Mind",
+     "Earth Power",
+     "Psychic",
+     "Ice Beam"
+    ],
+    "form": null
+   }
+  ],
+  "1655": [
+   {
+    "species": "Staraptor",
+    "level": 84,
+    "ability": "Reckless",
+    "nature": "Calm",
+    "held": "Muscle Band",
+    "moves": [
+     "Close Combat",
+     "Brave Bird",
+     "Double-Edge",
+     "Quick Attack"
+    ],
+    "form": null
+   },
+   {
+    "species": "Heracross",
+    "level": 84,
+    "ability": "Guts",
+    "nature": "Rash",
+    "held": "Focus Sash",
+    "moves": [
+     "Megahorn",
+     "Close Combat",
+     "Rock Slide",
+     "Aerial Ace"
+    ],
+    "form": null
+   },
+   {
+    "species": "Snorlax",
+    "level": 84,
+    "ability": "Thick Fat",
+    "nature": "Relaxed",
+    "held": "Leftovers",
+    "moves": [
+     "Curse",
+     "Body Slam",
+     "Crunch",
+     "Slack Off"
+    ],
+    "form": null
+   },
+   {
+    "species": "Azumarill",
+    "level": 84,
+    "ability": "Huge Power",
+    "nature": "Gentle",
+    "held": "Mystic Water",
+    "moves": [
+     "Aqua Tail",
+     "Play Rough",
+     "Superpower",
+     "Aqua Jet"
+    ],
+    "form": null
+   },
+   {
+    "species": "Arcanine",
+    "level": 84,
+    "ability": "Intimidate",
+    "nature": "Timid",
+    "held": "Charcoal",
+    "moves": [
+     "Flare Blitz",
+     "Play Rough",
+     "Close Combat",
+     "Extreme Speed"
+    ],
+    "form": null
+   },
+   {
+    "species": "Torterra",
+    "level": 85,
+    "ability": "Overgrow",
+    "nature": "Bashful",
+    "held": "Sitrus Berry",
+    "moves": [
+     "Frenzy Plant",
+     "Earthquake",
+     "Crunch",
+     "Stone Edge"
+    ],
+    "form": null
+   }
+  ],
+  "1656": [
+   {
+    "species": "Staraptor",
+    "level": 84,
+    "ability": "Reckless",
+    "nature": "Bold",
+    "held": "Muscle Band",
+    "moves": [
+     "Close Combat",
+     "Brave Bird",
+     "Double-Edge",
+     "Quick Attack"
+    ],
+    "form": null
+   },
+   {
+    "species": "Heracross",
+    "level": 84,
+    "ability": "Guts",
+    "nature": "Jolly",
+    "held": "Focus Sash",
+    "moves": [
+     "Megahorn",
+     "Close Combat",
+     "Rock Slide",
+     "Aerial Ace"
+    ],
+    "form": null
+   },
+   {
+    "species": "Snorlax",
+    "level": 84,
+    "ability": "Thick Fat",
+    "nature": "Lonely",
+    "held": "Leftovers",
+    "moves": [
+     "Curse",
+     "Body Slam",
+     "Crunch",
+     "Slack Off"
+    ],
+    "form": null
+   },
+   {
+    "species": "Azumarill",
+    "level": 84,
+    "ability": "Huge Power",
+    "nature": "Gentle",
+    "held": "Mystic Water",
+    "moves": [
+     "Aqua Tail",
+     "Play Rough",
+     "Superpower",
+     "Aqua Jet"
+    ],
+    "form": null
+   },
+   {
+    "species": "Breloom",
+    "level": 84,
+    "ability": "Technician",
+    "nature": "Timid",
+    "held": "Miracle Seed",
+    "moves": [
+     "Seed Bomb",
+     "Drain Punch",
+     "Spore",
+     "Rock Slide"
+    ],
+    "form": null
+   },
+   {
+    "species": "Infernape",
+    "level": 85,
+    "ability": "Iron Fist",
+    "nature": "Sassy",
+    "held": "Sitrus Berry",
+    "moves": [
+     "Blast Burn",
+     "Close Combat",
+     "Thunder Punch",
+     "Fake Out"
+    ],
+    "form": null
+   }
+  ],
+  "1657": [
+   {
+    "species": "Staraptor",
+    "level": 84,
+    "ability": "Reckless",
+    "nature": "Bold",
+    "held": "Muscle Band",
+    "moves": [
+     "Close Combat",
+     "Brave Bird",
+     "Double-Edge",
+     "Quick Attack"
+    ],
+    "form": null
+   },
+   {
+    "species": "Heracross",
+    "level": 84,
+    "ability": "Guts",
+    "nature": "Careful",
+    "held": "Focus Sash",
+    "moves": [
+     "Megahorn",
+     "Close Combat",
+     "Rock Slide",
+     "Aerial Ace"
+    ],
+    "form": null
+   },
+   {
+    "species": "Snorlax",
+    "level": 84,
+    "ability": "Thick Fat",
+    "nature": "Quiet",
+    "held": "Leftovers",
+    "moves": [
+     "Curse",
+     "Body Slam",
+     "Crunch",
+     "Slack Off"
+    ],
+    "form": null
+   },
+   {
+    "species": "Breloom",
+    "level": 84,
+    "ability": "Technician",
+    "nature": "Naughty",
+    "held": "Miracle Seed",
+    "moves": [
+     "Seed Bomb",
+     "Drain Punch",
+     "Spore",
+     "Rock Slide"
+    ],
+    "form": null
+   },
+   {
+    "species": "Arcanine",
+    "level": 84,
+    "ability": "Intimidate",
+    "nature": "Calm",
+    "held": "Charcoal",
+    "moves": [
+     "Flare Blitz",
+     "Close Combat",
+     "Play Rough",
+     "Extreme Speed"
+    ],
+    "form": null
+   },
+   {
+    "species": "Empoleon",
+    "level": 85,
+    "ability": "Torrent",
+    "nature": "Calm",
+    "held": "Sitrus Berry",
+    "moves": [
+     "Hydro Cannon",
+     "Flash Cannon",
+     "Grass Knot",
+     "Yawn"
+    ],
+    "form": null
+   }
+  ],
+  "1658": [
+   {
+    "species": "Alakazam",
+    "level": 83,
+    "ability": "Magic Guard",
+    "nature": "Impish",
+    "held": "Life Orb",
+    "moves": [
+     "Psychic",
+     "Shadow Ball",
+     "Aura Sphere",
+     "Dazzling Gleam"
+    ],
+    "form": null
+   },
+   {
+    "species": "Mamoswine",
+    "level": 83,
+    "ability": "Thick Fat",
+    "nature": "Brave",
+    "held": "Choice Band",
+    "moves": [
+     "Earthquake",
+     "Icicle Crash",
+     "Stone Edge",
+     "Superpower"
+    ],
+    "form": null
+   },
+   {
+    "species": "Clefable",
+    "level": 83,
+    "ability": "Cute Charm",
+    "nature": "Calm",
+    "held": "Leftovers",
+    "moves": [
+     "Moonblast",
+     "Soft-Boiled",
+     "Calm Mind",
+     "Flamethrower"
+    ],
+    "form": null
+   },
+   {
+    "species": "Lopunny",
+    "level": 83,
+    "ability": "Scrappy",
+    "nature": "Hardy",
+    "held": "Focus Sash",
+    "moves": [
+     "Mega Kick",
+     "High Jump Kick",
+     "Fake Out",
+     "Agility"
+    ],
+    "form": null
+   },
+   {
+    "species": "Vaporeon",
+    "level": 83,
+    "ability": "Water Absorb",
+    "nature": "Adamant",
+    "held": "Wacan Berry",
+    "moves": [
+     "Muddy Water",
+     "Ice Beam",
+     "Rest",
+     "Sleep Talk"
+    ],
+    "form": null
+   },
+   {
+    "species": "Torterra",
+    "level": 84,
+    "ability": "Overgrow",
+    "nature": "Bold",
+    "held": "Sitrus Berry",
+    "moves": [
+     "Frenzy Plant",
+     "Earthquake",
+     "Stone Edge",
+     "Iron Head"
+    ],
+    "form": null
+   }
+  ],
+  "1659": [
+   {
+    "species": "Alakazam",
+    "level": 83,
+    "ability": "Magic Guard",
+    "nature": "Quiet",
+    "held": "Life Orb",
+    "moves": [
+     "Psychic",
+     "Shadow Ball",
+     "Aura Sphere",
+     "Dazzling Gleam"
+    ],
+    "form": null
+   },
+   {
+    "species": "Mamoswine",
+    "level": 83,
+    "ability": "Thick Fat",
+    "nature": "Hasty",
+    "held": "Choice Band",
+    "moves": [
+     "Earthquake",
+     "Icicle Crash",
+     "Stone Edge",
+     "Superpower"
+    ],
+    "form": null
+   },
+   {
+    "species": "Clefable",
+    "level": 83,
+    "ability": "Cute Charm",
+    "nature": "Jolly",
+    "held": "Leftovers",
+    "moves": [
+     "Moonblast",
+     "Soft-Boiled",
+     "Calm Mind",
+     "Flamethrower"
+    ],
+    "form": null
+   },
+   {
+    "species": "Lopunny",
+    "level": 83,
+    "ability": "Scrappy",
+    "nature": "Lax",
+    "held": "Focus Sash",
+    "moves": [
+     "Mega Kick",
+     "High Jump Kick",
+     "Fake Out",
+     "Agility"
+    ],
+    "form": null
+   },
+   {
+    "species": "Jolteon",
+    "level": 83,
+    "ability": "Volt Absorb",
+    "nature": "Modest",
+    "held": "Shuca Berry",
+    "moves": [
+     "Thunderbolt",
+     "Grass Knot",
+     "Shadow Ball",
+     "Thunder Wave"
+    ],
+    "form": null
+   },
+   {
+    "species": "Infernape",
+    "level": 84,
+    "ability": "Iron Fist",
+    "nature": "Relaxed",
+    "held": "Sitrus Berry",
+    "moves": [
+     "Blast Burn",
+     "Close Combat",
+     "Stone Edge",
+     "Thunder Punch"
+    ],
+    "form": null
+   }
+  ],
+  "1660": [
+   {
+    "species": "Alakazam",
+    "level": 83,
+    "ability": "Magic Guard",
+    "nature": "Calm",
+    "held": "Life Orb",
+    "moves": [
+     "Psychic",
+     "Shadow Ball",
+     "Aura Sphere",
+     "Dazzling Gleam"
+    ],
+    "form": null
+   },
+   {
+    "species": "Mamoswine",
+    "level": 83,
+    "ability": "Thick Fat",
+    "nature": "Naive",
+    "held": "Choice Band",
+    "moves": [
+     "Earthquake",
+     "Icicle Crash",
+     "Stone Edge",
+     "Superpower"
+    ],
+    "form": null
+   },
+   {
+    "species": "Clefable",
+    "level": 83,
+    "ability": "Cute Charm",
+    "nature": "Mild",
+    "held": "Leftovers",
+    "moves": [
+     "Moonblast",
+     "Soft-Boiled",
+     "Calm Mind",
+     "Flamethrower"
+    ],
+    "form": null
+   },
+   {
+    "species": "Lopunny",
+    "level": 83,
+    "ability": "Scrappy",
+    "nature": "Gentle",
+    "held": "Focus Sash",
+    "moves": [
+     "Mega Kick",
+     "High Jump Kick",
+     "Fake Out",
+     "Agility"
+    ],
+    "form": null
+   },
+   {
+    "species": "Flareon",
+    "level": 83,
+    "ability": "Flash Fire",
+    "nature": "Hasty",
+    "held": "Passho Berry",
+    "moves": [
+     "Flare Blitz",
+     "Play Rough",
+     "Close Combat",
+     "Wild Charge"
+    ],
+    "form": null
+   },
+   {
+    "species": "Empoleon",
+    "level": 84,
+    "ability": "Torrent",
+    "nature": "Lax",
+    "held": "Sitrus Berry",
+    "moves": [
+     "Hydro Cannon",
+     "Flash Cannon",
+     "Grass Knot",
+     "Ice Beam"
+    ],
+    "form": null
+   }
+  ],
+  "1661": [
+   {
+    "species": "Alakazam",
+    "level": 83,
+    "ability": "Magic Guard",
+    "nature": "Gentle",
+    "held": "Life Orb",
+    "moves": [
+     "Psychic",
+     "Shadow Ball",
+     "Aura Sphere",
+     "Dazzling Gleam"
+    ],
+    "form": null
+   },
+   {
+    "species": "Mamoswine",
+    "level": 83,
+    "ability": "Thick Fat",
+    "nature": "Rash",
+    "held": "Choice Band",
+    "moves": [
+     "Earthquake",
+     "Icicle Crash",
+     "Stone Edge",
+     "Superpower"
+    ],
+    "form": null
+   },
+   {
+    "species": "Granbull",
+    "level": 83,
+    "ability": "Intimidate",
+    "nature": "Mild",
+    "held": "Muscle Band",
+    "moves": [
+     "Play Rough",
+     "Close Combat",
+     "Crunch",
+     "Earthquake"
+    ],
+    "form": null
+   },
+   {
+    "species": "Lickilicky",
+    "level": 83,
+    "ability": "Own Tempo",
+    "nature": "Lax",
+    "held": "Leftovers",
+    "moves": [
+     "Double-Edge",
+     "Earthquake",
+     "Hammer Arm",
+     "Swords Dance"
+    ],
+    "form": null
+   },
+   {
+    "species": "Vaporeon",
+    "level": 83,
+    "ability": "Water Absorb",
+    "nature": "Timid",
+    "held": "Wacan Berry",
+    "moves": [
+     "Muddy Water",
+     "Ice Beam",
+     "Rest",
+     "Sleep Talk"
+    ],
+    "form": null
+   },
+   {
+    "species": "Torterra",
+    "level": 84,
+    "ability": "Overgrow",
+    "nature": "Gentle",
+    "held": "Sitrus Berry",
+    "moves": [
+     "Frenzy Plant",
+     "Earthquake",
+     "Stone Edge",
+     "Iron Head"
+    ],
+    "form": null
+   }
+  ],
+  "1662": [
+   {
+    "species": "Alakazam",
+    "level": 83,
+    "ability": "Magic Guard",
+    "nature": "Brave",
+    "held": "Life Orb",
+    "moves": [
+     "Psychic",
+     "Shadow Ball",
+     "Aura Sphere",
+     "Dazzling Gleam"
+    ],
+    "form": null
+   },
+   {
+    "species": "Mamoswine",
+    "level": 83,
+    "ability": "Thick Fat",
+    "nature": "Hardy",
+    "held": "Choice Band",
+    "moves": [
+     "Earthquake",
+     "Icicle Crash",
+     "Stone Edge",
+     "Superpower"
+    ],
+    "form": null
+   },
+   {
+    "species": "Granbull",
+    "level": 83,
+    "ability": "Intimidate",
+    "nature": "Sassy",
+    "held": "Muscle Band",
+    "moves": [
+     "Play Rough",
+     "Close Combat",
+     "Crunch",
+     "Earthquake"
+    ],
+    "form": null
+   },
+   {
+    "species": "Lickilicky",
+    "level": 83,
+    "ability": "Own Tempo",
+    "nature": "Modest",
+    "held": "Leftovers",
+    "moves": [
+     "Double-Edge",
+     "Earthquake",
+     "Hammer Arm",
+     "Swords Dance"
+    ],
+    "form": null
+   },
+   {
+    "species": "Jolteon",
+    "level": 83,
+    "ability": "Volt Absorb",
+    "nature": "Sassy",
+    "held": "Shuca Berry",
+    "moves": [
+     "Thunderbolt",
+     "Grass Knot",
+     "Shadow Ball",
+     "Thunder Wave"
+    ],
+    "form": null
+   },
+   {
+    "species": "Infernape",
+    "level": 84,
+    "ability": "Iron Fist",
+    "nature": "Calm",
+    "held": "Sitrus Berry",
+    "moves": [
+     "Blast Burn",
+     "Close Combat",
+     "Stone Edge",
+     "Thunder Punch"
+    ],
+    "form": null
+   }
+  ],
+  "1663": [
+   {
+    "species": "Alakazam",
+    "level": 83,
+    "ability": "Magic Guard",
+    "nature": "Impish",
+    "held": "Life Orb",
+    "moves": [
+     "Psychic",
+     "Shadow Ball",
+     "Aura Sphere",
+     "Dazzling Gleam"
+    ],
+    "form": null
+   },
+   {
+    "species": "Mamoswine",
+    "level": 83,
+    "ability": "Thick Fat",
+    "nature": "Docile",
+    "held": "Choice Band",
+    "moves": [
+     "Earthquake",
+     "Icicle Crash",
+     "Stone Edge",
+     "Superpower"
+    ],
+    "form": null
+   },
+   {
+    "species": "Granbull",
+    "level": 83,
+    "ability": "Intimidate",
+    "nature": "Adamant",
+    "held": "Muscle Band",
+    "moves": [
+     "Play Rough",
+     "Close Combat",
+     "Crunch",
+     "Earthquake"
+    ],
+    "form": null
+   },
+   {
+    "species": "Lickilicky",
+    "level": 83,
+    "ability": "Own Tempo",
+    "nature": "Gentle",
+    "held": "Leftovers",
+    "moves": [
+     "Double-Edge",
+     "Earthquake",
+     "Hammer Arm",
+     "Swords Dance"
+    ],
+    "form": null
+   },
+   {
+    "species": "Flareon",
+    "level": 83,
+    "ability": "Flash Fire",
+    "nature": "Lax",
+    "held": "Passho Berry",
+    "moves": [
+     "Flare Blitz",
+     "Play Rough",
+     "Close Combat",
+     "Wild Charge"
+    ],
+    "form": null
+   },
+   {
+    "species": "Empoleon",
+    "level": 84,
+    "ability": "Torrent",
+    "nature": "Rash",
+    "held": "Sitrus Berry",
+    "moves": [
+     "Hydro Cannon",
+     "Flash Cannon",
+     "Grass Knot",
+     "Ice Beam"
+    ],
+    "form": null
+   }
+  ],
+  "1666": [
+   {
+    "species": "Crobat",
+    "level": 81,
+    "ability": "Inner Focus",
+    "nature": "Sassy",
+    "held": "Life Orb",
+    "moves": [
+     "Brave Bird",
+     "Sludge Bomb",
+     "Giga Drain",
+     "Hypnosis"
+    ],
+    "form": null
+   },
+   {
+    "species": "Yanmega",
+    "level": 81,
+    "ability": "Speed Boost",
+    "nature": "Lonely",
+    "held": "Wise Glasses",
+    "moves": [
+     "Bug Buzz",
+     "Air Slash",
+     "Psychic",
+     "Detect"
+    ],
+    "form": null
+   },
+   {
+    "species": "Bronzong",
+    "level": 81,
+    "ability": "Levitate",
+    "nature": "Hasty",
+    "held": "Leftovers",
+    "moves": [
+     "Gyro Ball",
+     "Zen Headbutt",
+     "Earthquake",
+     "Rock Slide"
+    ],
+    "form": null
+   },
+   {
+    "species": "Electivire",
+    "level": 81,
+    "ability": "Motor Drive",
+    "nature": "Impish",
+    "held": "Expert Belt",
+    "moves": [
+     "Wild Charge",
+     "Ice Punch",
+     "Cross Chop",
+     "Fire Punch"
+    ],
+    "form": null
+   },
+   {
+    "species": "Kangaskhan",
+    "level": 81,
+    "ability": "Scrappy",
+    "nature": "Modest",
+    "held": "Muscle Band",
+    "moves": [
+     "Body Slam",
+     "Crunch",
+     "Hammer Arm",
+     "Fake Out"
+    ],
+    "form": null
+   },
+   {
+    "species": "Purugly",
+    "level": 82,
+    "ability": "Thick Fat",
+    "nature": "Impish",
+    "held": "Sitrus Berry",
+    "moves": [
+     "Body Slam",
+     "Play Rough",
+     "Fake Out",
+     "Hypnosis"
+    ],
+    "form": null
+   }
+  ],
+  "1667": [
+   {
+    "species": "Bronzong",
+    "level": 81,
+    "ability": "Levitate",
+    "nature": "Relaxed",
+    "held": "Leftovers",
+    "moves": [
+     "Swagger",
+     "Psychic",
+     "Flash Cannon",
+     "Grass Knot"
+    ],
+    "form": null
+   },
+   {
+    "species": "Sableye",
+    "level": 81,
+    "ability": "Magic Guard",
+    "nature": "Quiet",
+    "held": "Muscle Band",
+    "moves": [
+     "Shadow Claw",
+     "Sucker Punch",
+     "Zen Headbutt",
+     "Fake Out"
+    ],
+    "form": null
+   },
+   {
+    "species": "Crobat",
+    "level": 81,
+    "ability": "Inner Focus",
+    "nature": "Serious",
+    "held": "Bright Powder",
+    "moves": [
+     "Hurricane",
+     "Sludge Bomb",
+     "Double Team",
+     "Hypnosis"
+    ],
+    "form": null
+   },
+   {
+    "species": "Tangrowth",
+    "level": 81,
+    "ability": "Chlorophyll",
+    "nature": "Calm",
+    "held": "White Herb",
+    "moves": [
+     "Leaf Storm",
+     "Earthquake",
+     "Focus Blast",
+     "Sludge Bomb"
+    ],
+    "form": null
+   },
+   {
+    "species": "Gastrodon",
+    "level": 81,
+    "ability": "Sticky Hold",
+    "nature": "Timid",
+    "held": "Wise Glasses",
+    "moves": [
+     "Muddy Water",
+     "Earth Power",
+     "Ice Beam",
+     "Recover"
+    ],
+    "form": null
+   },
+   {
+    "species": "Skuntank",
+    "level": 82,
+    "ability": "Aftermath",
+    "nature": "Quirky",
+    "held": "Sitrus Berry",
+    "moves": [
+     "Gunk Shot",
+     "Crunch",
+     "Play Rough",
+     "Toxic"
+    ],
+    "form": null
+   }
+  ],
+  "1668": [
+   {
+    "species": "Bronzong",
+    "level": 81,
+    "ability": "Levitate",
+    "nature": "Quiet",
+    "held": "Light Clay",
+    "moves": [
+     "Zen Headbutt",
+     "Gyro Ball",
+     "Reflect",
+     "Light Screen"
+    ],
+    "form": null
+   },
+   {
+    "species": "Octillery",
+    "level": 81,
+    "ability": "Suction Cups",
+    "nature": "Adamant",
+    "held": "Expert Belt",
+    "moves": [
+     "Hydro Pump",
+     "Blizzard",
+     "Fire Blast",
+     "Energy Ball"
+    ],
+    "form": null
+   },
+   {
+    "species": "Alakazam",
+    "level": 81,
+    "ability": "Magic Guard",
+    "nature": "Hardy",
+    "held": "Life Orb",
+    "moves": [
+     "Psychic",
+     "Shadow Ball",
+     "Dazzling Gleam",
+     "Focus Blast"
+    ],
+    "form": null
+   },
+   {
+    "species": "Rhyperior",
+    "level": 81,
+    "ability": "Solid Rock",
+    "nature": "Modest",
+    "held": "Choice Band",
+    "moves": [
+     "Stone Edge",
+     "Earthquake",
+     "Megahorn",
+     "Hammer Arm"
+    ],
+    "form": null
+   },
+   {
+    "species": "Magmortar",
+    "level": 81,
+    "ability": "Flame Body",
+    "nature": "Relaxed",
+    "held": "Choice Specs",
+    "moves": [
+     "Fire Blast",
+     "Thunderbolt",
+     "Aura Sphere",
+     "Psychic"
+    ],
+    "form": null
+   },
+   {
+    "species": "Toxicroak",
+    "level": 82,
+    "ability": "Dry Skin",
+    "nature": "Sassy",
+    "held": "Focus Sash",
+    "moves": [
+     "Cross Chop",
+     "Gunk Shot",
+     "Ice Punch",
+     "Fake Out"
+    ],
+    "form": null
+   }
+  ],
+  "1669": [
+   {
+    "species": "Crobat",
+    "level": 83,
+    "ability": "Inner Focus",
+    "nature": "Careful",
+    "held": "Choice Band",
+    "moves": [
+     "Brave Bird",
+     "U-turn",
+     "Cross Poison",
+     "Zen Headbutt"
+    ],
+    "form": null
+   },
+   {
+    "species": "Honchkrow",
+    "level": 83,
+    "ability": "Super Luck",
+    "nature": "Naive",
+    "held": "White Herb",
+    "moves": [
+     "Brave Bird",
+     "Sucker Punch",
+     "Thunder Wave",
+     "Superpower"
+    ],
+    "form": null
+   },
+   {
+    "species": "Houndoom",
+    "level": 83,
+    "ability": "Intimidate",
+    "nature": "Lax",
+    "held": "Life Orb",
+    "moves": [
+     "Dark Pulse",
+     "Flamethrower",
+     "Sludge Bomb",
+     "Nasty Plot"
+    ],
+    "form": null
+   },
+   {
+    "species": "Gyarados",
+    "level": 83,
+    "ability": "Intimidate",
+    "nature": "Mild",
+    "held": "Muscle Band",
+    "moves": [
+     "Aqua Tail",
+     "Stone Edge",
+     "Ice Fang",
+     "Dragon Dance"
+    ],
+    "form": null
+   },
+   {
+    "species": "Magnezone",
+    "level": 83,
+    "ability": "Magnet Pull",
+    "nature": "Calm",
+    "held": "Wise Glasses",
+    "moves": [
+     "Thunderbolt",
+     "Flash Cannon",
+     "Signal Beam",
+     "Mirror Coat"
+    ],
+    "form": null
+   },
+   {
+    "species": "Weavile",
+    "level": 84,
+    "ability": "Technician",
+    "nature": "Calm",
+    "held": "Focus Sash",
+    "moves": [
+     "Feint Attack",
+     "Icicle Crash",
+     "Aerial Ace",
+     "Swords Dance"
+    ],
+    "form": null
+   }
+  ]
  }
 }

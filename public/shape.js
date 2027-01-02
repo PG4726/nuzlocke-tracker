@@ -14,7 +14,7 @@
     };
     if (Array.isArray(r.skipped_routes)) out.skipped_routes = r.skipped_routes.map(x => text(x)).filter(Boolean);
     if (typeof r.beaten === 'string') out.beaten = text(r.beaten, 400);
-    if (r.guide) out.guide = { mode: oneOf(r.guide.mode, ['normal', 'easy', 'challenge']), starter: text(r.guide.starter), rival: text(r.guide.rival) };
+    if (r.guide) out.guide = { mode: oneOf(r.guide.mode, ['normal', 'easy', 'challenge', 'hard', 'hardcore', 'difficult', 'expert', 'insane']), starter: text(r.guide.starter), rival: text(r.guide.rival) };
     if (r.rules) out.rules = { cap: oneOf(r.rules.cap, ['gym', 'fight', 'off']), dupes: r.rules.dupes !== false };
     return out;
   }

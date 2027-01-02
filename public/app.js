@@ -485,16 +485,6 @@ function showFact(forceCat) {
 //  RUNS
 // ─────────────────────────────────────────────
 
-// Populate the "Select a game" dropdown from GAME_DATA
-function populateGameDropdown() {
-  const sel = document.getElementById('new-run-input');
-  getAllGames().forEach(name => {
-    const opt = document.createElement('option');
-    opt.value = opt.textContent = name;
-    sel.appendChild(opt);
-  });
-}
-
 async function loadRuns() {
   const runs = await api.get('/api/runs');
   renderRunList(runs);
@@ -503,7 +493,7 @@ async function loadRuns() {
 function renderRunList(runs) {
   const container = document.getElementById('run-list');
   if (!runs.length) {
-    container.innerHTML = '<div class="empty-state">No runs yet. Pick a game above to start one.</div>';
+    container.innerHTML = '<div class="empty-state">No runs yet. Press New run to start one.</div>';
     return;
   }
 
@@ -535,7 +525,6 @@ function renderRunList(runs) {
         <span class="run-group-name">${escapeHtml(game)}</span>
         <div class="run-group-right">
           <span class="run-group-count">${runCount} run${runCount !== 1 ? 's' : ''}</span>
-          <button class="btn-delete-game" title="Delete all runs for this game" aria-label="Delete all runs for ${escapeHtml(game)}" data-game="${escapeHtml(game)}">✕</button>
         </div>
       </div>
       <div class="run-group-body${hasActive ? ' open' : ''}">${runsHtml}</div>
@@ -543,9 +532,6 @@ function renderRunList(runs) {
   }
 
   container.innerHTML = html;
-  container.querySelectorAll('.btn-delete-game').forEach(el => {
-    el.addEventListener('click', e => { e.stopPropagation(); deleteGame(el.dataset.game); });
-  });
   container.querySelectorAll('.run-item').forEach(el => {
     el.addEventListener('click', () => {
       if (window.innerWidth < 900 && sidebarOpen) toggleSidebar();
@@ -558,12 +544,8 @@ function toggleGroup(header) {
   header.setAttribute('aria-expanded', header.nextElementSibling.classList.toggle('open'));
 }
 
-async function createRun() {
-  const input = document.getElementById('new-run-input');
-  const game  = input.value;
-  if (!game) { input.focus(); input.showPicker?.(); return; }
+async function createRun(game) {
   const run = await api.post('/api/runs', { game });
-  input.value = '';
   if (window.innerWidth < 900 && sidebarOpen) toggleSidebar();
   switchTab('party');
   await selectRun(run.id);
@@ -571,8 +553,11 @@ async function createRun() {
 
 async function selectRun(id) {
   await saveNotesIfChanged();          // never drop what was typed in the run being left
+  await closeFaintBar();
   const ticket = selectRun.last = {};  // if another run is picked while this one loads, that one wins
   const [run, mons] = await Promise.all([api.get(`/api/runs/${id}`), api.get(`/api/runs/${id}/pokemon`)]);
+  if (ticket !== selectRun.last) return;
+  await saveNotesIfChanged();          // or typed while the next run was loading
   if (ticket !== selectRun.last) return;
   currentRunId = id;
   currentRun   = run;
@@ -600,6 +585,8 @@ async function selectRun(id) {
 
   // Populate the location dropdown for this game
   populateLocationDropdown(run.game);
+  const nick = document.getElementById('add-nickname');   // half-typed for the run being left
+  nick.value = nick.dataset.userEdited = '';
   document.getElementById('save-import').classList.toggle('hidden', !canReadSave(run.game));
 
   initTeamBuilderFromParty();
@@ -619,34 +606,17 @@ async function deleteRun() {
   if (!currentRunId) return;
   const n = allPokemon.length;
   if (!await ask({
-    title: `Delete ${currentRun.game}?`,
-    text:  `${n ? `This run, its notes and its ${n} Pokémon go for good. Export it first if you might want it back.` : 'Nothing has been caught in it yet.'}`,
+    title: `Delete this ${currentRun.game} run?`,
+    text:  `Started ${niceDate(currentRun.created_at)}, with ${n} Pokémon. The run, its notes and everything in it go for good. Export it first if you might want it back.`,
     yes: 'Delete run', no: 'Keep it', danger: true,
   })) return;
   await api.delete(`/api/runs/${currentRunId}`);
   await goHome();
 }
 
-async function deleteGame(gameName) {
-  if (!gameName) return;
-  const runs = await api.get('/api/runs');
-  const gameRuns = runs.filter(r => r.game === gameName);
-  if (!gameRuns.length) return;
-  const many = gameRuns.length > 1;
-  if (!await ask({
-    title: many ? `Delete all ${gameRuns.length} ${gameName} runs?` : `Delete your ${gameName} run?`,
-    text:  `${many ? 'They go' : 'It goes'} for good, with every Pokémon and note inside. Use "Back up all" first if you might want ${many ? 'them' : 'it'} back.`,
-    yes: many ? 'Delete all' : 'Delete run', no: many ? 'Keep them' : 'Keep it', danger: true,
-  })) return;
-  for (const run of gameRuns) {
-    await api.delete(`/api/runs/${run.id}`);
-  }
-  if (gameRuns.some(r => r.id === currentRunId)) await goHome();
-  else { await loadRuns(); if (!currentRunId) showLastRun(); }
-}
-
 // Back to the home screen, with no run open
 async function goHome() {
+  await closeFaintBar(false);
   currentRunId = currentRun = null;
   allPokemon   = [];
   updateActiveRunDisplay(null);
@@ -683,12 +653,6 @@ async function showLastRun() {
     </div>`;
 }
 
-function startNewRun() {
-  if (!sidebarOpen) toggleSidebar();
-  if (!document.getElementById('runs-drawer').classList.contains('open')) toggleRunsDrawer();
-  document.getElementById('new-run-input').focus();
-}
-
 // From an empty party, box or log straight to the form that fills it
 function startAdding(status = 'party') {
   switchTab('party');
@@ -720,33 +684,38 @@ function updateStatusBadge(status) {
 // Fill the location dropdown with routes from the current game.
 // Called when a run is selected.
 function populateLocationDropdown(gameName) {
-  const locSel = document.getElementById('add-location');
-  locSel.innerHTML = '<option value="">Route or location</option>';
-
   const routes = getRoutes(gameName);
+  const locSel = addField('add-location', routes.length ? 'select' : 'input', 'Type the route or location');
+  addField('add-species', routes.length ? 'select' : 'input', 'Type the species');
   if (routes.length) {
-    // Build a set of locations already used (pokemon caught there)
-    const usedLocations = new Set(allPokemon.map(m => m.location).filter(Boolean));
-
-    routes.forEach(r => {
-      const opt  = document.createElement('option');
-      const used = usedLocations.has(r.name);
-      opt.value       = r.name;
-      opt.textContent = used ? `✓ ${r.name}` : r.name;
-      if (used) {
-        opt.disabled = true;
-        opt.style.color  = 'var(--text-dim)';
-      }
-      locSel.appendChild(opt);
-    });
-  } else {
-    // Game not in our data yet — allow free-typing as fallback
-    locSel.innerHTML = '';
-    locSel.outerHTML = locSel.outerHTML.replace('<select', '<input type="text" placeholder="Route / Location"');
+    locSel.innerHTML = '<option value="">Route or location</option>';
+    routes.forEach(r => locSel.add(new Option(r.name, r.name)));
+    markUsedLocations();
   }
-
-  // Reset species dropdown
   populateSpeciesDropdown(gameName, '');
+  updateLevelInput(gameName, '');
+}
+
+// A game with no routes in the data gets boxes to type in. The next game with routes gets its lists back.
+function addField(id, tag, hint) {
+  const old = document.getElementById(id);
+  if (old.tagName.toLowerCase() === tag) { if (tag === 'input') old.value = ''; return old; }
+  const field = Object.assign(document.createElement(tag), { id, className: 'input' });
+  field.setAttribute('aria-label', id === 'add-location' ? 'Route or location' : 'Species');
+  if (tag === 'input') field.placeholder = hint;
+  old.replaceWith(field);
+  return field;
+}
+
+// Ticks off the places already used. What is picked or typed in the form stays as it is.
+function markUsedLocations() {
+  const used = new Set(allPokemon.map(m => m.location).filter(Boolean));
+  document.querySelectorAll('#add-location option').forEach(o => {
+    if (!o.value) return;
+    o.disabled    = used.has(o.value);
+    o.textContent = o.disabled ? `✓ ${o.value}` : o.value;
+    o.style.color = o.disabled ? 'var(--text-dim)' : '';
+  });
 }
 
 // Swap the level input between a <select> (when route has levels) and <input> (fallback)
@@ -779,6 +748,7 @@ function updateLevelInput(gameName, routeName) {
 // Otherwise show all unique Pokémon available in the game.
 function populateSpeciesDropdown(gameName, routeName) {
   const specSel = document.getElementById('add-species');
+  if (specSel.tagName !== 'SELECT') { checkDupe(); return; }   // typed by hand
   specSel.innerHTML = '<option value="">Species</option>';
 
   let list = [];
@@ -989,7 +959,7 @@ function pokemonCardHTML(mon) {
   const nickname = hasNick
     ? `<div class="nickname">${escapeHtml(mon.nickname)}</div>`
     : '';
-  const cause = mon.cause_of_death
+  const cause = mon.cause_of_death && mon.status === 'dead'
     ? `<div class="cause-of-death">${escapeHtml(mon.cause_of_death)}</div>`
     : '';
 
@@ -1014,6 +984,7 @@ function pokemonCardHTML(mon) {
         <div class="card-meta">${escapeHtml(mon.location || 'Unknown')}</div>
         ${cause}
       </div>
+      ${mon.status === 'dead' ? '' : `<button class="btn-faint" aria-label="${escapeHtml(mon.nickname || mon.species)} fainted">Fainted</button>`}
     </div>
   `;
 }
@@ -1022,6 +993,7 @@ function attachCardListeners(containerId) {
   document.getElementById(containerId).querySelectorAll('.pokemon-card').forEach(card => {
     card.addEventListener('click', () => openEditModal(Number(card.dataset.id)));
     card.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target === card) { e.preventDefault(); card.click(); } });
+    card.querySelector('.btn-faint')?.addEventListener('click', e => { e.stopPropagation(); whileBusy(() => faintMon(Number(card.dataset.id)))(e); });
     card.querySelector('.dex-link').addEventListener('click', e => {
       e.stopPropagation();
       openDexFor(e.currentTarget.dataset.species);
@@ -1029,6 +1001,56 @@ function attachCardListeners(containerId) {
   });
 }
 
+
+// ─────────────────────────────────────────────
+//  FAINTED
+// ─────────────────────────────────────────────
+// One press sends it to the graveyard. Then a bar offers a cause of death, and Undo.
+let fallen = null;   // the Pokémon as it was before it fell
+
+async function faintMon(id) {
+  const before = allPokemon.find(m => m.id === id);
+  if (!before || before.status === 'dead') return;
+  await closeFaintBar();
+  const dead = await api.patch(`/api/pokemon/${id}`, { status: 'dead', badges_at_death: currentRun.badges || 0, cause_of_death: '' });
+  if (!putPokemon(dead)) return;
+  const playLeave = watchCardLeave(id, 'fell');
+  fallen = before;
+  redrawPokemon();
+  playLeave();
+  document.getElementById('faint-text').textContent = `${before.nickname || before.species} fainted.`;
+  document.getElementById('faint-cause').value = '';
+  document.getElementById('faint-bar').classList.remove('hidden');
+  document.getElementById('faint-cause').focus({ preventScroll: true });
+}
+
+// Swaps in the saved copy. False if that run is no longer the open one.
+function putPokemon(mon) {
+  const at = allPokemon.findIndex(m => m.id === mon.id);
+  if (at !== -1) allPokemon[at] = mon;
+  return at !== -1;
+}
+
+async function undoFaint() {
+  if (!fallen) return;
+  const { id, status, cause_of_death = '', badges_at_death = null } = fallen;
+  const back = await api.patch(`/api/pokemon/${id}`, { status, cause_of_death, badges_at_death });
+  await closeFaintBar(false);
+  if (putPokemon(back)) redrawPokemon();
+  document.querySelector(`.tab-content.active .pokemon-card[data-id="${id}"]`)?.focus({ preventScroll: true });
+}
+
+// A cause typed but not yet saved is kept, unless the fall was undone or edited elsewhere
+async function closeFaintBar(keepCause = true) {
+  if (!fallen) return;
+  const { id } = fallen, cause = document.getElementById('faint-cause').value.trim();
+  if (keepCause && cause) {
+    const mon = await api.patch(`/api/pokemon/${id}`, { cause_of_death: cause });
+    if (putPokemon(mon)) { renderGraveyard(); renderStats(); }
+  }
+  fallen = null;
+  document.getElementById('faint-bar').classList.add('hidden');
+}
 
 // ─────────────────────────────────────────────
 //  EDIT MODAL
@@ -1065,30 +1087,8 @@ function closeEditModal() {
   holdPage(false);
 }
 
-async function saveEdit() {
-  if (!editingMonId) return;
-
-  const newStatus = document.getElementById('edit-status').value;
-  // How many badges you had when it died. Starts at today's count, and later edits leave it alone.
-  const deathBadges = document.getElementById('edit-death-badges').value;
-
-  const updated = await api.patch(`/api/pokemon/${editingMonId}`, {
-    species:         document.getElementById('edit-species').value.trim(),
-    nickname:        document.getElementById('edit-nickname').value.trim(),
-    level:           Number(document.getElementById('edit-level').value) || 1,
-    location:        document.getElementById('edit-location').value.trim(),
-    status:          newStatus,
-    cause_of_death:  document.getElementById('edit-cause').value.trim(),
-    ...(newStatus === 'dead' && deathBadges !== '' && { badges_at_death: Math.min(getBadgeCount(currentGameName()), Math.max(0, Number(deathBadges) || 0)) }),
-  });
-
-  // Replace the old entry in our local array
-  const idx = allPokemon.findIndex(m => m.id === editingMonId);
-  const before = idx !== -1 ? allPokemon[idx].status : newStatus;
-  if (idx !== -1) allPokemon[idx] = updated;
-
-  const playLeave = before === newStatus ? () => {} : watchCardLeave(updated.id, newStatus === 'dead' ? 'fell' : 'moved');
-  closeEditModal();
+// Everything that shows Pokémon, after one is edited, removed or has fallen
+function redrawPokemon() {
   initTeamBuilderFromParty();
   renderTeamBuilder();
   renderParty();
@@ -1101,6 +1101,37 @@ async function saveEdit() {
   markDupeOptions();
   checkDupe();
   drawGuide();
+  markUsedLocations();
+}
+
+async function saveEdit() {
+  if (!editingMonId) return;
+
+  const newStatus = document.getElementById('edit-status').value;
+  // How many badges you had when it died. Starts at today's count, and later edits leave it alone.
+  const deathBadges = document.getElementById('edit-death-badges').value;
+
+  const revived   = newStatus !== 'dead' && allPokemon.find(m => m.id === editingMonId)?.status === 'dead';
+  const updated = await api.patch(`/api/pokemon/${editingMonId}`, {
+    species:         document.getElementById('edit-species').value.trim(),
+    nickname:        document.getElementById('edit-nickname').value.trim(),
+    level:           Number(document.getElementById('edit-level').value) || 1,
+    location:        document.getElementById('edit-location').value.trim(),
+    status:          newStatus,
+    cause_of_death:  document.getElementById('edit-cause').value.trim(),
+    ...(newStatus === 'dead' && deathBadges !== '' && { badges_at_death: Math.min(getBadgeCount(currentGameName()), Math.max(0, Number(deathBadges) || 0)) }),
+    ...(revived && { badges_at_death: null }),
+  });
+  if (fallen?.id === updated.id) closeFaintBar(false);
+
+  // Replace the old entry in our local array
+  const idx = allPokemon.findIndex(m => m.id === editingMonId);
+  const before = idx !== -1 ? allPokemon[idx].status : newStatus;
+  if (idx !== -1) allPokemon[idx] = updated;
+
+  const playLeave = before === newStatus ? () => {} : watchCardLeave(updated.id, newStatus === 'dead' ? 'fell' : 'moved');
+  closeEditModal();
+  redrawPokemon();
   playLeave();
   // The cards were redrawn, so give the keyboard its place back
   document.querySelector(`.tab-content.active .pokemon-card[data-id="${updated.id}"]`)?.focus({ preventScroll: true });
@@ -1117,21 +1148,11 @@ async function deleteMonFromModal() {
 
   await api.delete(`/api/pokemon/${editingMonId}`);
   allPokemon = allPokemon.filter(m => m.id !== editingMonId);
+  if (fallen?.id === editingMonId) closeFaintBar(false);
 
   const playLeave = watchCardLeave(editingMonId, 'deleted');
   closeEditModal();
-  initTeamBuilderFromParty();
-  renderTeamBuilder();
-  renderParty();
-  renderBox();
-  renderGraveyard();
-  renderLog();
-  renderRoutes();
-  renderStats();
-  renderCap();
-  markDupeOptions();
-  checkDupe();
-  drawGuide();
+  redrawPokemon();
   playLeave();
 }
 // ─────────────────────────────────────────────
@@ -1234,7 +1255,7 @@ let guideOpen  = null;          // indexes of the open cards; null = not decided
 let guideTabs  = {};            // boss index → which of its teams is showing
 let guideRunId = null;
 
-const GUIDE_MODES = [['easy', 'Easy'], ['normal', 'Normal'], ['challenge', 'Challenge'], ['hardcore', 'Hardcore'],
+const GUIDE_MODES = [['easy', 'Easy'], ['normal', 'Normal'], ['challenge', 'Challenge'], ['hard', 'Hard'], ['hardcore', 'Hardcore'],
   ['difficult', 'Difficult'], ['expert', 'Expert'], ['insane', 'Insane']];
 // The difficulties a game's own data has, so each game offers exactly those
 const gameModes = bosses => GUIDE_MODES.filter(([m]) => bosses.some(b => (b.teams || []).some(t => (t.modes || []).includes(m))));
@@ -1602,18 +1623,30 @@ async function renderHallOfFame() {
 
 const notesChanged = () => !!currentRun && document.getElementById('notes-textarea').value !== (currentRun.notes || '');
 
-function markNotes() {
-  document.getElementById('notes-state').textContent = notesChanged() ? 'Not saved yet' : '';
-}
+const notesState = text => { document.getElementById('notes-state').textContent = text; };
+function markNotes() { notesState(notesChanged() ? 'Not saved yet' : ''); }
 
-async function saveNotesIfChanged() {
-  if (notesChanged()) await patchRun({ notes: document.getElementById('notes-textarea').value });
+// Saves a moment after the typing stops. Saves go one after another, so an older one can never land last.
+let notesQueue = Promise.resolve();
+function saveNotesIfChanged() {
+  clearTimeout(saveNotesIfChanged.timer);
+  return notesQueue = notesQueue.catch(() => {}).then(async () => {
+    if (!notesChanged()) return;
+    notesState('Saving…');
+    try { await patchRun({ notes: document.getElementById('notes-textarea').value }); }   // the run they were typed in
+    catch (e) { notesState('Not saved'); throw e; }
+    notesState(notesChanged() ? 'Not saved yet' : 'Saved');
+  });
+}
+function notesTyped() {
+  markNotes();
+  clearTimeout(saveNotesIfChanged.timer);
+  saveNotesIfChanged.timer = setTimeout(saveNotesIfChanged, 1000);
 }
 
 async function saveNotes() {
-  const notes = document.getElementById('notes-textarea').value;
-  await patchRun({ notes });
-  markNotes();
+  await saveNotesIfChanged();
+  notesState('');
 
   // The button itself says it worked, then goes back to being a button
   const btn = document.getElementById('save-notes-btn');
@@ -1872,7 +1905,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('fact-refresh').addEventListener('click', () => showFact(activeFacCat));
 
   // Fetch any custom games from the admin portal and merge into GAME_DATA
-  // so admin-added games appear in the dropdown automatically
+  // so admin-added games appear in the New run box
   try {
     const custom = await request('/api/gamedata');
     if (custom.ok) Object.assign(GAME_DATA, custom.data); else console.warn(custom.error);
@@ -1880,14 +1913,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     console.warn('Could not load custom game data:', e);
   }
 
-  // Populate game dropdown from merged GAME_DATA
-  populateGameDropdown();
-
   // Hall of Fame
   document.getElementById('hof-btn').addEventListener('click', showHallOfFame);
 
   // Runs
-  document.getElementById('create-run-btn').addEventListener('click', whileBusy(createRun));
+  document.getElementById('create-run-btn').addEventListener('click', startNewRun);
   document.getElementById('delete-run-btn').addEventListener('click', deleteRun);
   document.getElementById('run-status-select').addEventListener('change', updateRunStatus);
 
@@ -1897,7 +1927,10 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // Location dropdown → auto-fill species dropdown
   // When user picks a route, species narrows to that route's encounters
-  document.getElementById('add-location').addEventListener('change', () => {
+  // Listened for on the form, because the fields themselves can be swapped (addField)
+  const addForm = document.getElementById('party-add-form');
+  const onAddChange = (id, work) => addForm.addEventListener('change', e => { if (e.target.id === id) work(); });
+  onAddChange('add-location', () => {
     const gameName  = currentGameName();
     const routeName = document.getElementById('add-location').value;
     populateSpeciesDropdown(gameName, routeName);
@@ -1909,8 +1942,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
 
   // Species dropdown → autofill nickname with species name
-  document.getElementById('add-species').addEventListener('change', checkDupe);
-  document.getElementById('add-species').addEventListener('change', () => {
+  onAddChange('add-species', () => {
+    checkDupe();
     const nicknameEl = document.getElementById('add-nickname');
     const species    = document.getElementById('add-species').value;
     if (!nicknameEl.dataset.userEdited) {
@@ -1923,12 +1956,18 @@ document.addEventListener('DOMContentLoaded', async () => {
     this.dataset.userEdited = this.value ? '1' : '';
   });
 
+  // Fainted
+  document.getElementById('faint-undo').addEventListener('click', whileBusy(undoFaint));
+  document.getElementById('faint-done').addEventListener('click', whileBusy(() => closeFaintBar()));
+  document.getElementById('faint-cause').addEventListener('keydown', e => { if (e.key === 'Enter') document.getElementById('faint-done').click(); });
+
   // Add Pokémon
-  document.getElementById('add-pokemon-btn').addEventListener('click', whileBusy(addPokemon));
+  const add = whileBusy(addPokemon);
+  document.getElementById('add-pokemon-btn').addEventListener('click', e => { if (e.detail < 2) add(e); });   // not the second half of a double-click
 
   // Notes
   document.getElementById('save-notes-btn').addEventListener('click', saveNotes);
-  document.getElementById('notes-textarea').addEventListener('input', markNotes);
+  document.getElementById('notes-textarea').addEventListener('input', notesTyped);
   window.addEventListener('beforeunload', e => { if (notesChanged()) e.preventDefault(); });
 
   // Tabs

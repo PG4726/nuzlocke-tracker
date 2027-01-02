@@ -371,8 +371,9 @@ function readSave(buffer) {
 // A starter is stored with the route it was picked on, which the list may put in the town: without this it
 // would use up that route's encounter. These lines are never wild where the list does not show them.
 const ROUTE_STARTERS = ['Treecko', 'Torchic', 'Mudkip', 'Turtwig', 'Chimchar', 'Piplup'];
-// Rooms the Black and White saves name, which the route list keeps under the place they are in
-const ROOM_OF = { 'Rumination Field': 'Pinwheel Forest', 'Guidance Chamber': 'Mistralton Cave', 'Trial Chamber': 'Victory Road' };
+// Rooms the Gen 5 saves name, which the route list keeps under the place they are in
+const ROOM_OF = { 'Rumination Field': 'Pinwheel Forest', 'Guidance Chamber': 'Mistralton Cave', 'Trial Chamber': 'Victory Road',
+  'Rock Peak Chamber': 'Underground Ruins', 'Iceberg Chamber': 'Underground Ruins', 'Iron Chamber': 'Underground Ruins' };
 function placeInRun(routes, place, species) {
   if (ROOM_OF[place] && !routes.some(r => r.name.includes(place))) place = ROOM_OF[place];
   if (!place) return '';

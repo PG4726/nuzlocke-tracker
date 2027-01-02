@@ -17,8 +17,10 @@ def load(path):
     t = t[t.index('{'):].rstrip().rstrip(';').rstrip()
     teams = defaultdict(list)
     for sp, sets in json.loads(t)['formatted_sets'].items():
-        for s in sets.values():
-            teams[s.get('tr_id')].append((sp, s))
+        for name, s in sets.items():
+            teams[s.get('tr_id')].append((sp, dict(s, set=name)))
+    for t in teams.values():
+        t.sort(key=lambda x: x[1].get('sub_index', 0))
     return teams
 
 
@@ -95,6 +97,40 @@ def compare(label, teams, mons, expect, out, stats):
         stats['extra'].append((label, [sp for sp, _ in pool]))
 
 
+def fill_rows(teams, rows, blocks):
+    """The document gives only species and levels for some boss fights. Their moves, abilities, items and
+    natures are read from the game file: the one trainer of that name whose team is exactly that row.
+    Keyed by the row's line number, one entry per Pokemon in row order."""
+    covered = {r['line'] for b in blocks for r, _ in renplat_parse.teams_of(b, rows)}
+    # the document and the game file spell moves and items alike, apart from case and punctuation
+    spell = {norm(x): x for b in blocks for m in b['mons'] for x in m['moves'] + [m['held'], m['ability']] if x}
+    species = lambda sp: norm(sp.split('-')[0] if sp.startswith('Rotom-') else sp)
+    out, missing = {}, []
+    for r in rows:
+        who = renplat_parse.clean(r['name'])
+        if r['line'] in covered or not re.match(r'^(PKMN Trainer|Leader|Elite Four|Champion|Commander|Galactic Boss) ', who):
+            continue
+        person = who.split()[-1]
+        person = {'Barry': 'Cedric'}.get(person, person)       # Barry is stored under his default name
+        want = sorted((species(s), l) for s, l in r['team'])
+        hits = [t for t in teams.values() if re.search(rf' {person}\d*\s*$', t[0][0] and t[0][1].get('set', ''))
+                and sorted((species(sp), s['level']) for sp, s in t) == want]
+        if len(hits) != 1:
+            missing.append((r['line'], who, len(hits)))
+            continue
+        pool, mons = list(hits[0]), []
+        for sp, lv in r['team']:
+            i = next(i for i, (g, s) in enumerate(pool) if species(g) == species(sp) and s['level'] == lv)
+            g, s = pool.pop(i)
+            tidy = lambda x: spell.get(norm(x), x)
+            mons.append(dict(species=sp, level=lv, ability=tidy(s['ability']), nature=s['nature'],
+                held=None if s['item'] in ('None', '') else tidy(s['item']),
+                moves=[tidy(x) for x in s['moves'] if x and x.strip('-')],
+                form=g if norm(g) != norm(sp) else None))
+        out[str(r['line'])] = mons
+    return out, missing
+
+
 if __name__ == '__main__':
     rd, rc, pd, pc = sys.argv[1:5]
     result = {}
@@ -119,6 +155,8 @@ if __name__ == '__main__':
         for r, mons in renplat_parse.teams_of(b, rows):
             compare(f"line {b['line']} {b['name']}", teams, mons, lambda m: m['level'], out, st)
     result['renplat'] = out
+    result['renplat_rows'], unfilled = fill_rows(teams, rows, blocks)
+    print('Renegade Platinum: rows filled from the game file', len(result['renplat_rows']), '| not filled', unfilled)
     print('Renegade Platinum:', st['same'], 'of', len(st['seen']), 'identical;', len(out), 'differ; no game team for', st['missing'], 'extra', st['extra'])
     here = os.path.dirname(os.path.abspath(__file__))
     json.dump(result, open(os.path.join(here, 'game-differences.json'), 'w', encoding='utf8'), indent=1, ensure_ascii=False)
